@@ -9,6 +9,7 @@ from .store import Store
 from .coding import CodingHarness, CODING_SYSTEM
 from .coding_runner import PythonTestRunner, CodingError
 from .plan_suggestions import PlanSuggestionHarness
+from .pi_tool_runs import PiToolRunHarness
 
 
 SYSTEM = """你是研发工作台中的受限 AI。仅分析提供的目标与资料。
@@ -29,6 +30,8 @@ class Engine:
         self.harness = LocalSuperagentHarness(store)
         self.coding = CodingHarness(store, PythonTestRunner())
         self.plan_suggestions = PlanSuggestionHarness(store)
+        pi_provider = getattr(self.provider, "pi_tools", None)
+        self.pi_tools = PiToolRunHarness(store, pi_provider)
 
     def start(self):
         self.store.recover()
@@ -133,6 +136,8 @@ class Engine:
                         run, lambda agent, prompt: self.invoke(run, agent, prompt, self.plan_suggestions.system),
                         self.checkpoint,
                     )
+                elif run["context"].get("mode") == "pi-tools-v1":
+                    await self.pi_tools.execute(run, self.checkpoint)
                 else:
                     await self.harness.execute(
                         run,

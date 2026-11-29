@@ -63,6 +63,7 @@ import { useTaskPlan } from './useTaskPlan'
 import { TaskPlanPanel, TaskDependencyFacts } from './TaskPlanPanel'
 import type { AnyPlanReceipt } from './task-plans'
 import { planVersionFromCurrent, type PlanVersion } from './task-plan-revisions'
+import { fetchPreparedPiToolRun, type PiToolJob } from './pi-tools'
 
 const RunWorkspace = lazy(() =>
   import('./RunWorkspace').then((module) => ({
@@ -82,6 +83,11 @@ const TaskPlanEditor = lazy(() =>
 const TaskPlanSuggestionDialog = lazy(() =>
   import('./TaskPlanSuggestionDialog').then((module) => ({
     default: module.TaskPlanSuggestionDialog,
+  })),
+)
+const PiToolRunDialog = lazy(() =>
+  import('./PiToolRunDialog').then((module) => ({
+    default: module.PiToolRunDialog,
   })),
 )
 
@@ -176,6 +182,58 @@ export function TaskWorkspace({
     job: CodingJob | null
     error: boolean
   }>()
+  const piToolsEnabled = data.capabilities.pi_tools_v1 === true
+  const piObserved = useRef({ taskId, advertised: piToolsEnabled })
+  if (piObserved.current.taskId !== taskId)
+    piObserved.current = { taskId, advertised: piToolsEnabled }
+  if (piToolsEnabled) piObserved.current.advertised = true
+  const piModelsAvailable = data.models.some((model) => model.kind === 'pi_sdk')
+  const [piToolOpen, setPiToolOpen] = useState(
+    Boolean(location.piToolRequestId),
+  )
+  const [piToolVersion, setPiToolVersion] = useState(0)
+  const [piToolRead, setPiToolRead] = useState<{
+    taskId: string
+    job: PiToolJob | null
+    error: boolean
+  }>()
+  const [piRefreshError, setPiRefreshError] = useState(false)
+  const piRefreshRequest = useRef<AbortController | undefined>(undefined)
+  useEffect(() => {
+    setPiRefreshError(false)
+    return () => piRefreshRequest.current?.abort()
+  }, [taskId])
+  useEffect(() => {
+    if (!piToolsEnabled) return
+    const controller = new AbortController()
+    setPiToolRead(undefined)
+    void fetchPreparedPiToolRun(taskId, controller.signal)
+      .then((job) => {
+        if (!controller.signal.aborted)
+          setPiToolRead({ taskId, job, error: false })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setPiToolRead({ taskId, job: null, error: true })
+      })
+    return () => controller.abort()
+  }, [taskId, refreshRevision, piToolsEnabled, piToolVersion])
+  useEffect(() => {
+    setPiToolOpen(Boolean(location.piToolRequestId))
+  }, [taskId])
+  useEffect(() => {
+    if (location.piToolRequestId) setPiToolOpen(true)
+  }, [location.piToolRequestId])
+  const piToolReadPending =
+    piObserved.current.advertised &&
+    (!piToolRead || piToolRead.taskId !== taskId)
+  const piToolBlocked = Boolean(
+    location.piToolRequestId ||
+    piToolOpen ||
+    piToolReadPending ||
+    (piToolRead?.taskId === taskId && piToolRead.error) ||
+    (piToolRead?.taskId === taskId && piToolRead.job),
+  )
   useEffect(() => {
     if (!codingEnabled) return
     const controller = new AbortController()
@@ -191,8 +249,7 @@ export function TaskWorkspace({
       })
     return () => controller.abort()
   }, [taskId, codingEnabled, codingVersion, refreshRevision])
-  const suggestionsEnabled =
-    data.capabilities.task_plan_suggestions === true
+  const suggestionsEnabled = data.capabilities.task_plan_suggestions === true
   useEffect(() => {
     if (!suggestionsEnabled) return
     const controller = new AbortController()
@@ -224,8 +281,8 @@ export function TaskWorkspace({
   )
   const suggestionBlocked = Boolean(
     location.suggestionRequestId ||
-      suggestionOpen ||
-      (suggestionRead?.taskId === taskId && suggestionRead.prepared),
+    suggestionOpen ||
+    (suggestionRead?.taskId === taskId && suggestionRead.prepared),
   )
   const tab = location.tab
   const runId = location.runId ?? item?.run?.id
@@ -254,6 +311,7 @@ export function TaskWorkspace({
     codingBlocked ||
     location.pendingRequestId ||
     suggestionBlocked ||
+    piToolBlocked ||
     (turns.remote &&
       (turns.busy || turns.error || !turns.value || turns.value.prepared)),
   )
@@ -307,6 +365,7 @@ export function TaskWorkspace({
     !preparing &&
     !codingOpen &&
     !suggestionOpen &&
+    !piToolBlocked &&
     !planEditor &&
     !location.error &&
     !location.pendingRequestId &&
@@ -346,6 +405,7 @@ export function TaskWorkspace({
           codingRequestId: location.codingRequestId,
           planRequestId: location.planRequestId,
           suggestionRequestId: location.suggestionRequestId,
+          piToolRequestId: location.piToolRequestId,
         }),
       )
     } finally {
@@ -492,6 +552,7 @@ export function TaskWorkspace({
               icon={<GitBranch size={16} />}
               disabled={
                 plans.blocked ||
+                piToolBlocked ||
                 Boolean(location.planRequestId) ||
                 !canNavigate() ||
                 composerLocked ||
@@ -513,10 +574,42 @@ export function TaskWorkspace({
                   !preparing &&
                   !location.pendingRequestId &&
                   !plans.blocked &&
+                  !piToolBlocked &&
+                  canOpenWorkbenchForm() &&
                   !location.planRequestId &&
                   !location.error
                 )
                   setCodingOpen(true)
+              }}
+            />
+          )}
+          {piToolsEnabled && piModelsAvailable && (
+            <AppButton
+              label={t('Pi只读工具研究', 'Pi tool research')}
+              icon={<FileSearch size={16} />}
+              disabled={
+                !admission.current.prepare ||
+                !piToolRead ||
+                piToolRead.taskId !== taskId ||
+                piToolRead.error ||
+                Boolean(piToolRead.job) ||
+                codingOpen ||
+                suggestionOpen ||
+                !canOpenWorkbenchForm()
+              }
+              onClick={() => {
+                if (
+                  !admission.current.prepare ||
+                  !piToolRead ||
+                  piToolRead.taskId !== taskId ||
+                  piToolRead.error ||
+                  piToolRead.job ||
+                  codingOpen ||
+                  suggestionOpen ||
+                  !canOpenWorkbenchForm()
+                )
+                  return
+                setPiToolOpen(true)
               }}
             />
           )}
@@ -589,6 +682,136 @@ export function TaskWorkspace({
           />
         </div>
       </header>
+      {piRefreshError && (
+        <p role="alert" className="wb-error">
+          {t(
+            'Pi运行入队已确认，但全局读取刷新失败，请刷新工作台。',
+            'Pi Run queue authorization is confirmed, but global reads could not refresh. Refresh the workbench.',
+          )}
+        </p>
+      )}
+      {(location.piToolRequestId ||
+        piToolReadPending ||
+        (piToolRead?.taskId === taskId &&
+          (piToolRead.job || piToolRead.error))) && (
+        <div className="wb-task-prepared-state" data-testid="pi-tool-lock">
+          <p role={piToolRead?.error || !piToolsEnabled ? 'alert' : 'status'}>
+            {!piToolsEnabled
+              ? t(
+                  'Pi工具能力不可用，原请求仍保持锁定。',
+                  'Pi tools are unavailable. The original request remains locked.',
+                )
+              : piToolReadPending
+                ? t(
+                    '正在核对Pi工具执行状态。',
+                    'Checking Pi tool execution state.',
+                  )
+                : piToolRead?.error
+                  ? t(
+                      'Pi工具状态读取失败，相关执行和计划修改已阻止。',
+                      'Pi tool state could not be read. Dependent execution and plan changes are blocked.',
+                    )
+                  : t(
+                      'Pi工具候选或未知运行待核对，请继续原请求。',
+                      'A Pi tool candidate or unknown Run needs reconciliation. Continue the original request.',
+                    )}
+          </p>
+          <AppButton
+            label={t('核对Pi工具状态', 'Check Pi tool state')}
+            icon={<RefreshCw size={16} />}
+            disabled={Boolean(piToolReadPending && !location.piToolRequestId)}
+            onClick={() => {
+              if (!canOpenWorkbenchForm()) return
+              if (piToolRead?.error && !location.piToolRequestId)
+                setPiToolVersion((value) => value + 1)
+              else setPiToolOpen(true)
+            }}
+          />
+        </div>
+      )}
+      {piToolOpen && (
+        <Suspense
+          fallback={
+            <AppLoading
+              label={t('正在读取Pi工具设置', 'Loading Pi tool settings')}
+            />
+          }
+        >
+          <PiToolRunDialog
+            key={taskId}
+            task={item.task}
+            models={data.models}
+            enabled={piToolsEnabled}
+            initial={
+              location.piToolRequestId ??
+              (piToolRead?.taskId === taskId
+                ? piToolRead.job?.request_id
+                : undefined)
+            }
+            scopeKnown={
+              !plans.enabled ||
+              Boolean(plans.value && !plans.busy && !plans.error)
+            }
+            currentScope={
+              plans.value?.schema_version === 3
+                ? {
+                    schema_version: 1,
+                    task_id: taskId,
+                    scope_hash: plans.value.gate.scope_hash,
+                  }
+                : undefined
+            }
+            t={t}
+            onRequestId={(piToolRequestId) =>
+              pushWorkbenchNavigation(
+                taskWorkspaceHref(taskId, {
+                  tab: location.tab,
+                  runId: location.runId,
+                  piToolRequestId,
+                }),
+                { replace: true },
+              )
+            }
+            onClose={(settled) => {
+              setPiToolOpen(false)
+              setPiToolVersion((value) => value + 1)
+              if (settled)
+                pushWorkbenchNavigation(
+                  taskWorkspaceHref(taskId, {
+                    tab: location.tab,
+                    runId: location.runId,
+                  }),
+                  { replace: true },
+                )
+            }}
+            onStarted={(job) => {
+              if (
+                job.task_id !== taskId ||
+                job.state !== 'applied' ||
+                !job.run_id ||
+                job.run?.outcome_unknown
+              )
+                return
+              setPiToolOpen(false)
+              setPiToolVersion((value) => value + 1)
+              read.retry()
+              turns.retry()
+              plans.retry()
+              piRefreshRequest.current?.abort()
+              const controller = new AbortController()
+              piRefreshRequest.current = controller
+              setPiRefreshError(false)
+              void onChanged?.().catch(() => {
+                if (!controller.signal.aborted) setPiRefreshError(true)
+              })
+              pushWorkbenchNavigation(
+                taskWorkspaceHref(taskId, { tab: 'work', runId: job.run_id }),
+                { replace: true },
+              )
+            }}
+          />
+        </Suspense>
+      )}
       {codingEnabled &&
         (codingRead?.error || codingRead?.job || location.codingRequestId) && (
           <div className="wb-task-prepared-state">

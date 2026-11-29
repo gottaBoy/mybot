@@ -20,7 +20,8 @@ from .context import snapshot_files
 from .provider import key_available
 from .recovery import fingerprint
 from .store import decode, dump, now, uid
-from .task_plan_scope import current_scope, require_scope
+from .task_plan_scope import current_scope
+from .task_turns import TaskTurnError, TaskTurnService
 from .task_plans import PlanDefinition, TaskPlanError, task_record
 
 MAX_SUGGESTION_ARTIFACT_BYTES = 65536
@@ -149,6 +150,33 @@ class PlanSuggestionService:
             db.execute("BEGIN")
             yield db
 
+    def require_mutexes(self, db, task_id, request_id=None, run_id=None):
+        try:
+            TaskTurnService.require_mutexes(
+                db, task_id, own_suggestion_id=request_id, own_run_id=run_id,
+            )
+        except (TaskTurnError, ValueError) as error:
+            raise PlanSuggestionError(str(error)) from error
+
+    @staticmethod
+    def require_planning_scope(db, task_id, expected):
+        """Require a current structural binding while allowing unmet execution prerequisites."""
+        from .task_plan_nesting import nested_gate
+        from .task_plan_revisions import current_version, gate_for_version, membership
+
+        gate = nested_gate(db, task_id)
+        if gate is not None:
+            if gate["membership"] != "current":
+                raise PlanSuggestionError("plan_suggestion_task_retired")
+        else:
+            member = membership(db, task_id)
+            if member is not None:
+                gate = gate_for_version(db, task_id, current_version(db, member["parent_task_id"]))
+                if gate["membership"] != "current":
+                    raise PlanSuggestionError("plan_suggestion_task_retired")
+        if expected != current_scope(db, task_id):
+            raise PlanSuggestionError("task_plan_scope_changed")
+
     def build(self, db, task_id, config):
         task = task_record(db, task_id)
         from .task_plan_nesting import nested_gate
@@ -210,6 +238,11 @@ class PlanSuggestionService:
                 if old["task_id"] != task_id or old["input_hash"] != input_hash:
                     raise PlanSuggestionError("plan_suggestion_request_conflict")
                 return _public_job(db, old)
+            try:
+                self.store.require_request_id_available(db, body.request_id, {"plan_suggestion_jobs"})
+            except ValueError as error:
+                raise PlanSuggestionError(str(error)) from error
+            self.require_mutexes(db, task_id)
             existing = db.execute(
                 "SELECT 1 FROM plan_suggestion_jobs WHERE task_id=? "
                 "AND state IN ('prepared','applying','unknown')", (task_id,),
@@ -250,6 +283,11 @@ class PlanSuggestionService:
                 if old["task_id"] != task_id or old["input_hash"] != input_hash:
                     raise PlanSuggestionError("plan_suggestion_request_conflict")
                 return _public_job(db, old)
+            try:
+                self.store.require_request_id_available(db, body.request_id, {"plan_suggestion_jobs"})
+            except ValueError as error:
+                raise PlanSuggestionError(str(error)) from error
+            self.require_mutexes(db, task_id)
             if body.candidate_hash != candidate["candidate_hash"]:
                 raise PlanSuggestionError("plan_suggestion_preview_changed")
             if db.execute(
@@ -301,6 +339,7 @@ class PlanSuggestionService:
                 return _public_job(db, row)
             if row["state"] != "prepared":
                 raise PlanSuggestionError("plan_suggestion_not_prepared")
+            self.require_mutexes(db, task_id, row["request_id"])
             candidate = _decode_candidate(row)
             active = db.execute(
                 "SELECT id FROM runs WHERE task_id=? AND status NOT IN ('succeeded','failed','canceled')",
@@ -308,8 +347,9 @@ class PlanSuggestionService:
             ).fetchone()
             if active is not None:
                 raise PlanSuggestionError("plan_suggestion_task_busy")
-            scope = current_scope(db, task_id)
-            require_scope(candidate["source"].get("task_plan_scope"), scope)
+            self.require_planning_scope(
+                db, task_id, candidate["source"].get("task_plan_scope"),
+            )
             config = candidate["config"]
             context = {
                 "mode": "plan-suggestion-v1", "goal": candidate["source"]["task"]["goal"],

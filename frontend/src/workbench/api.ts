@@ -87,6 +87,7 @@ export type Bootstrap = {
     coding_pytest?: boolean
     coding_node_test?: boolean
     pi_sdk?: boolean
+    pi_tools_v1?: boolean
     task_artifact_references?: boolean
     task_plans?: boolean
     task_plan_revisions?: boolean
@@ -133,6 +134,8 @@ export type RunDetail = {
     context: {
       mode?: string
       coding?: unknown
+      pi_tools?: unknown
+      hash?: string
       task_dependencies?: AnyDependencyGate
       task_plan_scope?: TaskPlanScope
       evidence: Array<{ path: string; bytes: number }>

@@ -44,3 +44,45 @@ Package identity and licensing:
   dependencies, not copied product assets.
 
 See `docs/PI_INTEGRATION_CURRENT.md` for the verified behavior and limits.
+
+## Native Tool Steps
+
+`workbench.pi_tool_provider.PiToolStepProvider.step(model, messages, max_tokens)`
+is an independent async interface. `pi_tools_available()` checks pinned local
+package presence and Node compatibility, without testing provider reachability.
+The existing text adapter above retains its separate contract.
+
+Initial messages use Pi's native system/user shape, including `timestamp: 0`.
+The result contains `message`, `text`, `tool_calls` (`id`, `name`, `arguments`),
+`input_tokens`, `output_tokens`, `truncated`, `model` and safe `diagnostics`.
+`message` is a validated native assistant message with reasoning and opaque
+provider metadata removed. The host appends it and every matching native
+`PiToolExecution.tool_result_message()` before requesting another step. Unmatched,
+duplicate, incomplete or foreign-model transcripts fail closed.
+
+`bridge-tools.mjs` calls the installed `ModelRuntime.streamSimple` exactly once
+with the two declarations supplied by `pi_harness.tool_declarations()`. It
+creates no agent session, discovers no tools/resources and executes no tools.
+Unknown tool names and schema-invalid object arguments return to the host for
+explicit harness rejection; malformed JSON, excessive arguments/IDs and duplicate
+IDs fail closed. There is no automatic loop, replay, retry, redirect, compaction
+or shared session. Every step starts with fresh private cwd/Home and clean env.
+
+Stdin, stdout and upstream SSE are each capped at 1 MiB. Visible text is capped
+at 32768 UTF-8 bytes, arguments at 16 KiB, tool IDs at 160 characters, tool names
+at 80 characters, and one response at 16 tool calls. Native usage preserves Pi's
+required numeric shape, including SDK-synthesized zeros; only nullable public
+wire counters and diagnostics are usage evidence. Public input includes cache,
+and native/cache diagnostics are subsets that must never be added again.
+
+Failures raise `ProviderError` with bounded codes and diagnostics, including
+`outcome_unknown` once a POST may have been issued. Timeout and cancellation
+terminate and reap the process group; cancellation preserves `CancelledError`
+with safe `.detail`. The caller must persist unknown outcomes and never replay.
+This process/configuration boundary is not an operating-system sandbox.
+
+Verification against the already installed SDK and an owned localhost SSE mock:
+
+```sh
+.venv/bin/python -m pytest tests/test_pi_tool_provider.py tests/test_pi_provider.py -q
+```

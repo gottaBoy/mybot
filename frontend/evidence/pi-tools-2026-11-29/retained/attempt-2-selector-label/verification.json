@@ -1,0 +1,139 @@
+{
+  "fixture": true,
+  "runtime": "Actual pinned Pi SDK and owned loopback SSE; model replies are deterministic fixtures",
+  "actual": "Application HTTP, SQLite, worker, native tool transcript, frozen reads and report review",
+  "checks": [
+    "Saving Project, Tasks and explicit Pi model configurations starts zero SDK requests"
+  ],
+  "errors": [],
+  "external": [],
+  "reads": [
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/ca288cb10c34414d9777079bd9c1bbee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/ed231105b9bd479c900bb9fc42995043/turns",
+      "method": "GET"
+    }
+  ],
+  "writes": [
+    {
+      "path": "/api/auth",
+      "method": "POST"
+    },
+    {
+      "path": "/api/projects",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    }
+  ],
+  "screenshots": [
+    "explicit-empty-model-files.png"
+  ],
+  "geometry": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Select…'\n- 'Select a model'\n         ^\n"
+}

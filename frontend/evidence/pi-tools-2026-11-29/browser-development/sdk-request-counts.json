@@ -1,0 +1,113 @@
+{
+  "fixture": true,
+  "runtime": "Actual pinned Pi SDK; owned localhost SSE model fixture",
+  "endpoint": "http://127.0.0.1:34319/explicit/v1",
+  "calls": 4,
+  "requests": [
+    {
+      "model": "mybot-pi-tools",
+      "path": "/explicit/v1/chat/completions",
+      "max_tokens": 1800,
+      "stream": true,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "tool_names": [
+        "read_selected_file",
+        "search_selected_text"
+      ],
+      "tool_result_count": 0,
+      "tool_result_ids": [],
+      "selected_body_in_results": false,
+      "selected_body_in_initial_messages": false,
+      "messages_sha256": "a274a4fa6740120a1e11d781fedf8ea4344d18a4fb8ae2622ff36734eb0364a9",
+      "authorization_present": false
+    },
+    {
+      "model": "mybot-pi-tools",
+      "path": "/explicit/v1/chat/completions",
+      "max_tokens": 1800,
+      "stream": true,
+      "message_roles": [
+        "system",
+        "user",
+        "assistant",
+        "tool",
+        "tool"
+      ],
+      "tool_names": [
+        "read_selected_file",
+        "search_selected_text"
+      ],
+      "tool_result_count": 2,
+      "tool_result_ids": [
+        "fixture-read",
+        "fixture-search"
+      ],
+      "selected_body_in_results": true,
+      "selected_body_in_initial_messages": false,
+      "messages_sha256": "6c6708945d33709dffd4988b8881163faa549f1819906a539869f67c70cc3925",
+      "authorization_present": false
+    },
+    {
+      "model": "mybot-pi-tools-timeout",
+      "path": "/explicit/v1/chat/completions",
+      "max_tokens": 1800,
+      "stream": true,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "tool_names": [
+        "read_selected_file",
+        "search_selected_text"
+      ],
+      "tool_result_count": 0,
+      "tool_result_ids": [],
+      "selected_body_in_results": false,
+      "selected_body_in_initial_messages": false,
+      "messages_sha256": "3a8b4d29aab7327a24bac831c2395b3b268d116ba2ddf9d545d33af38023e767",
+      "authorization_present": false
+    },
+    {
+      "model": "mybot-pi-tools-unknown",
+      "path": "/explicit/v1/chat/completions",
+      "max_tokens": 1800,
+      "stream": true,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "tool_names": [
+        "read_selected_file",
+        "search_selected_text"
+      ],
+      "tool_result_count": 0,
+      "tool_result_ids": [],
+      "selected_body_in_results": false,
+      "selected_body_in_initial_messages": false,
+      "messages_sha256": "9d645d37960c3a43e29a30c09e694055fd3ec5c36268a8fdc8b2f02c52b959fc",
+      "authorization_present": false
+    }
+  ],
+  "counts": {
+    "projects": 1,
+    "tasks": 4,
+    "models": 3,
+    "runs": 3,
+    "calls": 4,
+    "artifacts": 1,
+    "events": 43,
+    "pi_tool_jobs": 4
+  },
+  "initial_hashes": {
+    "src/selected.py": "509c08b3ff6483db83f027fd98c8f1bf19d3ea2a9e02655fb5e9aae43951f10f",
+    "README.md": "6e21bdb9e27741398227261959aa68cd62fdb5eca2ae353a4583da274817490c"
+  },
+  "current_hashes": {
+    "src/selected.py": "509c08b3ff6483db83f027fd98c8f1bf19d3ea2a9e02655fb5e9aae43951f10f",
+    "README.md": "6e21bdb9e27741398227261959aa68cd62fdb5eca2ae353a4583da274817490c"
+  },
+  "fixture_writes": []
+}

@@ -288,6 +288,12 @@ class TaskPlanService:
                 if old["task_id"] != task_id or old["command_hash"] != command_hash:
                     raise TaskPlanError("task_plan_request_conflict")
                 return json.loads(old["receipt"])
+            from .pi_tool_runs import require_no_lock
+            require_no_lock(db, task_id)
+            try:
+                self.store.require_request_id_available(db, body.request_id, {"task_plan_operations"})
+            except ValueError as error:
+                raise TaskPlanError(str(error)) from error
             if db.execute(
                 "SELECT 1 FROM task_plan_revision_operations WHERE request_id=?", (body.request_id,),
             ).fetchone():

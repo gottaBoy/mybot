@@ -44,6 +44,7 @@ import { parseAnyDependencyGate } from './task-plans'
 import { parseTaskPlanScope } from './task-plan-scope'
 import { TaskDependencyFacts } from './TaskPlanPanel'
 import { pushWorkbenchNavigation } from './navigation-guard'
+import { PiToolRunFacts, piToolRunFacts } from './PiToolRunFacts'
 import {
   activeStatuses,
   errorText,
@@ -131,6 +132,7 @@ export function RunWorkspace({
         if (next.run.context.artifacts !== undefined)
           parseArtifactSources(next.run.context.artifacts, next.task.id)
         recordedCodingCandidate(next.run.context, next.task.id)
+        piToolRunFacts(next)
         if (next.run.context.task_dependencies !== undefined)
           parseAnyDependencyGate(
             next.run.context.task_dependencies,
@@ -195,7 +197,12 @@ export function RunWorkspace({
   const badge = (status: string) => (
     <AppBadge tone={statusTone(status)}>{statusText(status, t)}</AppBadge>
   )
-  if (!runId || !detail)
+  if (
+    !runId ||
+    !detail ||
+    detail.run.id !== runId ||
+    (expectedTaskId !== undefined && detail.task.id !== expectedTaskId)
+  )
     return (
       <div className="wb-empty">
         <GitBranch size={28} />
@@ -221,6 +228,7 @@ export function RunWorkspace({
   const { run, task, project, agents, calls, artifacts, events, harness } =
     detail
   const coding = run.context.mode === 'coding-v1'
+  const piTools = run.context.mode === 'pi-tools-v1'
   const codingCandidate = recordedCodingCandidate(run.context, task.id)
   let codeCheckpoint: ReturnType<typeof parseCodeCheckpoint> | undefined
   let checkpointError = false
@@ -479,15 +487,19 @@ export function RunWorkspace({
             busy={refreshing}
             onClick={() => void refresh()}
           />
-          {!coding && ['queued', 'running'].includes(run.status) && (
-            <AppButton
-              label={t('暂停', 'Pause')}
-              icon={<Pause size={16} />}
-              busy={busy === 'pause'}
-              disabled={!!busy}
-              onClick={() => void mutate('pause', `/runs/${run.id}/pause`, {})}
-            />
-          )}
+          {!coding &&
+            !piTools &&
+            ['queued', 'running'].includes(run.status) && (
+              <AppButton
+                label={t('暂停', 'Pause')}
+                icon={<Pause size={16} />}
+                busy={busy === 'pause'}
+                disabled={!!busy}
+                onClick={() =>
+                  void mutate('pause', `/runs/${run.id}/pause`, {})
+                }
+              />
+            )}
           {[
             'queued',
             'running',
@@ -506,6 +518,7 @@ export function RunWorkspace({
             />
           )}
           {!coding &&
+            !piTools &&
             !['failed', 'paused', 'interrupted', 'canceled'].includes(
               run.status,
             ) && (
@@ -520,6 +533,7 @@ export function RunWorkspace({
               />
             )}
           {!coding &&
+            !piTools &&
             ['failed', 'paused', 'interrupted', 'canceled'].includes(
               run.status,
             ) && (
@@ -567,7 +581,11 @@ export function RunWorkspace({
         data-testid="run-workflow-binding"
       >
         <GitBranch size={16} />
-        {coding ? (
+        {piTools ? (
+          <AppBadge tone="neutral">
+            {t('Pi只读工具研究', 'Pi tool research')}
+          </AppBadge>
+        ) : coding ? (
           <AppBadge tone="neutral">
             {t('隔离实现与测试', 'Isolated implementation & tests')}
           </AppBadge>
@@ -592,6 +610,14 @@ export function RunWorkspace({
           </span>
         )}
       </div>
+      {piTools && (
+        <details className="wb-disclosure">
+          <summary>
+            {t('冻结资料与工具审计', 'Frozen context & tool audit')}
+          </summary>
+          <PiToolRunFacts detail={detail} t={t} />
+        </details>
+      )}
       <div className="wb-run-axes">
         <div>
           <small>{t('执行', 'Execution')}</small>
@@ -638,10 +664,15 @@ export function RunWorkspace({
         <div className="wb-error wb-run-warning" role="status">
           <strong>{errorText(run.error, t)}</strong>
           <p>
-            {t(
-              '已完成结果保留。未知结果或用量不等于未计费，重试前请检查预算。',
-              'Completed results are retained. Unknown outcomes or usage may still be billed. Check the budget before retrying.',
-            )}
+            {piTools
+              ? t(
+                  '工具或中间文本不等于最终报告。未知结果或费用保持原请求锁定，请按原ID核对。',
+                  'Tools or intermediate text are not a final report. Unknown outcome or cost keeps the original request locked; check its original ID.',
+                )
+              : t(
+                  '已完成结果保留。未知结果或用量不等于未计费，重试前请检查预算。',
+                  'Completed results are retained. Unknown outcomes or usage may still be billed. Check the budget before retrying.',
+                )}
           </p>
           <code>{run.error}</code>
         </div>
@@ -1097,7 +1128,7 @@ export function RunWorkspace({
           )}
         </AppDialog>
       )}
-      {recoveryMode && (
+      {!coding && !piTools && recoveryMode && (
         <Suspense fallback={null}>
           <RunRecovery
             key={`${run.id}-${recoveryMode}`}

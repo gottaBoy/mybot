@@ -274,11 +274,23 @@ CREATE TABLE IF NOT EXISTS plan_suggestion_jobs (
  state TEXT NOT NULL CHECK(state IN ('prepared','applying','applied','discarded','unknown','rejected')),
  run_id TEXT UNIQUE REFERENCES runs(id), artifact_id TEXT REFERENCES artifacts(id),
  created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+ outcome_unknown INTEGER NOT NULL DEFAULT 0,
  CHECK((state='applied' AND run_id IS NOT NULL) OR
        (state IN ('prepared','applying','discarded','unknown','rejected') AND run_id IS NULL))
 );
 CREATE UNIQUE INDEX IF NOT EXISTS plan_suggestion_jobs_prepared
  ON plan_suggestion_jobs(task_id) WHERE state IN ('prepared','applying','unknown');
+CREATE TABLE IF NOT EXISTS pi_tool_jobs (
+ request_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ candidate_hash TEXT NOT NULL, input_hash TEXT NOT NULL, candidate TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('prepared','applied','discarded')),
+ run_id TEXT UNIQUE REFERENCES runs(id), created_at TEXT NOT NULL,
+ outcome_unknown INTEGER NOT NULL DEFAULT 0 CHECK(outcome_unknown IN (0,1)),
+ CHECK((state='applied' AND run_id IS NOT NULL) OR (state!='applied' AND run_id IS NULL))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS pi_tool_jobs_prepared
+ ON pi_tool_jobs(task_id) WHERE state='prepared';
+CREATE INDEX IF NOT EXISTS pi_tool_jobs_task ON pi_tool_jobs(task_id);
 """
 
 
@@ -325,6 +337,9 @@ class Store:
             for column in ("discarded_at", "discarded_candidate"):
                 if column not in turn_columns:
                     db.execute(f"ALTER TABLE task_turns ADD COLUMN {column} TEXT")
+            suggestion_columns = {row["name"] for row in db.execute("PRAGMA table_info(plan_suggestion_jobs)")}
+            if "outcome_unknown" not in suggestion_columns:
+                db.execute("ALTER TABLE plan_suggestion_jobs ADD COLUMN outcome_unknown INTEGER NOT NULL DEFAULT 0")
         os.chmod(self.path, 0o600)
 
     @contextmanager
@@ -350,6 +365,20 @@ class Store:
             "INSERT INTO events(id,run_id,entity_id,kind,actor,payload,created_at) VALUES(?,?,?,?,?,?,?)",
             (uid(), run_id, entity_id, kind, actor, dump(payload), now()),
         )
+
+    @staticmethod
+    def require_request_id_available(db, request_id, exclude=()):
+        for table, code in (
+            ("runs", "run_request_conflict"), ("task_turns", "task_turn_request_conflict"),
+            ("coding_jobs", "coding_request_conflict"), ("recovery_intents", "recovery_intent_request_id_conflict"),
+            ("plan_suggestion_jobs", "plan_suggestion_request_conflict"), ("pi_tool_jobs", "pi_tools_request_conflict"),
+            ("task_plan_operations", "task_plan_request_conflict"),
+            ("task_plan_revision_operations", "task_plan_request_conflict"),
+        ):
+            if table not in exclude and db.execute(
+                f"SELECT 1 FROM {table} WHERE request_id=?", (request_id,),
+            ).fetchone():
+                raise ValueError(code)
 
     def add(self, table: str, values: dict, kind: str, actor="user") -> dict:
         allowed = {"projects", "models", "tasks"}
@@ -809,6 +838,7 @@ class Store:
                         or existing.get("run_kind", "execution") != run_kind):
                     raise ValueError("Request ID was already used with different input")
                 return existing
+            self.require_request_id_available(db, request_id, {"runs"})
             dependencies = self._require_no_task_turn(db, task_id, own_suggestion_id=own_suggestion_id)
             require_task_plan_scope(context.get("task_plan_scope"), dependencies)
             active = db.execute(
@@ -837,13 +867,15 @@ class Store:
 
     @staticmethod
     def _require_no_task_turn(db, task_id, own_suggestion_id=None):
+        from .pi_tool_runs import require_no_lock
+        require_no_lock(db, task_id)
         if db.execute(
             "SELECT 1 FROM coding_jobs WHERE task_id=? AND state='prepared'", (task_id,),
         ).fetchone():
             raise ValueError("coding_prepared_pending")
         if db.execute(
             "SELECT 1 FROM plan_suggestion_jobs WHERE task_id=? "
-            "AND state IN ('prepared','applying','unknown') "
+            "AND (state IN ('prepared','applying','unknown') OR outcome_unknown=1) "
             "AND (? IS NULL OR request_id != ?)",
             (task_id, own_suggestion_id, own_suggestion_id),
         ).fetchone():
@@ -861,6 +893,8 @@ class Store:
             raise KeyError(identifier)
         if run["context"].get("mode") == "coding-v1":
             raise ValueError("coding_recovery_requires_new_attempt")
+        if run["context"].get("mode") == "pi-tools-v1":
+            raise ValueError("pi_tools_recovery_unsupported")
         facts = [
             [decode(row) for row in db.execute(f"SELECT * FROM {table} WHERE run_id=?", (identifier,))]
             for table in ("agents", "calls", "artifacts")
@@ -942,6 +976,7 @@ class Store:
                 if existing["source_run_id"] != source_id or existing["input_hash"] != input_hash:
                     raise ValueError("recovery_intent_request_id_conflict")
                 return public_recovery_intent(existing)
+            self.require_request_id_available(db, request_id, {"recovery_intents"})
             self._require_no_recovery_intent(db, source_id)
             if db.execute("SELECT 1 FROM runs WHERE request_id=?", (request_id,)).fetchone():
                 raise ValueError("recovery_intent_request_id_conflict")
@@ -1116,6 +1151,9 @@ class Store:
             if existing.get("source_run_id") != identifier or existing["context"].get("retry_request_hash") != request_hash:
                 raise ValueError("retry_request_id_conflict")
             return existing
+        self.require_request_id_available(
+            db, request_id, {"runs", "recovery_intents"} if own_intent_id == request_id else {"runs"},
+        )
         if db.execute("SELECT 1 FROM task_turns WHERE request_id=?", (request_id,)).fetchone():
             raise ValueError("task_turn_request_conflict")
         self._require_no_recovery_intent(db, identifier, own_intent_id)
@@ -1191,18 +1229,40 @@ class Store:
         return decode(db.execute("SELECT * FROM runs WHERE id=?", (new_id,)).fetchone())
 
     def claim(self) -> dict | None:
+        from .plan_suggestions import PlanSuggestionError
+        from .task_turns import TaskTurnError
         with self.transaction() as db:
-            row = db.execute("SELECT id,task_id,context FROM runs WHERE status='queued' ORDER BY created_at LIMIT 1").fetchone()
+            row = db.execute("SELECT * FROM runs WHERE status='queued' ORDER BY created_at LIMIT 1").fetchone()
             if not row:
                 return None
             try:
-                dependencies = require_dependencies(db, row["task_id"])
-                require_run_scope(json.loads(row["context"]), dependencies)
-            except TaskPlanError as error:
+                context = json.loads(row["context"])
+                if context.get("mode") == "pi-tools-v1":
+                    from .pi_tool_runs import verify_current, require_no_lock, run_candidate
+                    if db.execute("SELECT 1 FROM calls WHERE run_id=?", (row["id"],)).fetchone():
+                        raise ValueError("pi_tools_restart_replay_forbidden")
+                    require_no_lock(db, row["task_id"], row["request_id"])
+                    verify_current(db, row["task_id"], run_candidate(db, decode(row)))
+                if context.get("mode") == "plan-suggestion-v1":
+                    from .plan_suggestions import PlanSuggestionService
+                    from .task_turns import TaskTurnService
+                    TaskTurnService.require_mutexes(
+                        db, row["task_id"], own_suggestion_id=row["request_id"],
+                        own_run_id=row["id"],
+                    )
+                    PlanSuggestionService.require_planning_scope(
+                        db, row["task_id"], context.get("task_plan_scope"),
+                    )
+                    dependencies = None
+                else:
+                    dependencies = require_dependencies(db, row["task_id"])
+                    require_run_scope(context, dependencies)
+            except (TaskPlanError, ValueError, TaskTurnError, PlanSuggestionError) as error:
+                code = error.code if hasattr(error, "code") else str(error)
                 db.execute("UPDATE runs SET status='failed',error=?,ended_at=? WHERE id=?",
-                           (error.code, now(), row["id"]))
+                           (code, now(), row["id"]))
                 self.event(db, "run.failed", {
-                    "error": error.code, "task_dependencies": error.dependencies,
+                    "error": code, "task_dependencies": getattr(error, "dependencies", None),
                 }, row["id"])
                 return None
             db.execute("UPDATE runs SET status='running',started_at=COALESCE(started_at,?),error=NULL WHERE id=?", (now(), row["id"]))
@@ -1247,6 +1307,14 @@ class Store:
     def start_call(self, run_id: str, agent: dict, model: dict) -> str:
         with self.transaction() as db:
             run = decode(db.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone())
+            if run["context"].get("mode") == "pi-tools-v1":
+                from .pi_tool_runs import run_candidate, verify_current
+                candidate = run_candidate(db, run)
+                verify_current(db, run["task_id"], candidate)
+                if run["status"] != "running" or {
+                    key: value for key, value in model.items() if key != "_timeout_seconds"
+                } != candidate["model"]:
+                    raise ValueError("pi_tools_call_identity_changed")
             if run["status"] == "cancel_requested":
                 raise ValueError("Cancellation requested")
             used = db.execute("SELECT count(*) FROM calls WHERE run_id=?", (run_id,)).fetchone()[0]
@@ -1271,6 +1339,10 @@ class Store:
                         duration, error, now(), identifier))
             db.execute("UPDATE calls SET error_detail=? WHERE id=?",
                        (dump(error_detail or {}), identifier))
+            from .pi_tool_runs import unknown_call
+            current = db.execute("SELECT * FROM calls WHERE id=?", (identifier,)).fetchone()
+            if unknown_call(current):
+                db.execute("UPDATE pi_tool_jobs SET outcome_unknown=1 WHERE run_id=?", (row["run_id"],))
             self.event(db, f"model.{status}", {
                 "duration_ms": duration, "error": error,
                 "error_detail": error_detail or {},
@@ -1326,6 +1398,13 @@ class Store:
             raise KeyError(identifier)
         if json.loads(row["context"]).get("mode") == "coding-v1" and action != "cancel":
             raise ValueError("coding_control_not_supported")
+        if json.loads(row["context"]).get("mode") == "pi-tools-v1" and action != "cancel":
+            raise ValueError("pi_tools_control_unsupported")
+        if json.loads(row["context"]).get("mode") == "pi-tools-v1":
+            from .pi_tool_runs import job_unknown
+            job = db.execute("SELECT * FROM pi_tool_jobs WHERE run_id=?", (identifier,)).fetchone()
+            if job is None or job_unknown(db, job):
+                raise ValueError("pi_tools_outcome_unknown_get_only")
         if action == "resume":
             self._require_no_recovery_intent(db, identifier, own_intent_id)
             dependencies = self._require_no_task_turn(db, row["task_id"])
@@ -1379,12 +1458,36 @@ class Store:
                 "WHERE state='applying'", (now(),),
             )
             db.execute(
-                "UPDATE plan_suggestion_jobs SET state='unknown',updated_at=? "
+                "UPDATE plan_suggestion_jobs SET outcome_unknown=1,updated_at=? "
                 "WHERE state='applied' AND run_id IN ("
                 "SELECT id FROM runs WHERE status IN "
-                "('queued','running','pause_requested','cancel_requested','paused','interrupted'))",
+                "('queued','running','pause_requested','cancel_requested','paused','interrupted')"
+                " AND EXISTS(SELECT 1 FROM calls WHERE calls.run_id=runs.id))",
                 (now(),),
             )
+            # Authorization stays applied; unknown execution is independent of its receipt.
+            from .pi_tool_runs import job_unknown
+            for job in db.execute("SELECT * FROM pi_tool_jobs WHERE state='applied'").fetchall():
+                run = decode(db.execute("SELECT * FROM runs WHERE id=?", (job["run_id"],)).fetchone())
+                started = db.execute("SELECT 1 FROM calls WHERE run_id=?", (job["run_id"],)).fetchone()
+                if job_unknown(db, job) or (started and run["status"] in ACTIVE) or db.execute(
+                    "SELECT 1 FROM calls WHERE run_id=? AND status='running'", (job["run_id"],),
+                ).fetchone():
+                    db.execute("UPDATE pi_tool_jobs SET outcome_unknown=1 WHERE request_id=?", (job["request_id"],))
+                db.execute(
+                    "UPDATE calls SET status='interrupted',error='server_interrupted',ended_at=? "
+                    "WHERE run_id=? AND status='running'", (now(), job["run_id"]),
+                )
+                if started and run["status"] == "queued":
+                    db.execute(
+                        "UPDATE runs SET status='failed',error='pi_tools_restart_replay_forbidden',ended_at=? WHERE id=?",
+                        (now(), job["run_id"]),
+                    )
+                elif not started and run["status"] in ACTIVE - {"queued"}:
+                    db.execute(
+                        "UPDATE runs SET status=?,error='pi_tools_interrupted_before_call',ended_at=? WHERE id=?",
+                        ("canceled" if run["status"] == "cancel_requested" else "failed", now(), job["run_id"]),
+                    )
             tests = db.execute("SELECT * FROM model_tests WHERE state='running'").fetchall()
             for row in tests:
                 db.execute(

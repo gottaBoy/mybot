@@ -1,0 +1,226 @@
+{
+  "fixture": true,
+  "runtime": "Actual pinned Pi SDK and owned loopback SSE; model replies are deterministic fixtures",
+  "actual": "Application HTTP, SQLite, worker, native tool transcript, frozen reads and report review",
+  "checks": [
+    "Saving Project, Tasks and explicit Pi model configurations starts zero SDK requests",
+    "Pi dialog defaults to no model/no files; keyboard explicitly selects a model and preview creates zero Runs or Calls"
+  ],
+  "errors": [],
+  "external": [],
+  "reads": [
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/8f1f2f0168724b88bb9a564431ce7787/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/8f1f2f0168724b88bb9a564431ce7787/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/pi-tools/2b82b214-e35d-4b1f-b8c5-a6b104e30858",
+      "method": "GET"
+    }
+  ],
+  "writes": [
+    {
+      "path": "/api/auth",
+      "method": "POST"
+    },
+    {
+      "path": "/api/projects",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/pi-tools/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/47996963a4d246018de696aa008e7bf1/pi-tools/prepare",
+      "method": "POST"
+    }
+  ],
+  "screenshots": [
+    "explicit-empty-model-files.png",
+    "reviewed-frozen-candidate.png",
+    "prepare-response-lost.png"
+  ],
+  "geometry": [],
+  "failure": "TimeoutError: locator.waitFor: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('pi-tool-dialog').getByText('Prepared; no model called', { exact: true }) to be visible\u001b[22m\n"
+}

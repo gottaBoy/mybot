@@ -1,0 +1,2337 @@
+{
+  "fixture": true,
+  "timestamp": "2026-11-29T13:57:44.891Z",
+  "browser": "154.0.8037.57",
+  "node": "v24.21.0",
+  "presentation": "production",
+  "runtime": "Actual pinned Pi SDK and owned loopback SSE; model replies are deterministic fixtures",
+  "actual": "Application HTTP, SQLite, worker, native tool transcript, frozen reads and report review",
+  "checks": [
+    "Saving Project, Tasks and explicit Pi model configurations starts zero SDK requests",
+    "Pi dialog defaults to no model/no files; keyboard explicitly selects a model and preview creates zero Runs or Calls",
+    "Lost preparation response preserves its exclusive URL ID; reload GET recovers exact prepared candidate with fresh unchecked execution consent",
+    "Real pinned SDK read/search native tool results produce exactly two Calls and one pending report; lost execute uses original GET and navigates the same Task Run",
+    "Pi final report uses the existing explicit human review; model completion never auto-accepts it",
+    "Independently hydrated prepared job reopens by original ID, renders three styles/both modes/Chinese 390 without overflow, and requires keyboard-confirmed discard with Escape focus restoration",
+    "One Run/report/audit component tree renders across three styles, both modes, English desktop and Chinese mobile with actual computed token differences",
+    "Real SDK ten-second timeout creates one failed unknown Call, no report, and a persisted GET-only Task lock without discard/retry",
+    "Real SDK connection loss retains its original request lock through a synthetic 404 and later GET; no execute replay, replacement or discard occurs",
+    "Final isolated SQLite counts and source hashes confirm no original-source writes, no hidden SDK retries, no browser page errors and no external browser HTTP"
+  ],
+  "errors": [],
+  "external": [],
+  "reads": [
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools/f20cf8b2-099e-4556-a785-19dd6a20c083",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools/f20cf8b2-099e-4556-a785-19dd6a20c083",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ec3e611cd6b34870866ebf53d6f93f0b",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools/695320ac-2cc5-46ec-9592-912a94e5165d",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/ac4acf0f28c34d6ea91d27c9862fd363",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools/695320ac-2cc5-46ec-9592-912a94e5165d",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools/695320ac-2cc5-46ec-9592-912a94e5165d",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools/695320ac-2cc5-46ec-9592-912a94e5165d",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/f8332faf-78ec-4f9d-823c-14a62b168657",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/8a359c6843d54cbb8eaa8d181f7801b2",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/8a359c6843d54cbb8eaa8d181f7801b2",
+      "method": "GET"
+    },
+    {
+      "path": "/api/runs/8a359c6843d54cbb8eaa8d181f7801b2",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/f8332faf-78ec-4f9d-823c-14a62b168657",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/040396bbb347431e8bff296b2450b9bc/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/turns",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/f8332faf-78ec-4f9d-823c-14a62b168657",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/f8332faf-78ec-4f9d-823c-14a62b168657",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/f8332faf-78ec-4f9d-823c-14a62b168657",
+      "method": "GET"
+    }
+  ],
+  "writes": [
+    {
+      "path": "/api/auth",
+      "method": "POST"
+    },
+    {
+      "path": "/api/projects",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools/prepare",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/dfc0da29fdd54086b147acbaa823dcee/pi-tools/f20cf8b2-099e-4556-a785-19dd6a20c083/execute",
+      "method": "POST"
+    },
+    {
+      "path": "/api/artifacts/23d374d5c06d43d7b1873172601451d8/decision",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/prepare",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/8c9256adfe8340f9a32af3ceb31fffeb/pi-tools/2d24241e-ecf5-4c25-80cd-594289a115cf/discard",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools/prepare",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/8ae2a78872b940879767e77e16d630c3/pi-tools/695320ac-2cc5-46ec-9592-912a94e5165d/execute",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/preview",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/prepare",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks/7072a84901754280bdb780d7d5b1e8a8/pi-tools/f8332faf-78ec-4f9d-823c-14a62b168657/execute",
+      "method": "POST"
+    }
+  ],
+  "screenshots": [
+    "explicit-empty-model-files.png",
+    "reviewed-frozen-candidate.png",
+    "prepare-response-lost.png",
+    "prepared-reopen-fresh-consent.png",
+    "execute-response-lost.png",
+    "native-tools-report-audit.png",
+    "prepared-neutral-light.png",
+    "prepared-neutral-dark.png",
+    "prepared-neutral-dark-actions.png",
+    "prepared-zira-light.png",
+    "prepared-zira-dark.png",
+    "prepared-zira-dark-actions.png",
+    "prepared-y2k-light.png",
+    "prepared-y2k-dark.png",
+    "prepared-y2k-dark-actions.png",
+    "explicit-discard-confirmation.png",
+    "run-neutral-light.png",
+    "run-neutral-dark.png",
+    "run-zira-light.png",
+    "run-zira-dark.png",
+    "run-y2k-light.png",
+    "run-y2k-dark.png",
+    "timeout-original-lock.png",
+    "unknown-original-get-lock.png"
+  ],
+  "geometry": [
+    {
+      "kind": "prepared",
+      "style": "neutral",
+      "mode": "light",
+      "viewport": 1440,
+      "document": 1440,
+      "outside": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #1c1f22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "prepared",
+      "style": "neutral",
+      "mode": "dark",
+      "viewport": 390,
+      "document": 390,
+      "outside": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #1c1f22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "prepared",
+      "style": "zira",
+      "mode": "light",
+      "viewport": 1440,
+      "document": 1440,
+      "outside": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "body": "light-dark(#ffffff, #161a22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "prepared",
+      "style": "zira",
+      "mode": "dark",
+      "viewport": 390,
+      "document": 390,
+      "outside": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "body": "light-dark(#ffffff, #161a22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "prepared",
+      "style": "y2k",
+      "mode": "light",
+      "viewport": 1440,
+      "document": 1440,
+      "outside": [],
+      "color": "rgb(45, 36, 27)",
+      "font": "Poppins, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #16182b)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "prepared",
+      "style": "y2k",
+      "mode": "dark",
+      "viewport": 390,
+      "document": 390,
+      "outside": [],
+      "color": "rgb(237, 239, 252)",
+      "font": "Poppins, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #16182b)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "run",
+      "style": "neutral",
+      "mode": "light",
+      "viewport": 1440,
+      "document": 1440,
+      "outside": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #1c1f22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "run",
+      "style": "neutral",
+      "mode": "dark",
+      "viewport": 390,
+      "document": 390,
+      "outside": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #1c1f22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "run",
+      "style": "zira",
+      "mode": "light",
+      "viewport": 1440,
+      "document": 1440,
+      "outside": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "body": "light-dark(#ffffff, #161a22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "run",
+      "style": "zira",
+      "mode": "dark",
+      "viewport": 390,
+      "document": 390,
+      "outside": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "body": "light-dark(#ffffff, #161a22)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "run",
+      "style": "y2k",
+      "mode": "light",
+      "viewport": 1440,
+      "document": 1440,
+      "outside": [],
+      "color": "rgb(45, 36, 27)",
+      "font": "Poppins, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #16182b)",
+      "surface": "",
+      "radius": "8px"
+    },
+    {
+      "kind": "run",
+      "style": "y2k",
+      "mode": "dark",
+      "viewport": 390,
+      "document": 390,
+      "outside": [],
+      "color": "rgb(237, 239, 252)",
+      "font": "Poppins, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "body": "light-dark(#ffffff, #16182b)",
+      "surface": "",
+      "radius": "8px"
+    }
+  ],
+  "execution": {
+    "task_id": "dfc0da29fdd54086b147acbaa823dcee",
+    "request_id": "f20cf8b2-099e-4556-a785-19dd6a20c083",
+    "candidate_hash": "3eaba91810e75adcb7dcd6acaabeef2f056313b79f6186c60db588460c99ecd9",
+    "run_id": "ec3e611cd6b34870866ebf53d6f93f0b",
+    "run_status": "succeeded",
+    "calls": 2,
+    "report_count": 1,
+    "tool_events": 4,
+    "prepare_posts": 1,
+    "execute_posts": 1,
+    "call_usage": [
+      {
+        "input_tokens": 20,
+        "output_tokens": 7,
+        "diagnostics": {
+          "sdk_version": "1.5.0",
+          "workspace_isolated": true,
+          "credentials_isolated": true,
+          "requests": 1,
+          "events": 5,
+          "http_status": 200,
+          "fixed_tools": true,
+          "resources_disabled": true,
+          "session_in_memory": true,
+          "retries_disabled": true,
+          "cache_warming_disabled": true,
+          "outcome_unknown": false,
+          "native_input_tokens": 15,
+          "cache_read_tokens": 3,
+          "cache_write_tokens": 2,
+          "cache_tokens_are_input_subset": true,
+          "usage_reported": true,
+          "process_reaped": true
+        }
+      },
+      {
+        "input_tokens": 20,
+        "output_tokens": 7,
+        "diagnostics": {
+          "sdk_version": "1.5.0",
+          "workspace_isolated": true,
+          "credentials_isolated": true,
+          "requests": 1,
+          "events": 11,
+          "http_status": 200,
+          "fixed_tools": true,
+          "resources_disabled": true,
+          "session_in_memory": true,
+          "retries_disabled": true,
+          "cache_warming_disabled": true,
+          "outcome_unknown": false,
+          "native_input_tokens": 15,
+          "cache_read_tokens": 3,
+          "cache_write_tokens": 2,
+          "cache_tokens_are_input_subset": true,
+          "usage_reported": true,
+          "process_reaped": true
+        }
+      }
+    ]
+  },
+  "timeout": {
+    "task_id": "8ae2a78872b940879767e77e16d630c3",
+    "request_id": "695320ac-2cc5-46ec-9592-912a94e5165d",
+    "run_id": "ac4acf0f28c34d6ea91d27c9862fd363",
+    "status": "failed",
+    "error": "pi_tools_call_timeout_outcome_unknown",
+    "outcome_unknown": true,
+    "calls": 1,
+    "execute_posts": 1,
+    "discard_posts": 0
+  },
+  "unknown": {
+    "task_id": "7072a84901754280bdb780d7d5b1e8a8",
+    "request_id": "f8332faf-78ec-4f9d-823c-14a62b168657",
+    "run_id": "8a359c6843d54cbb8eaa8d181f7801b2",
+    "status": "failed",
+    "error": "pi_tools_connection_outcome_unknown",
+    "outcome_unknown": true,
+    "calls": 1,
+    "execute_posts": 1,
+    "discard_posts": 0
+  },
+  "final": {
+    "fixture": true,
+    "frontend_build": "production",
+    "runtime": "Actual pinned Pi SDK; owned localhost SSE model fixture",
+    "endpoint": "http://127.0.0.1:41957/explicit/v1",
+    "calls": 4,
+    "requests": [
+      {
+        "model": "mybot-pi-tools",
+        "path": "/explicit/v1/chat/completions",
+        "max_tokens": 1800,
+        "stream": true,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "tool_names": [
+          "read_selected_file",
+          "search_selected_text"
+        ],
+        "tool_result_count": 0,
+        "tool_result_ids": [],
+        "selected_body_in_results": false,
+        "selected_body_in_initial_messages": false,
+        "messages_sha256": "3c5252b5f9954a7761c0fd4ad43865de8c1e56274e60d2a952f614ca91e8f208",
+        "authorization_present": false
+      },
+      {
+        "model": "mybot-pi-tools",
+        "path": "/explicit/v1/chat/completions",
+        "max_tokens": 1800,
+        "stream": true,
+        "message_roles": [
+          "system",
+          "user",
+          "assistant",
+          "tool",
+          "tool"
+        ],
+        "tool_names": [
+          "read_selected_file",
+          "search_selected_text"
+        ],
+        "tool_result_count": 2,
+        "tool_result_ids": [
+          "fixture-read",
+          "fixture-search"
+        ],
+        "selected_body_in_results": true,
+        "selected_body_in_initial_messages": false,
+        "messages_sha256": "62ad821ea50bfef18017cd00242427086bf902eeb99943ecce0e7a6b501a7430",
+        "authorization_present": false
+      },
+      {
+        "model": "mybot-pi-tools-timeout",
+        "path": "/explicit/v1/chat/completions",
+        "max_tokens": 1800,
+        "stream": true,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "tool_names": [
+          "read_selected_file",
+          "search_selected_text"
+        ],
+        "tool_result_count": 0,
+        "tool_result_ids": [],
+        "selected_body_in_results": false,
+        "selected_body_in_initial_messages": false,
+        "messages_sha256": "8f4595d5d0c1ff7545fd83188c159e772c4d4d5bd73238dc56ca0820f037f38f",
+        "authorization_present": false
+      },
+      {
+        "model": "mybot-pi-tools-unknown",
+        "path": "/explicit/v1/chat/completions",
+        "max_tokens": 1800,
+        "stream": true,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "tool_names": [
+          "read_selected_file",
+          "search_selected_text"
+        ],
+        "tool_result_count": 0,
+        "tool_result_ids": [],
+        "selected_body_in_results": false,
+        "selected_body_in_initial_messages": false,
+        "messages_sha256": "4eddb6fc51de9986f5df13b24eb1875a21abb9e64040df57ef9fefc90b20bf90",
+        "authorization_present": false
+      }
+    ],
+    "counts": {
+      "projects": 1,
+      "tasks": 4,
+      "models": 3,
+      "runs": 3,
+      "calls": 4,
+      "artifacts": 1,
+      "events": 43,
+      "pi_tool_jobs": 4
+    },
+    "initial_hashes": {
+      "src/selected.py": "509c08b3ff6483db83f027fd98c8f1bf19d3ea2a9e02655fb5e9aae43951f10f",
+      "README.md": "6e21bdb9e27741398227261959aa68cd62fdb5eca2ae353a4583da274817490c"
+    },
+    "current_hashes": {
+      "src/selected.py": "509c08b3ff6483db83f027fd98c8f1bf19d3ea2a9e02655fb5e9aae43951f10f",
+      "README.md": "6e21bdb9e27741398227261959aa68cd62fdb5eca2ae353a4583da274817490c"
+    },
+    "fixture_writes": []
+  }
+}

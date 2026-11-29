@@ -950,3 +950,40 @@ git -C /tmp/mybot-upstream-astryx rev-parse HEAD
   证据`frontend/evidence/coding-core-2026-11-25/`和`tests/test_coding.py`。
 - 这是Linux本机受限进程，不是VM、通用Shell沙箱或完整安全审计；没有认证Windows/macOS、
   新ABI、其他内核、第三方测试插件/服务/容器，也不证明不存在内核或侧信道风险。
+
+## 40. Orca执行管理与多Agent编排研究（2026-11-29）
+
+- 身份：`stablyai/orca`，本批固定提交
+  `67e7d0eba6427da4253c5d2339326317786c2b56`；根LICENSE为MIT/
+  Lovecast Inc.2026。本机CLI自报1.4.281，不据此断言安装包与该提交一致。
+- 阅读范围：README/LICENSE、官方orchestration/native-chat/agents-sessions/
+  remote-servers/mobile/hooks-memory文档、共享mutation request、runtime capabilities、
+  session-workers和agent-session-capabilities TypeScript合同；目录观察与实际源码阅读分开记录。
+  路径、发现、mybot采用优先级与缺口见[Orca能力研究](REA_ORCA_CAPABILITIES.md)。
+- 观察：Task/Dispatch/worker会话分别建模；mutation保存原request与状态/结果，
+  `absent`明确不构成“什么都没发生”的证明；
+  会话合同显式支持rewind/fork/steering和审批执行归属，replay-only受版本能力约束；
+  UI、终端、运行主机和配对设备有独立生命周期。
+- 采用建议：先完成现有Pi受限工具闭环，再做Harness/ModelPort、
+  worker派发账本、Agent提问/人工决定和多端事件接续；受控worktree/远端runtime另立合同。
+  mybot继续拥有预算/权限/测试/报告验收，不将worker_done、目录隔离或能力广告当验收。
+- 限制：未复制源码/UI/资产，未运行上游测试或远端/手机部署。完整src树下载中断，
+  不作为完整扫描证据。当前开发中有限Orca CLI派发/提问/回报有效，不等于mybot运行时接入。
+
+## 41. Pi原生工具单步协议采用（2026-11-29）
+
+- 身份：沿用`runtime/pi/package-lock.json`锁定的
+  `@earendil-works/pi-coding-agent@1.5.0`及既有完整npm integrity，不安装或升级。
+  registry tarball未提供gitHead，不捏造与早期研究Git提交的逐字节关系。
+- 已读安装源码/类型：`dist/core/model-runtime`、`sdk`、`extensions/types`、
+  `tools/tool-definition-wrapper`和原生assistant/toolResult协议；自有
+  `bridge-tools.mjs`仅调用可信SDK流接口，未复制上游实现或UI。
+- 观察：SDK自动Agent loop可能在工具结果后再次请求；故mybot使用host-stepped
+  原生工具协议，每次SDK step一POST、一持久化Call。固定工具声明、精确transcript、
+  raw usage/cache子集和process cleanup均由本地合同验证。
+- 适配：保留无工具Pi文本bridge，新增独立受限工具bridge/Run模式；仅冻结内存资料读取/
+  字面搜索，显式预算/授权/unknown原ID核对，没有隐式工具、账号、资源、history或fallback。
+- 验证：72原生SDK协议检查及既有71Pi检查通过；实际localhostSSE和两个独立
+  development/production浏览器fixture证明协议/应用持久化路径。模型为fixture文本，
+  不代表真实Provider质量或恶意依赖OS隔离；Pi仍属本地可信依赖边界。
+  最终证据与范围见ADR-0039及`frontend/evidence/pi-tools-2026-11-29/README.md`。

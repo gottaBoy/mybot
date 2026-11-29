@@ -1,0 +1,139 @@
+{
+  "fixture": true,
+  "runtime": "Actual pinned Pi SDK and owned loopback SSE; model replies are deterministic fixtures",
+  "actual": "Application HTTP, SQLite, worker, native tool transcript, frozen reads and report review",
+  "checks": [
+    "Saving Project, Tasks and explicit Pi model configurations starts zero SDK requests"
+  ],
+  "errors": [],
+  "external": [],
+  "reads": [
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/state",
+      "method": "GET"
+    },
+    {
+      "path": "/api/bootstrap",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/workspace/counts",
+      "method": "GET"
+    },
+    {
+      "path": "/api/project-references",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/plan",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/pi-tools",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/coding",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/plan-suggestions",
+      "method": "GET"
+    },
+    {
+      "path": "/api/projects/75e2dd5907cb4b00ae3edc21a385f34e/detail",
+      "method": "GET"
+    },
+    {
+      "path": "/api/tasks/9efffb3db92340f0bb2fb4359a8edbfa/turns",
+      "method": "GET"
+    }
+  ],
+  "writes": [
+    {
+      "path": "/api/auth",
+      "method": "POST"
+    },
+    {
+      "path": "/api/projects",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/models",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    },
+    {
+      "path": "/api/tasks",
+      "method": "POST"
+    }
+  ],
+  "screenshots": [
+    "explicit-empty-model-files.png"
+  ],
+  "geometry": [],
+  "failure": "Error: Timed out: keyboard selects explicit Pi model"
+}

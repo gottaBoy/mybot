@@ -42,7 +42,9 @@ export function readLegacyTaskWorkspace(
   )
     throw new MissingTaskWorkspaceError('task_workspace_missing')
   const history = data.runs
-    .filter((run) => run.task_id === taskId)
+    .filter(
+      (run) => run.task_id === taskId && run.run_kind !== 'plan_suggestion',
+    )
     .map(minimalRun)
     .sort((left, right) =>
       left.created_at === right.created_at

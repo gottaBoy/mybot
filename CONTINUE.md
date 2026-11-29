@@ -1,5 +1,34 @@
 # 下次从这里继续
 
+更新：2026-11-29（Asia/Singapore），用户新增Orca开源能力分析，原Pi工具实现继续。
+研究固定`stablyai/orca@67e7d0eba6427da4253c5d2339326317786c2b56`，
+见[能力研究与采用建议](docs/REA_ORCA_CAPABILITIES.md)和OPEN_SOURCE_RESEARCH第40节。
+只阅读有限官方文档/共享合同/目录，不复制UI或源码，不把当前开发Orca编排冒充mybot接入。
+建议顺序：现Pi闭环→Harness/ModelPort→worker派发账本→提问/人工决定→多端事件接续；
+受控worktree/远端runtime及更广权限另立合同。
+
+已交付：按[ADR-0039](docs/decisions/ADR-0039-durable-pi-tool-runs.md)和
+[实施计划](docs/CORE_PI_TOOLS_PLAN_2026-11-29.md)接Pi真实原生工具桥、durable
+Job/Run/Call/Event和同一Task前端。独立review重现并修复context.models漂移与flat首次
+计划发布绕锁；最后将planning互斥与执行依赖分开，允许前置/children未接受时生成建议，
+Pi prepared/unknown仍阻。原生SDK协议72+旧Pi71通过；root全量1742Python在最终
+planning修正前通过，修正后相关167与root最终97通过；前端2658/92file/tsc/build通过。
+两fresh浏览器各10check，共45最终PNG/24geometry，三style双mode/英文1440/中文390，
+pageerror与外部HTTP均0；实际SDK/HTTP/SQLite/Worker真实，模型正文fixture，不是付费质量认证。
+单fixture4SDK请求：2Call read/search→report、1timeout、1disconnect；lost prepare/execute
+各1POST后原ID GET，重开freshconsent、discard、404不解锁、原文件hash保持。
+StrictMode初始核对被cleanup abort但operation未释放的浏览器缺陷已修并有回归。
+源码/浏览器证据见`frontend/evidence/pi-tools-2026-11-29/README.md`，保留5次早期失败。
+Orca run=`run_0e2d45a360d3`各worker已结算，临时服务停止。
+
+发现旧主4180进程已停止，未把curl失败当正常健康；一致backup/Store副本演练/原列原行比对后
+独立进程恢复PID988307，5173原进程保持。cap pi_tools_v1=true仅本地runtime可用，不是模型
+可达测试。4GET+桌面/390只读后原记录一致：1Project/1Task/6Run/1model/18Agent/17Call/
+6Artifact/157Event，pi_tool_jobs0、原Workflow保留。私有备份
+`.runtime/backups/before-pi-tools-20261129T135821Z/`，700/DBlog600，不进Git；不导出正式正文/
+截图/环境或原摘要。未发起正式candidate/model/test/Run。提交push以Git回执为准。
+下一项按Orca研究建议评估Harness/ModelPort与worker派发账本，不自动扩大执行/设备权限。
+
 更新：2026-11-27（America/Los_Angeles），有界嵌套任务已验收、本机启用。
 用户继续既有多Agent/核心交付/提交push授权，起点73191b1已push且干净。
 [实施计划](docs/CORE_NESTED_PLAN_2026-11-27.md)、
@@ -69,11 +98,9 @@ SIGTERM锁释放，同command/cwd/env启动896247；5173原进程保持，两新
 无原正文/截图/环境/原摘要导出，旧PID脚本不可重跑，不热覆盖回退。
 临时4187/4188/4189/5176/5177/5178已停，主4180/5173保留。
 
-下一核心：**AI建议拆解首版已完成（ADR-0037）**：显式模型/预算/资料确认、严格一次
-建议调用、独立Artifact、原ID核对、人工导入现有计划编辑器后发布。当前提交前仍需完成
-全量回归、前端生产构建、浏览器专项和主入口只读核对；随后可推进更多runtime/Pi受限
-工具Harness。没有自动AI规划/执行链、跨层依赖、通用Task完成状态、原项目应用/合并/
-部署或真实模型规模验收。
+历史下一核心由上方ADR-0039交付记录接续。AI建议拆解首版已完成；固定只读Pi工具Run
+也已交付，不代表完整Pi工具/自动规划执行链、跨层依赖、通用Task完成状态、原项目应用/
+合并/部署或真实模型规模验收。
 
 更新：2026-11-27，固定 Node.js 研发验证已验收、本机启用。
 用户“继续”沿既有多Agent/核心交付/提交push授权，起点688c232已push且干净。

@@ -54,6 +54,9 @@ from .plan_suggestions import (
     PlanSuggestionConfig, PlanSuggestionError, PlanSuggestionExecute,
     PlanSuggestionPrepare, PlanSuggestionService,
 )
+from .pi_tool_runs import (
+    PiToolConfig, PiToolExecute, PiToolPrepare, PiToolRunError, PiToolRunService, step_available,
+)
 from .task_query import EMPTY_QUERY, MAX_PAGE, TaskQueryError, parse_task_query, read_task_page
 from .task_turns import (
     TaskTurnCreate, TaskTurnError, TaskTurnExecute, TaskTurnPrepare, TaskTurnPreview, TaskTurnService, TurnInput,
@@ -80,6 +83,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     task_plans = TaskPlanService(store)
     task_plan_revisions = TaskPlanRevisionService(store)
     plan_suggestions = PlanSuggestionService(store, settings.workspace)
+    pi_tools = PiToolRunService(store, settings.workspace)
     sessions = {}
     login_attempts = {}
     claim_attempts = {}
@@ -112,6 +116,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     app.state.task_plans = task_plans
     app.state.task_plan_revisions = task_plan_revisions
     app.state.plan_suggestions = plan_suggestions
+    app.state.pi_tools = pi_tools
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
 
     def loopback(request):
@@ -244,6 +249,10 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     async def plan_suggestion_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
 
+    @app.exception_handler(PiToolRunError)
+    async def pi_tools_error(request, exc):
+        return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
+
     @app.exception_handler(TaskTurnError)
     async def task_turn_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
@@ -358,6 +367,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "coding_pytest": True,
                                  "coding_node_test": True,
                                  "pi_sdk": pi_sdk_available(),
+                                 "pi_tools_v1": step_available(),
                                  "task_plans": True,
                                  "task_plan_revisions": True,
                                  "nested_task_plans": True,
@@ -850,6 +860,40 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
             raise PlanSuggestionError("plan_suggestion_request_conflict")
         return plan_suggestions.discard(identifier, body)
 
+    def pi_tools_parameters(request):
+        if request.query_params:
+            raise PiToolRunError("pi_tools_parameters_invalid", 422)
+
+    @app.post("/api/tasks/{identifier}/pi-tools/preview")
+    def pi_tools_preview(identifier: str, body: PiToolConfig, request: Request):
+        pi_tools_parameters(request)
+        return pi_tools.preview(identifier, body)
+
+    @app.post("/api/tasks/{identifier}/pi-tools/prepare")
+    def pi_tools_prepare(identifier: str, body: PiToolPrepare, request: Request):
+        pi_tools_parameters(request)
+        return pi_tools.prepare(identifier, body)
+
+    @app.get("/api/tasks/{identifier}/pi-tools")
+    def pi_tools_prepared(identifier: str, request: Request):
+        pi_tools_parameters(request)
+        return pi_tools.read(identifier)
+
+    @app.get("/api/tasks/{identifier}/pi-tools/{request_id}")
+    def pi_tools_read(identifier: str, request_id: str, request: Request):
+        pi_tools_parameters(request)
+        return pi_tools.read(identifier, request_id)
+
+    @app.post("/api/tasks/{identifier}/pi-tools/{request_id}/execute")
+    def pi_tools_execute(identifier: str, request_id: str, body: PiToolExecute, request: Request):
+        pi_tools_parameters(request)
+        return pi_tools.execute(identifier, request_id, body)
+
+    @app.post("/api/tasks/{identifier}/pi-tools/{request_id}/discard")
+    def pi_tools_discard(identifier: str, request_id: str, body: PiToolExecute, request: Request):
+        pi_tools_parameters(request)
+        return pi_tools.discard(identifier, request_id, body)
+
     def coding_parameters(request):
         if request.query_params:
             raise CodingError("coding_parameters_invalid", 422)
@@ -1055,6 +1099,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                 "retry_runs": store.retry_children(identifier),
                 "harness": (
                     CodingHarness if run["context"].get("mode") == "coding-v1"
+                    else engine.pi_tools if run["context"].get("mode") == "pi-tools-v1"
                     else engine.plan_suggestions if run["context"].get("mode") == "plan-suggestion-v1"
                     else LocalSuperagentHarness
                 ).describe(run, agents, calls, artifacts, events)}

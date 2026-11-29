@@ -1,0 +1,90 @@
+[
+  {
+    "seq": 16,
+    "id": "ae9e6ef30bc44e4c879c11c05abcaa66",
+    "run_id": "ec3e611cd6b34870866ebf53d6f93f0b",
+    "entity_id": null,
+    "kind": "pi_tool.started",
+    "actor": "system",
+    "payload": {
+      "call_id": "290bf9eb0eac4e7493fd728b8d613fa9",
+      "toolset_id": "pi-tool-v1",
+      "sequence": 1,
+      "tool_call_id": "fixture-read",
+      "tool_name": "read_selected_file",
+      "candidate_hash": "3eaba91810e75adcb7dcd6acaabeef2f056313b79f6186c60db588460c99ecd9",
+      "snapshot_hash": "3d75c2334cfc1fa0998da2733bbeee4709c18a7f511d91f0ec360f475ec60e2a",
+      "arguments_sha256": "13e6adaeb182e7a823bfa5aa81b8f2f50fb156768806ba79a9746e3b00f2056e",
+      "status": "started",
+      "output_bytes": 0,
+      "error_code": null
+    },
+    "created_at": "2026-11-29T13:57:48.581810+00:00"
+  },
+  {
+    "seq": 17,
+    "id": "7bd5b614a7294185bb56830e803a4801",
+    "run_id": "ec3e611cd6b34870866ebf53d6f93f0b",
+    "entity_id": null,
+    "kind": "pi_tool.completed",
+    "actor": "system",
+    "payload": {
+      "call_id": "290bf9eb0eac4e7493fd728b8d613fa9",
+      "toolset_id": "pi-tool-v1",
+      "sequence": 1,
+      "tool_call_id": "fixture-read",
+      "tool_name": "read_selected_file",
+      "candidate_hash": "3eaba91810e75adcb7dcd6acaabeef2f056313b79f6186c60db588460c99ecd9",
+      "snapshot_hash": "3d75c2334cfc1fa0998da2733bbeee4709c18a7f511d91f0ec360f475ec60e2a",
+      "arguments_sha256": "13e6adaeb182e7a823bfa5aa81b8f2f50fb156768806ba79a9746e3b00f2056e",
+      "status": "succeeded",
+      "output_bytes": 93,
+      "error_code": null
+    },
+    "created_at": "2026-11-29T13:57:48.594534+00:00"
+  },
+  {
+    "seq": 18,
+    "id": "b1fcc0df58fa4b6483ed2fb5d87c4c86",
+    "run_id": "ec3e611cd6b34870866ebf53d6f93f0b",
+    "entity_id": null,
+    "kind": "pi_tool.started",
+    "actor": "system",
+    "payload": {
+      "call_id": "290bf9eb0eac4e7493fd728b8d613fa9",
+      "toolset_id": "pi-tool-v1",
+      "sequence": 2,
+      "tool_call_id": "fixture-search",
+      "tool_name": "search_selected_text",
+      "candidate_hash": "3eaba91810e75adcb7dcd6acaabeef2f056313b79f6186c60db588460c99ecd9",
+      "snapshot_hash": "3d75c2334cfc1fa0998da2733bbeee4709c18a7f511d91f0ec360f475ec60e2a",
+      "arguments_sha256": "83c57b6216a44052c4301cdefbb474864830dc53a6114d02a494e14994644334",
+      "status": "started",
+      "output_bytes": 0,
+      "error_code": null
+    },
+    "created_at": "2026-11-29T13:57:48.608385+00:00"
+  },
+  {
+    "seq": 19,
+    "id": "021c00cf929b4e8b816d79d50731352e",
+    "run_id": "ec3e611cd6b34870866ebf53d6f93f0b",
+    "entity_id": null,
+    "kind": "pi_tool.completed",
+    "actor": "system",
+    "payload": {
+      "call_id": "290bf9eb0eac4e7493fd728b8d613fa9",
+      "toolset_id": "pi-tool-v1",
+      "sequence": 2,
+      "tool_call_id": "fixture-search",
+      "tool_name": "search_selected_text",
+      "candidate_hash": "3eaba91810e75adcb7dcd6acaabeef2f056313b79f6186c60db588460c99ecd9",
+      "snapshot_hash": "3d75c2334cfc1fa0998da2733bbeee4709c18a7f511d91f0ec360f475ec60e2a",
+      "arguments_sha256": "83c57b6216a44052c4301cdefbb474864830dc53a6114d02a494e14994644334",
+      "status": "succeeded",
+      "output_bytes": 115,
+      "error_code": null
+    },
+    "created_at": "2026-11-29T13:57:48.619101+00:00"
+  }
+]

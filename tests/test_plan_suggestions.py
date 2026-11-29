@@ -5,10 +5,13 @@ import pytest
 from fastapi.testclient import TestClient
 
 from test_workbench import fixture, post, seed, wait_status
+from test_nested_task_plans import create_nested, read
+from test_task_plans import create as create_plan, plan_case
 from workbench.plan_suggestions import (
     PlanSuggestionConfig, PlanSuggestionError, PlanSuggestionExecute,
     PlanSuggestionPrepare, PlanSuggestionService,
 )
+from workbench.pi_tool_runs import PiToolConfig, PiToolExecute, PiToolPrepare, PiToolRunService
 
 
 @pytest.fixture
@@ -26,6 +29,32 @@ def config(model):
         model_id=model["id"], files=["README.md"], max_calls=1,
         call_timeout_seconds=60, max_output_tokens=1200,
     )
+
+
+@pytest.fixture
+def nested_suggestion_case(plan_case):
+    plan_case[7]["items"].append({
+        "key": "release", "title": "Review integrated outcome",
+        "goal": "Review the accepted integration of the source analysis",
+        "acceptance": "The integration report supports the final outcome",
+        "files": ["README.md"], "depends_on": ["validate"],
+    })
+    original = create_plan(plan_case)
+    source, container, dependent = [item["task"] for item in original["result"]["plan"]["items"]]
+    return {
+        "case": plan_case, "original": original, "source": source,
+        "container": container, "dependent": dependent,
+        "definition": {"items": [
+            {"key": "part1", "title": "Analyze first part",
+             "goal": "Analyze the first explicit source boundary",
+             "acceptance": "The first source report is reviewed",
+             "files": ["README.md"], "depends_on": []},
+            {"key": "part2", "title": "Analyze second part",
+             "goal": "Analyze the accepted first part in more detail",
+             "acceptance": "The second source report is reviewed",
+             "files": ["README.md"], "depends_on": ["part1"]},
+        ]},
+    }
 
 
 def candidate(case):
@@ -265,3 +294,79 @@ def test_engine_runs_one_strict_suggestion_call_and_persists_only_suggestion_art
     assert run["artifacts"][0]["kind"] == "plan_suggestion"
     assert app.state.store.list("tasks") == [task]
     assert app.state.store.get("runs", result["run_id"])["run_kind"] == "plan_suggestion"
+
+
+def test_suggestion_prepare_and_claim_allow_container_with_unaccepted_children(nested_suggestion_case):
+    value, case = nested_suggestion_case, nested_suggestion_case["case"]
+    nested = create_nested(value)
+    container = value["container"]
+    assert read(value, container)["gate"]["ready"] is False
+    assert read(value, container)["gate"]["own_plan"]["ready"] is False
+    model = case[5]
+    service = PlanSuggestionService(case[1].state.store, case[3].workspace)
+    preview_value = service.preview(container["id"], PlanSuggestionConfig(model_id=model["id"], files=[]))
+    prepared_value = service.prepare_candidate(container["id"], PlanSuggestionPrepare(
+        request_id="suggestion-container-before-children",
+        preview_hash=preview_value["preview_hash"], candidate_hash=preview_value["candidate_hash"],
+        config=preview_value["config"], consent=True,
+    ), preview_value)
+    applied = service.execute(container["id"], PlanSuggestionExecute(
+        request_id=prepared_value["request_id"], candidate_hash=prepared_value["candidate_hash"], consent=True,
+    ))
+    claimed = case[1].state.store.claim()
+    assert claimed["id"] == applied["run_id"] and claimed["status"] == "running"
+    assert claimed["context"].get("task_plan_scope") == preview_value["source"].get("task_plan_scope")
+    assert case[2].requests == []
+
+
+def test_suggestion_prepare_and_claim_allow_child_waiting_on_ancestor_prerequisite(nested_suggestion_case):
+    value, case = nested_suggestion_case, nested_suggestion_case["case"]
+    container = value["container"]
+    gate = read(value, container)["gate"]
+    assert gate["ready"] is False
+    assert gate["prerequisites"] and gate["prerequisites"][0]["state"] == "no_run"
+    service = PlanSuggestionService(case[1].state.store, case[3].workspace)
+    preview_value = service.preview(container["id"], PlanSuggestionConfig(model_id=case[5]["id"], files=[]))
+    prepared_value = service.prepare_candidate(container["id"], PlanSuggestionPrepare(
+        request_id="suggestion-child-before-ancestor",
+        preview_hash=preview_value["preview_hash"], candidate_hash=preview_value["candidate_hash"],
+        config=preview_value["config"], consent=True,
+    ), preview_value)
+    applied = service.execute(container["id"], PlanSuggestionExecute(
+        request_id=prepared_value["request_id"], candidate_hash=prepared_value["candidate_hash"], consent=True,
+    ))
+    claimed = case[1].state.store.claim()
+    assert claimed["id"] == applied["run_id"] and claimed["status"] == "running"
+    assert case[2].requests == []
+
+
+@pytest.mark.parametrize("unknown", [False, True])
+def test_suggestion_prepare_still_respects_pi_prepared_and_unknown_locks(suggestion_case, unknown):
+    client, app, _, settings, _, model, task, service = suggestion_case
+    pi_model = post(client, "/api/models", {
+        "kind": "pi_sdk", "name": "Pi lock fixture",
+        "endpoint": "http://127.0.0.1:9999/v1", "model": "pi-lock-fixture",
+    }).json()
+    pi_service = PiToolRunService(app.state.store, settings.workspace)
+    pi_config = PiToolConfig(model_id=pi_model["id"], files=[])
+    pi_preview = pi_service.preview(task["id"], pi_config)
+    pi_job = pi_service.prepare(task["id"], PiToolPrepare(
+        request_id="pi-lock-for-suggestion-" + ("unknown" if unknown else "prepared"),
+        preview_hash=pi_preview["candidate_hash"], **pi_preview["config"],
+    ))
+    if unknown:
+        pi_job = pi_service.execute(task["id"], pi_job["request_id"], PiToolExecute(
+            candidate_hash=pi_job["candidate_hash"], consent=True,
+        ))
+        with app.state.store.transaction() as db:
+            db.execute("UPDATE pi_tool_jobs SET outcome_unknown=1 WHERE request_id=?", (pi_job["request_id"],))
+    suggestion = service.preview(task["id"], PlanSuggestionConfig(model_id=model["id"], files=[]))
+    with pytest.raises(PlanSuggestionError) as error:
+        service.prepare_candidate(task["id"], PlanSuggestionPrepare(
+            request_id="suggestion-blocked-by-pi-" + ("unknown" if unknown else "prepared"),
+            preview_hash=suggestion["preview_hash"], candidate_hash=suggestion["candidate_hash"],
+            config=suggestion["config"], consent=True,
+        ), suggestion)
+    assert error.value.code == "pi_tools_prepared_or_unknown_pending"
+    runs = app.state.store.list("runs")
+    assert len(runs) == (1 if unknown else 0)

@@ -162,7 +162,10 @@ def revised_read(db, task_id):
 
 def task_blockers(db, task_id):
     from .store import now
+    from .pi_tool_runs import locked_job
     reasons = []
+    if locked_job(db, task_id) is not None:
+        reasons.append("prepared_or_unknown_pi_tools")
     queries = (
         ("unfinished_run",
          "SELECT 1 FROM runs WHERE task_id=? AND status NOT IN ('succeeded','failed','canceled')"
@@ -173,7 +176,7 @@ def task_blockers(db, task_id):
         ("prepared_coding", "SELECT 1 FROM coding_jobs WHERE task_id=? AND state='prepared' LIMIT 1"),
         ("prepared_plan_suggestion",
          "SELECT 1 FROM plan_suggestion_jobs WHERE task_id=? "
-         "AND state IN ('prepared','applying','unknown') LIMIT 1"),
+         "AND (state IN ('prepared','applying','unknown') OR outcome_unknown=1) LIMIT 1"),
         ("unresolved_recovery",
          "SELECT 1 FROM recovery_intents i JOIN runs r ON r.id=i.source_run_id"
          " WHERE r.task_id=? AND i.state IN ('prepared','applying','unknown') LIMIT 1"),
@@ -290,6 +293,10 @@ class TaskPlanRevisionService(TaskPlanService):
                 if old["task_id"] != task_id or old["command_hash"] != command_hash:
                     raise TaskPlanError("task_plan_request_conflict")
                 return json.loads(old["receipt"])
+            try:
+                self.store.require_request_id_available(db, body.request_id, {"task_plan_revision_operations"})
+            except ValueError as error:
+                raise TaskPlanError(str(error)) from error
             if db.execute(
                 "SELECT 1 FROM task_plan_operations WHERE request_id=?", (body.request_id,),
             ).fetchone():

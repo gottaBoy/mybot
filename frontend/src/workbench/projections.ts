@@ -15,6 +15,7 @@ export function taskItems(data: Bootstrap): WorkItem[] {
   const latest = new Map<string, Run>()
   const attempts = new Map<string, number>()
   for (const run of data.runs) {
+    if (run.run_kind === 'plan_suggestion') continue
     attempts.set(run.task_id, (attempts.get(run.task_id) ?? 0) + 1)
     const previous = latest.get(run.task_id)
     if (!previous || run.created_at > previous.created_at)

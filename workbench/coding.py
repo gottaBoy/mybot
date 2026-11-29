@@ -220,6 +220,10 @@ class CodingService:
                 if prior["task_id"] != task_id or prior["input_hash"] != input_hash:
                     raise CodingError("coding_request_conflict")
                 return public_job(prior)
+            try:
+                self.store.require_request_id_available(db, body.request_id, {"coding_jobs"})
+            except ValueError as error:
+                raise CodingError(str(error)) from error
             if any(db.execute(f"SELECT 1 FROM {table} WHERE request_id=?", (body.request_id,)).fetchone()
                    for table in ("runs", "task_turns", "recovery_intents")):
                 raise CodingError("coding_request_conflict")

@@ -1576,6 +1576,39 @@ Store、API、前端或Bootstrap capability，避免把未持久化的工具执�
 越界校验、恢复时建议状态以及项目引用/Workflow impact执行历史分母。真实Run/API/浏览器
 工具合同仍待下一切片。
 
+## 2026-11-29 Pi工具Run闭环与Orca研究
+
+ADR-0039将只读Pi工具核心接入Task/Run：prepare冻结显式资料/模型/预算但无Call，
+execute原ID/consent原子建Run；每次上游POST有独立Call，host执行冻结读取/字面搜索，
+工具started/completed安全事件绑定Call、候选、快照与参数hash。最终报告沿原人工审查，
+中间文字/工具成功不等于Task接受。公开DTO仅文件manifest，不重复source正文。
+累计resultbytes/model/tool/time预算、跨路径prepared/unknown锁、restart不重放和禁
+genericresume/retry均保留；修正建议表旧CHECK冲突，授权applied与执行unknown分开。
+
+Orca三worker分工原生协议、durablebackend、frontend，后续独立审查和浏览器；
+root核对并修context.models漂移、flat首次计划发布绕锁与planning误要求执行前置。
+前置/children未验收仍可准备/claim建议，Pi未决锁仍生效。浏览器另发现并修复StrictMode
+cleanup abort核对后operation残留；未拿早期部分结果拼最终成功。
+
+验证：root1742Python全量（Pi runtime required）在最终planning修正前通过，修后相关
+167与root最终97通过；前端2658/92file、tsc/build通过。真实锁定SDK协议72+旧Pi71通过。
+两fresh开发/生产各10浏览器检查，45最终PNG/24geometry、三style双mode/英文1440/
+中文390，pageerror与externalHTTP0。每fixture实际4SDK请求：2Call读取+搜索→report，
+1timeout、1disconnect；lostprepare/execute各1POST、GET原ID、prepared重开/discard、
+404不解锁、原sourcehash保持。模型正文fixture，SDK/HTTP/SQLite/Worker真实。
+app242.51/gzip75.49kB，lazyPiDialog11.81/4.85kB；旧chunk/httpx警告及119/9/110保持。
+
+旧4180进程在本轮核查时已停；一致SQLitebackup/Store副本迁移/原列原行比对后恢复
+独立PID988307，5173保持。主4GET和desktop/390只读后，原1Project/1Task/6Run/
+1model/18Agent/17Call/6Artifact/157Event/Workflow一致，新pi_tool_jobs0，无正式模型调用。
+私有备份`before-pi-tools-20261129T135821Z`，700/DBlog600，不进Git，不导出正文/
+截图/环境/原hash；临时服务已停。见[证据](../frontend/evidence/pi-tools-2026-11-29/README.md)。
+
+用户同时要求分析Orca，已固定公开commit有限读取并记录
+[能力与采用建议](REA_ORCA_CAPABILITIES.md)、OPEN_SOURCE_RESEARCH第40节。
+优先Harness/ModelPort、worker派发账本、提问/人工决定和多端事件，不复制UI或直接继承
+主机宽权限；当前开发编排不等于mybot运行时接入。后续Pi更广工具/会话/权限独立待办。
+
 ## 维护说明
 
 上游研究证据写入 `docs/OPEN_SOURCE_RESEARCH.md` 和对应 REA 文档；本日志只记录 mybot 的工作项，不能替代上游 Evidence。

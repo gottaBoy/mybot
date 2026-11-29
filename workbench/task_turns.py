@@ -194,6 +194,10 @@ class TaskTurnService:
             if existing["task_id"] != task_id or existing["content"] != body.content:
                 raise TaskTurnError("task_turn_request_conflict")
             return public_turn(existing)
+        try:
+            self.store.require_request_id_available(db, body.request_id, {"task_turns"})
+        except ValueError as error:
+            raise TaskTurnError(str(error)) from error
         if db.execute("SELECT 1 FROM runs WHERE request_id=?", (body.request_id,)).fetchone() or db.execute(
             "SELECT 1 FROM recovery_intents WHERE request_id=?", (body.request_id,),
         ).fetchone():
@@ -269,7 +273,16 @@ class TaskTurnService:
             return self.snapshot(db, row, references)
 
     @staticmethod
-    def require_ready(db, task_id, own_turn_id=None, own_coding_id=None):
+    def require_mutexes(db, task_id, own_turn_id=None, own_coding_id=None,
+                        own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None):
+        from .pi_tool_runs import require_no_lock
+        require_no_lock(db, task_id, own_pi_tools_id)
+        if db.execute(
+            "SELECT 1 FROM plan_suggestion_jobs WHERE task_id=? "
+            "AND (state IN ('prepared','applying','unknown') OR outcome_unknown=1) AND request_id!=?",
+            (task_id, own_suggestion_id or ""),
+        ).fetchone():
+            raise TaskTurnError("plan_suggestion_prepared_pending")
         if db.execute(
             "SELECT 1 FROM coding_jobs WHERE task_id=? AND state='prepared' AND request_id!=?",
             (task_id, own_coding_id or ""),
@@ -288,10 +301,18 @@ class TaskTurnService:
             raise TaskTurnError("task_turn_recovery_pending")
         if db.execute(
             "SELECT 1 FROM runs WHERE task_id=? AND status NOT IN ('succeeded','failed','canceled')"
-            " AND NOT EXISTS(SELECT 1 FROM runs child WHERE child.source_run_id=runs.id) LIMIT 1",
-            (task_id,),
+            " AND id!=? AND NOT EXISTS(SELECT 1 FROM runs child WHERE child.source_run_id=runs.id) LIMIT 1",
+            (task_id, own_run_id or ""),
         ).fetchone():
             raise TaskTurnError("task_turn_run_unfinished")
+
+    @staticmethod
+    def require_ready(db, task_id, own_turn_id=None, own_coding_id=None,
+                      own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None):
+        TaskTurnService.require_mutexes(
+            db, task_id, own_turn_id, own_coding_id, own_pi_tools_id,
+            own_suggestion_id, own_run_id,
+        )
         return require_dependencies(db, task_id)
 
     def models(self, db, config):

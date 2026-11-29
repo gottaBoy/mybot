@@ -436,6 +436,7 @@ class PiToolHarness:
         self.candidate = PiToolCandidate.model_validate(normalized.model_dump(mode="json"))
         self._files = {record.path: record for record in self.candidate.source_files}
         self._calls = 0
+        self._result_bytes = 0
         self._seen_ids: set[str] = set()
         self._audit: list[PiToolAudit] = []
 
@@ -531,8 +532,9 @@ class PiToolHarness:
             size = len(result.encode("utf-8", "strict"))
         except UnicodeError as exc:
             raise PiToolHarnessError("pi_tool_result_invalid_utf8") from exc
-        if size > self.candidate.budgets.max_tool_result_bytes:
+        if self._result_bytes + size > self.candidate.budgets.max_tool_result_bytes:
             raise PiToolHarnessError("pi_tool_result_too_large")
+        self._result_bytes += size
 
     def _record(
         self,

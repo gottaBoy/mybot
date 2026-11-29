@@ -8,12 +8,14 @@ export type TaskWorkspaceLocation = {
   codingRequestId?: string
   planRequestId?: string
   suggestionRequestId?: string
+  piToolRequestId?: string
   error?:
     | 'tab_invalid'
     | 'run_invalid'
     | 'request_invalid'
     | 'coding_invalid'
     | 'plan_invalid'
+    | 'pi_tool_invalid'
 }
 export type TaskWorkspaceDestination = {
   tab?: TaskWorkspaceTab
@@ -22,13 +24,23 @@ export type TaskWorkspaceDestination = {
   codingRequestId?: string
   planRequestId?: string
   suggestionRequestId?: string
+  piToolRequestId?: string
 }
 
 export function taskWorkspaceHref(
   taskId: string,
   destination: TaskWorkspaceDestination = {},
 ) {
+  const requests = [
+    destination.pendingRequestId,
+    destination.codingRequestId,
+    destination.planRequestId,
+    destination.suggestionRequestId,
+    destination.piToolRequestId,
+  ].filter((value) => value !== undefined)
   if (
+    requests.length > 1 ||
+    requests.some((value) => !/^[A-Za-z0-9_-]{8,100}$/.test(value)) ||
     !isTaskReadIdentifier(taskId) ||
     (destination.tab !== undefined &&
       !['goal', 'work', 'review', 'conversation'].includes(destination.tab)) ||
@@ -63,6 +75,8 @@ export function taskWorkspaceHref(
     params.set('taskPlanRequest', destination.planRequestId)
   if (destination.suggestionRequestId !== undefined)
     params.set('taskSuggestionRequest', destination.suggestionRequestId)
+  if (destination.piToolRequestId !== undefined)
+    params.set('taskPiToolRequest', destination.piToolRequestId)
   return `#task/${encodeURIComponent(taskId)}${params.size ? `?${params}` : ''}`
 }
 
@@ -169,6 +183,22 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
         plans[0] !== undefined))
   )
     return { tab: selectedTab, error: 'request_invalid' }
+  let piTools: string[]
+  try {
+    piTools = values('taskPiToolRequest')
+  } catch {
+    return { tab: selectedTab, error: 'pi_tool_invalid' }
+  }
+  if (
+    piTools.length > 1 ||
+    (piTools[0] !== undefined &&
+      (!/^[A-Za-z0-9_-]{8,100}$/.test(piTools[0]) ||
+        pendingRequestId !== undefined ||
+        coding[0] !== undefined ||
+        plans[0] !== undefined ||
+        suggestions[0] !== undefined))
+  )
+    return { tab: selectedTab, error: 'pi_tool_invalid' }
   return {
     tab: selectedTab,
     ...(runId === undefined ? {} : { runId }),
@@ -178,5 +208,6 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
     ...(suggestions[0] === undefined
       ? {}
       : { suggestionRequestId: suggestions[0] }),
+    ...(piTools[0] === undefined ? {} : { piToolRequestId: piTools[0] }),
   }
 }

@@ -1,0 +1,56 @@
+.wb-pi-tools,
+.wb-pi-tool-facts,
+.wb-pi-tool-audit {
+  min-width: 0;
+}
+.wb-pi-tools fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  border: 1px solid var(--wb-border);
+  padding: 12px;
+}
+.wb-pi-tool-facts {
+  border-block: 1px solid var(--wb-border);
+  padding-block: 12px;
+}
+.wb-pi-tool-facts dl {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+.wb-pi-tool-facts dt {
+  color: var(--wb-muted);
+}
+.wb-pi-tool-facts dd {
+  min-width: 0;
+  margin: 0;
+}
+.wb-pi-tool-facts p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+.wb-pi-tool-facts :is(code, dd),
+.wb-pi-tool-audit li {
+  overflow-wrap: anywhere;
+}
+.wb-pi-tool-facts ul,
+.wb-pi-tool-audit ol {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.wb-pi-tool-audit li {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--wb-border);
+}
+@media (max-width: 600px) {
+  .wb-pi-tool-facts dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .wb-pi-tool-facts dd {
+    margin-bottom: 8px;
+  }
+}

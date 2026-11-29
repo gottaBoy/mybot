@@ -3,6 +3,13 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-11-29 Pi工具采用增量：沿form-wizard/work-item-detail的同一
+Task/Run树增加lazy只读工具候选、原ID核对和安全审计。复用AppDialog/Select/Number/
+Checkbox/DraftGuard及语义Token；不新增vendor组件、模板或主题分支。前端2658测试/
+tsc/build、开发/生产各10浏览器检查、三style双mode与中文390通过；45最终PNG、
+主入口GET-only/原数据一致见`frontend/evidence/pi-tools-2026-11-29/`。
+初始app242.51/gzip75.49kB，lazyPiDialog11.81/4.85kB；119项台账与模板计数不变。
+
 2026-11-27嵌套采用增量：沿work-item-detail/form-wizard/ai-chat同一Task树，
 增加祖先导航、本层计划/验收汇总、scope失效和明确放弃prepared补充候选。
 复用AppDialog/Select/Checkbox/Button/Badge与语义Token，没有新增组件库或页面分叉。
