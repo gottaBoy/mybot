@@ -1,6 +1,10 @@
 # mybot AI Agent Work 分步骤实现计划
 
-更新：2026-11-11。状态：当前执行路线。每一阶段完成后追加到 [PROGRESS_LOG.md](PROGRESS_LOG.md)，不把设计计划写成已实现能力。
+原路线日期：2026-11-11。2026-11-29当前范围见
+[产品目标](PRODUCT_GOALS_CURRENT.md)与[待办审计](REMAINING_WORK_CURRENT.md)。
+ADR-0039已交付；接下来建议统一执行合同、真实worker派发与人工决定。
+下文旧阶段/“下一步”保留历史依赖，不重做已交付的会话、版本、嵌套/AI建议和三种profile。
+每一阶段完成后追加到 [PROGRESS_LOG.md](PROGRESS_LOG.md)，不把设计计划写成已实现能力。
 
 2026-11-26目标增量：ADR-0030实现根Task的有界真实子任务与固定依赖，复用当前
 Task/Run/Agent/Artifact路径；前置最近成功Run的报告经人工接受才可开始后续工作。
@@ -42,8 +46,9 @@ PRODUCT_GOALS_CURRENT的W1–W5进入Phase5固定Workflow定义/版本，不自�
 只授权task_read/message_save，不继承owner执行权。接下来D3b委托执行、D4b工作位置/
 未决请求、D5b HTTPS/真实设备仍分别待办；没有配置远程入口或自动调用模型。
 
-工作项状态以 [WORK_ITEMS.md](WORK_ITEMS.md) 为单一清单：原编号 119 项，完成 9 项，
-未完全完成 110 项。阶段下列的是交付范围，不重复累加为额外工作项。
+历史原编号以[WORK_ITEMS.md](WORK_ITEMS.md)为准：119项、完成9项、未完全完成110项，
+对应2026-11-11基线。当前按20个交付包审计，不能混作完成率。
+阶段下列的是交付范围，不重复累加为额外工作项。
 
 ## 0. 总目标
 

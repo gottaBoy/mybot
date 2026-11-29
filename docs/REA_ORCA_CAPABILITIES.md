@@ -68,9 +68,14 @@ commit: 67e7d0eba6427da4253c5d2339326317786c2b56
 
 ## 建议落地顺序
 
+2026-11-29（America/Los_Angeles）复核：ADR-0039已交付并本机启用；
+原P0现列为已完成基础，不再重复排期。[当前待办审计](REMAINING_WORK_CURRENT.md)
+把后续建议对应到C01–C03等交付包，保留“研究建议”与“实际实现”的区别。
+本次另通过GitHub API复读上表mutation-request与session-workers两份共享合同。
+
 | 优先级 | 切片 | 可见验收 |
 | --- | --- | --- |
-| P0 | 先完成ADR-0039 Pi工具Run | 每POST独立Call；工具事件；unknown核对；人工审查报告 |
+| 已交付基础 | ADR-0039 Pi工具Run | 每POST独立Call；工具事件；unknown核对；人工审查报告 |
 | P1 | Harness/ModelPort合同 | 相同Task显式选适配器，控制和tool权限按实际支持准入 |
 | P1 | worker attempt与派发账本 | Run下可查看并行worker、输入快照、状态/错误、成果和回执 |
 | P1 | Agent提问/人工决定 | 跨刷新保留，回答绑定原question与候选，一次生效 |
