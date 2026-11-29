@@ -25,6 +25,9 @@ AI建议公开DTO/Artifact重复暴露文件正文、建议输出文件越界校
 preview/prepare/execute/GET/discard 与 Run/Call/Event unknown合同，不能把当前纯内存模块
 描述成可运行Pi工具产品。
 
+提交`65ac088`已推送`origin/main`，主4180按同命令重启并完成GET-only核对；原业务数据保持
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，`pi_tools_v1`未广告。
+
 nested_task_plans显式cap，root→child→grandchild最多2父边/73当前Task、每层2–8同级DAG；
 child继承本层+全部祖先外部前置/currentness，不继承ancestorchildren门禁。
 container需当前childcompletion全accepted才可自己新收尾Run，最新Run成功+报告人工接受、
