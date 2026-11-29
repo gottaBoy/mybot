@@ -342,7 +342,8 @@ class WorkflowService:
             dependencies.append({key: model.get(key) for key in MODEL_IDENTITY_FIELDS})
         active, historical = db.execute(
             "SELECT COALESCE(SUM(status NOT IN ('succeeded','failed','canceled')),0),"
-            " COALESCE(SUM(status IN ('succeeded','failed','canceled')),0) FROM runs",
+            " COALESCE(SUM(status IN ('succeeded','failed','canceled')),0) FROM runs "
+            "WHERE run_kind='execution'",
         ).fetchone()
         impact = {
             "workflow_id": WORKFLOW_ID, "revision": revision, "definition_hash": definition_hash,

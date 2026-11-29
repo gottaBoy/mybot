@@ -1565,6 +1565,17 @@ TaskPlanEditor本地草稿，仍走原计划preview/CAS/consent发布链。新�
 前端`tsc --noEmit`通过。Fixture provider用于严格JSON行为验证，未调用真实付费模型，
 未自动创建子任务或发布计划。完整Python/前端全量、浏览器和主入口只读复验在提交前继续。
 
+## 2026-11-29 Pi受限工具核心
+
+按ADR-0038交付独立`pi-tool-v1`纯内存核心。冻结显式选中文件后仅允许
+`read_selected_file`和字面`search_selected_text`，严格限制路径、UTF-8、文件/结果/
+参数/调用预算；审计只保存哈希、状态、字节数和错误码。没有接入Pi文本Provider、Engine、
+Store、API、前端或Bootstrap capability，避免把未持久化的工具执行误报为产品能力。
+
+新增专项12项测试全部通过；同期修复AI建议公开DTO/Artifact文件正文泄漏、建议输出文件
+越界校验、恢复时建议状态以及项目引用/Workflow impact执行历史分母。真实Run/API/浏览器
+工具合同仍待下一切片。
+
 ## 维护说明
 
 上游研究证据写入 `docs/OPEN_SOURCE_RESEARCH.md` 和对应 REA 文档；本日志只记录 mybot 的工作项，不能替代上游 Evidence。

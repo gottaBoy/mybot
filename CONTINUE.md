@@ -17,6 +17,14 @@ verification交ADR/fixture/browser脚本及独立审计，root交全部执行sco
 全量Python1580、前端2526、tsc/build及浏览器fixture已通过；主4180重启后原业务行保持
 1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，新增空建议表。
 
+更新：2026-11-29（America/Los_Angeles），按ADR-0038完成Pi受限工具核心切片。
+新增独立`workbench/pi_harness.py`与12项测试，固定只读工具、冻结快照、严格路径/UTF8/
+大小/调用预算和安全审计；未接入生产API/Engine/Store/UI，也未开启新capability。同期修复
+AI建议公开DTO/Artifact重复暴露文件正文、建议输出文件越界校验、主库恢复时建议状态闭合，
+以及Project引用/Workflow impact把建议Run计入执行历史的问题。下一步才是独立 durable
+preview/prepare/execute/GET/discard 与 Run/Call/Event unknown合同，不能把当前纯内存模块
+描述成可运行Pi工具产品。
+
 nested_task_plans显式cap，root→child→grandchild最多2父边/73当前Task、每层2–8同级DAG；
 child继承本层+全部祖先外部前置/currentness，不继承ancestorchildren门禁。
 container需当前childcompletion全accepted才可自己新收尾Run，最新Run成功+报告人工接受、

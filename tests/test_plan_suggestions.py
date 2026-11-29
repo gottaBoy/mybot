@@ -152,6 +152,47 @@ def test_public_candidate_is_immutable_after_source_change(suggestion_case):
     assert provider.requests == []
 
 
+def test_public_suggestion_dtos_do_not_return_frozen_source_contents(suggestion_case):
+    _, _, _, _, _, _, task, service = suggestion_case
+    value = candidate(suggestion_case)
+    assert all("content" not in item for item in value["source"]["files"])
+    job = prepared(suggestion_case)
+    assert all("content" not in item for item in job["candidate"]["source"]["files"])
+
+
+def test_suggestion_output_file_scope_is_rejected_before_artifact(suggestion_case):
+    client, app, provider, _, _, model, task, service = suggestion_case
+    value = candidate(suggestion_case)
+    prepared_value = service.prepare_candidate(task["id"], PlanSuggestionPrepare(
+        request_id="suggestion-scope-request", preview_hash=value["preview_hash"],
+        candidate_hash=value["candidate_hash"], config=value["config"], consent=True,
+    ), value)
+
+    async def complete(*_args, **_kwargs):
+        return {
+            "text": json.dumps({
+                "summary": "越界文件不应进入建议成果。",
+                "definition": {"items": [
+                    {"key": "step1", "title": "越界", "goal": "检查文件范围是否严格受父任务约束",
+                     "acceptance": "服务器拒绝越界定义", "files": ["outside.py"], "depends_on": []},
+                    {"key": "step2", "title": "收尾", "goal": "保持拒绝结果可核验且不创建伪成果",
+                     "acceptance": "没有建议 Artifact", "files": [], "depends_on": ["step1"]},
+                ]},
+            }),
+            "model": model["model"], "input_tokens": 1, "output_tokens": 1, "truncated": False,
+        }
+
+    provider.complete = complete
+    with TestClient(app) as active_client:
+        result = service.execute(task["id"], PlanSuggestionExecute(
+            request_id=prepared_value["request_id"],
+            candidate_hash=prepared_value["candidate_hash"], consent=True,
+        ))
+        run = wait_status(active_client, result["run_id"], {"succeeded", "failed"})
+        assert run["run"]["status"] == "failed"
+        assert not any(item["kind"] == "plan_suggestion" for item in run["artifacts"])
+
+
 def test_execution_requires_consent_and_candidate_identity(suggestion_case):
     _, app, provider, _, _, _, task, service = suggestion_case
     job = prepared(suggestion_case)

@@ -20,6 +20,11 @@ Artifact独立保存，不覆盖Task最新执行证据或依赖门禁。结果�
 和结构锁；前端入口为同一Task工作区的lazy建议对话框。模型响应为fixture，真实Provider
 质量与自动发布仍未认证。
 
+2026-11-29按ADR-0038完成Pi受限工具核心切片：冻结显式选中文件，仅提供
+`read_selected_file`和字面`search_selected_text`，绑定候选/快照/预算哈希并限制文件、
+参数、结果和工具调用规模。该模块通过独立测试，但尚未接入生产Run/API/UI或Bootstrap
+capability；持久化请求、工具事件、unknown恢复和浏览器证据需下一切片完成。
+
 2026-11-27继续其他语言研发验证，ADR-0035新增固定Node.js node:test：
 明确.mjs/.cjs不变测试、同候选与检查点链路、真实失败/修正/通过，
 Python↔Node重新验证，不把历史通过当作新框架证据。固定Node/native身份与双阶段

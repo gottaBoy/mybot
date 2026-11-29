@@ -1378,6 +1378,13 @@ class Store:
                 "UPDATE plan_suggestion_jobs SET state='unknown',updated_at=? "
                 "WHERE state='applying'", (now(),),
             )
+            db.execute(
+                "UPDATE plan_suggestion_jobs SET state='unknown',updated_at=? "
+                "WHERE state='applied' AND run_id IN ("
+                "SELECT id FROM runs WHERE status IN "
+                "('queued','running','pause_requested','cancel_requested','paused','interrupted'))",
+                (now(),),
+            )
             tests = db.execute("SELECT * FROM model_tests WHERE state='running'").fetchall()
             for row in tests:
                 db.execute(

@@ -72,6 +72,7 @@ REFERENCE_CTE = """
         SELECT t.project_id,COUNT(*) AS run_count
         FROM runs r JOIN tasks t ON t.id=r.task_id
         JOIN projects p ON p.id=t.project_id
+        WHERE r.run_kind='execution'
         GROUP BY t.project_id
     ), project_references AS (
         SELECT p.id AS project_id,p.name AS project_name,p.created_at,
