@@ -1,0 +1,13 @@
+{
+  "status": "superseded",
+  "phase": "pre-final-frontend-build",
+  "command": "MYBOT_BROWSER_FIXTURE=1 WORKER_DISPATCH_BACKEND_PORT=4197 WORKER_DISPATCH_FRONTEND_PORT=5197 WORKER_DISPATCH_FRONTEND_MODE=production node frontend/scripts/verify-worker-dispatch.mjs",
+  "result": "failed",
+  "failure": "Stale build admission wait timed out; no C02 browser checks were counted.",
+  "cleanup": {
+    "backendClosed": true,
+    "frontendClosed": true,
+    "childExited": true
+  },
+  "supersededBy": "../verification.json"
+}

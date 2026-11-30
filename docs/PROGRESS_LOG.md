@@ -2,6 +2,35 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-11-30：C02本地只读双worker派发
+
+起点27393bf，沿用户多Agent/核心实现/提交push授权，backend/frontend/verification
+经Orca协作，root合同/整合/独立复现/验收/本机启用。
+ADR-0041交付同Task两个明确worker，独立目标/模型/文件子集/输入hash，真实durable
+job/attempt/事务claim/Call/报告；父Run预算和取消，partial保留兄弟成果，
+unknown原ID核对与全入口锁。每worker一次文本请求，无隐藏planner/synthesis/工具/重试。
+新mode execution schema2，旧schema1/候选/回执保留；结果与人审/Task依赖分开。
+
+root初全量1812pass/3旧fixturefail，修白名单后相关215通过；后修5xx/native不确定
+分类，相关257与最终独立14通过。前端全量2813后marker补正，最后118定向/tsc/build通过；
+各时点分别记录，不相加为新全量数，旧Starlette/chunk提醒保留。
+production最终15检查/24几何/24PNG，三style双mode/1440/中文390，最终错误/外部HTTP0。
+真实UI丢prepare/execute各1POST后原IDGET/freshconsent/404锁、dirtybusy、
+partial503/unknown新窗口、漂移/放弃/坏DTO/hardauth均验；4fixture请求/4Call/
+attempt1/并行峰值2/3报告、源hash不变。模型为fixture，无付费质量认证。
+保留旧无效主题/绕过UI、中文定位/旧DOM/samehash未刷新及busy页错误导航轮次，
+不拼接旧画面冒充通过；root两独立probe确认恢复/unknown，末尾夹具占用端口拒绝也通过。
+
+主3168126空闲经一致backup/Store副本/逐原行比对/优雅退出锁释放启用561949；
+5173原1305022保持，6原Run schema1及8GET-only桌面/中文390后原行一致：
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，原Workflow保留；
+旧prepared/test与新派发两表均空，无正式新候选/请求/Run或测试。
+备份before-worker-dispatch-20261130T132137Z私有700/文件600，不入Git或公开原内容。
+C02首片完成但多实例/租约仍部分，19包/历史119口径不改。下一核心C03需独立合同。
+[交付](CORE_WORKER_DISPATCH_PLAN_2026-11-30.md)、
+[ADR](decisions/ADR-0041-durable-bounded-worker-dispatch.md)、
+[最终证据](../frontend/evidence/worker-dispatch-2026-11-30/final/README.md)。
+
 ## 2026-11-30：C01统一执行合同与能力准入
 
 用户继续Orca借鉴核心路线，起点63cd7ad干净，三worker分别交backend/frontend/

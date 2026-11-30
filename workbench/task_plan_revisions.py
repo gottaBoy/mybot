@@ -166,6 +166,9 @@ def task_blockers(db, task_id):
     reasons = []
     if locked_job(db, task_id) is not None:
         reasons.append("prepared_or_unknown_pi_tools")
+    from .bounded_workers import locked_job as locked_worker_job
+    if locked_worker_job(db, task_id) is not None:
+        reasons.append("prepared_or_unknown_worker_dispatch")
     queries = (
         ("unfinished_run",
          "SELECT 1 FROM runs WHERE task_id=? AND status NOT IN ('succeeded','failed','canceled')"
@@ -301,6 +304,10 @@ class TaskPlanRevisionService(TaskPlanService):
                 "SELECT 1 FROM task_plan_operations WHERE request_id=?", (body.request_id,),
             ).fetchone():
                 raise TaskPlanError("task_plan_request_conflict")
+            from .pi_tool_runs import require_no_lock
+            require_no_lock(db, task_id)
+            from .bounded_workers import require_no_lock as require_worker_no_lock
+            require_worker_no_lock(db, task_id)
             candidate = self.candidate(db, task_id, body)
             if candidate["impact"]["blockers"]:
                 raise TaskPlanError(

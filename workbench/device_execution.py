@@ -110,6 +110,10 @@ class DeviceExecutionService:
             "SELECT * FROM device_execution_operations WHERE request_id=?", (request_id,),
         ).fetchone()
         if row is None:
+            if db.execute(
+                "SELECT 1 FROM worker_dispatch_jobs WHERE request_id=?", (request_id,),
+            ).fetchone():
+                raise DeviceError("worker_dispatch_request_conflict")
             return None
         if row["kind"] != kind or row["candidate_hash"] != fingerprint:
             raise DeviceError("device_execution_request_conflict")

@@ -1,0 +1,27 @@
+{
+  "fixture": true,
+  "status": "failed",
+  "acceptanceComplete": false,
+  "generatedAt": "2026-11-30T13:27:18.177Z",
+  "runtime": "Production frontend/dist with real FastAPI, SQLite, Engine, Worker and local deterministic model fixture.",
+  "checks": [],
+  "geometry": [],
+  "screenshots": [],
+  "requestIdentities": [],
+  "network": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: backend port 4197 is occupied\n\nfalse !== true\n"
+  ],
+  "externalRequests": [],
+  "retainedFailures": [],
+  "services": {
+    "backendPort": 4197,
+    "frontendPort": 5197,
+    "frontendMode": "production",
+    "stopped": false,
+    "backendClosed": false,
+    "frontendClosed": true,
+    "childExited": true,
+    "output": ""
+  }
+}

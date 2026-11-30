@@ -52,6 +52,10 @@ import { TaskDependencyFacts } from './TaskPlanPanel'
 import { pushWorkbenchNavigation } from './navigation-guard'
 import { PiToolRunFacts, piToolRunFacts } from './PiToolRunFacts'
 import {
+  WorkerDispatchRunFacts,
+  workerDispatchRunFacts,
+} from './WorkerDispatchRunFacts'
+import {
   activeStatuses,
   errorText,
   preferredArtifact,
@@ -189,6 +193,8 @@ export function RunWorkspace({
           parseArtifactSources(next.run.context.artifacts, next.task.id)
         recordedCodingCandidate(next.run.context, next.task.id)
         piToolRunFacts(next)
+        if (next.run.context.mode === 'bounded-workers-v1')
+          workerDispatchRunFacts(next)
         if (next.run.context.task_dependencies !== undefined)
           parseAnyDependencyGate(
             next.run.context.task_dependencies,
@@ -305,6 +311,7 @@ export function RunWorkspace({
     detail
   const coding = run.context.mode === 'coding-v1'
   const piTools = run.context.mode === 'pi-tools-v1'
+  const workerDispatch = run.context.mode === 'bounded-workers-v1'
   const controls = {
     pause: canControl('pause'),
     cancel: canControl('cancel'),
@@ -363,6 +370,14 @@ export function RunWorkspace({
     }
   }
   const report = preferredArtifact(artifacts)
+  let workerDispatchError = false
+  if (workerDispatch) {
+    try {
+      workerDispatchRunFacts(detail)
+    } catch {
+      workerDispatchError = true
+    }
+  }
   const decisionText = (value: string) =>
     value === 'pending' ? t('待审查', 'Awaiting review') : statusText(value, t)
   const artifactView = artifact ? (
@@ -708,6 +723,10 @@ export function RunWorkspace({
           <AppBadge tone="neutral">
             {t('Pi只读工具研究', 'Pi tool research')}
           </AppBadge>
+        ) : workerDispatch ? (
+          <AppBadge tone="neutral">
+            {t('有界 Worker 派发', 'Bounded worker dispatch')}
+          </AppBadge>
         ) : coding ? (
           <AppBadge tone="neutral">
             {t('隔离实现与测试', 'Isolated implementation & tests')}
@@ -739,6 +758,34 @@ export function RunWorkspace({
             {t('冻结资料与工具审计', 'Frozen context & tool audit')}
           </summary>
           <PiToolRunFacts detail={detail} t={t} />
+        </details>
+      )}
+      {workerDispatch && (
+        <details className="wb-disclosure">
+          <summary>
+            {t('冻结 Worker 与结果账本', 'Frozen workers and outcome ledger')}
+          </summary>
+          {workerDispatchError ? (
+            <p role="alert" className="wb-error">
+              {t(
+                'Worker 派发记录无法验证，控制与成果链接已阻止。',
+                'Worker dispatch records could not be verified. Controls and report links are blocked.',
+              )}
+            </p>
+          ) : (
+            <WorkerDispatchRunFacts
+              detail={detail}
+              t={t}
+              onCall={(id) => {
+                setCallId(id)
+                setTab('calls')
+              }}
+              onArtifact={(id) => {
+                setArtifactId(id)
+                setTab('artifacts')
+              }}
+            />
+          )}
         </details>
       )}
       <div className="wb-run-axes">
@@ -792,6 +839,11 @@ export function RunWorkspace({
                   '工具或中间文本不等于最终报告。未知结果或费用保持原请求锁定，请按原ID核对。',
                   'Tools or intermediate text are not a final report. Unknown outcome or cost keeps the original request locked; check its original ID.',
                 )
+              : workerDispatch
+                ? t(
+                    '每个 Worker 的报告独立保留；未知结果或费用保持原请求锁定，请按原ID核对。',
+                    'Each worker report is retained independently; unknown outcome or cost keeps the original request locked. Check the original ID.',
+                  )
               : t(
                   '已完成结果保留。未知结果或用量不等于未计费，重试前请检查预算。',
                   'Completed results are retained. Unknown outcomes or usage may still be billed. Check the budget before retrying.',
@@ -824,11 +876,12 @@ export function RunWorkspace({
           ))}
         </div>
       )}
-      <section
-        className="wb-workflow"
-        aria-label={t('Agent 工作阶段', 'Agent work stages')}
-      >
-        {harness.stages.map((stage, index) => (
+      {!workerDispatch && (
+        <section
+          className="wb-workflow"
+          aria-label={t('Agent 工作阶段', 'Agent work stages')}
+        >
+          {harness.stages.map((stage, index) => (
           <div className="wb-stage" key={stage.key} data-status={stage.status}>
             <span className="wb-stage-number">
               {stage.status === 'succeeded' ? (
@@ -852,8 +905,9 @@ export function RunWorkspace({
               <ChevronRight className="wb-stage-arrow" size={16} />
             )}
           </div>
-        ))}
-      </section>
+          ))}
+        </section>
+      )}
       <div
         className="wb-run-tabs"
         role="group"

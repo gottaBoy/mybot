@@ -3,6 +3,15 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-11-30 C02采用增量：沿form-wizard/work-item-detail在同一Task增加lazy双worker
+确认与原ID恢复，Run展示真实Dispatch/Call/报告；复用AppDialog/Input/Select/Number/
+Checkbox/Button/Badge/DraftGuard和同一Token，不新增模板、vendor组件或主题分支。
+全量2813后最后118定向/tsc/build，最终生产15检查/24几何/24PNG、三style双mode/
+英文1440/中文390及主8GET-only通过，见
+[最终证据](../frontend/evidence/worker-dispatch-2026-11-30/final/README.md)。
+初始app243.65/gzip75.67、CSS39.89/7.50kB，lazyWorkerDialog15.88/5.88kB；
+旧chunk提醒保留。不是长期Agent、任意DAG或真实模型质量认证，119/模板计数不变。
+
 2026-11-29 Pi工具采用增量：沿form-wizard/work-item-detail的同一
 Task/Run树增加lazy只读工具候选、原ID核对和安全审计。复用AppDialog/Select/Number/
 Checkbox/DraftGuard及语义Token；不新增vendor组件、模板或主题分支。前端2658测试/

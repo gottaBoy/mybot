@@ -4,6 +4,17 @@
 
 原则：每轮先聚焦真实研发操作，保留前后截图、技术检查和用户反馈；自动检查通过不等于用户体验或视觉通过。
 
+## 最新：双worker独立派发与结果核对
+
+2026-11-30同一Task增加两个明确worker的目标/模型/资料/预算确认，prepare不调用模型；
+重开恢复冻结事实并清consent，unknown原ID保持锁且能新窗口查看已有成果。
+Run账本按实际attempt/Agent/Call/报告对应，不再显示虚构的Planning/Synthesis阶段。
+共享Astryx表单/导航保护/Token；修prepared未hydrate、editable key失焦、wire样例偏差、
+行身份关系和未管理history原地址恢复。旧证据无效主题/中英定位等已分离保留。
+最终15生产检查/24几何/24PNG、三style双mode/英文1440/中文390，主8GET-only与原行
+比对通过，见[最终证据](../frontend/evidence/worker-dispatch-2026-11-30/final/README.md)。
+模型为fixture，界面技术验收不等于付费模型效果、手机真机或用户视觉接受。
+
 ## 最新：Pi只读工具Run
 
 2026-11-29同一Task增加显式Pi模型/文件/预算选择、准备与执行分开确认、原请求核对。

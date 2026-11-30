@@ -139,6 +139,27 @@ def reviewed_run(db, task_id):
                     state = "changes_requested"
                 elif any(row["decision"] != "accepted" for row in rows):
                     state = "review_pending"
+                context = db.execute(
+                    "SELECT context FROM runs WHERE id=?", (run["id"],),
+                ).fetchone()
+                try:
+                    mode = json.loads(context["context"]).get("mode")
+                    if mode == "bounded-workers-v1":
+                        from .bounded_workers import public_run_summary
+                        job = db.execute(
+                            "SELECT * FROM worker_dispatch_jobs WHERE run_id=?", (run["id"],),
+                        ).fetchone()
+                        dispatch = public_run_summary(db, job)
+                        if (
+                            dispatch["outcome_unknown"] or len(rows) != 2
+                            or {row["id"] for row in rows} != {
+                                attempt["artifact_id"] for attempt in dispatch["workers"]
+                                if attempt["status"] == "succeeded"
+                            }
+                        ):
+                            state = "report_unavailable"
+                except (ValueError, TypeError, KeyError):
+                    state = "report_unavailable"
                 for row in rows[:8]:
                     reports.append({
                         "id": row["id"], "decision": row["decision"],
@@ -290,6 +311,8 @@ class TaskPlanService:
                 return json.loads(old["receipt"])
             from .pi_tool_runs import require_no_lock
             require_no_lock(db, task_id)
+            from .bounded_workers import require_no_lock as require_worker_no_lock
+            require_worker_no_lock(db, task_id)
             try:
                 self.store.require_request_id_available(db, body.request_id, {"task_plan_operations"})
             except ValueError as error:

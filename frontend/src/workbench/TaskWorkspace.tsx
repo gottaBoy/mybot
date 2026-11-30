@@ -64,6 +64,10 @@ import { TaskPlanPanel, TaskDependencyFacts } from './TaskPlanPanel'
 import type { AnyPlanReceipt } from './task-plans'
 import { planVersionFromCurrent, type PlanVersion } from './task-plan-revisions'
 import { fetchPreparedPiToolRun, type PiToolJob } from './pi-tools'
+import {
+  fetchPreparedWorkerDispatch,
+  type WorkerDispatchJob,
+} from './worker-dispatch'
 
 const RunWorkspace = lazy(() =>
   import('./RunWorkspace').then((module) => ({
@@ -90,6 +94,11 @@ const PiToolRunDialog = lazy(() =>
     default: module.PiToolRunDialog,
   })),
 )
+const WorkerDispatchDialog = lazy(() =>
+  import('./WorkerDispatchDialog').then((module) => ({
+    default: module.WorkerDispatchDialog,
+  })),
+)
 
 export type TaskWorkspaceProps = {
   taskId: string
@@ -103,6 +112,37 @@ export type TaskWorkspaceProps = {
   onOpenPreparedTurn?: (task: Task, turn: TaskTurn) => void
   preparing?: boolean
   onChanged?: () => Promise<void>
+}
+
+export function admitWorkerDispatchRequest({
+  taskId,
+  tab,
+  runId,
+  currentRequestId,
+  requestId,
+  push,
+  canOpen,
+}: {
+  taskId: string
+  tab: TaskWorkspaceTab
+  runId?: string
+  currentRequestId?: string
+  requestId: string
+  push: (
+    href: string,
+    options?: { replace?: boolean },
+  ) => boolean
+  canOpen: () => boolean
+}) {
+  if (currentRequestId === requestId) return true
+  if (currentRequestId !== undefined) return false
+  const href = taskWorkspaceHref(taskId, {
+    tab,
+    runId,
+    workerDispatchRequestId: requestId,
+  })
+  if (push(href, { replace: true })) return true
+  return canOpen() && push(href)
 }
 
 export function TaskWorkspace({
@@ -199,6 +239,47 @@ export function TaskWorkspace({
   }>()
   const [piRefreshError, setPiRefreshError] = useState(false)
   const piRefreshRequest = useRef<AbortController | undefined>(undefined)
+  const workerDispatchEnabled =
+    data.capabilities.worker_dispatch_v1 === true
+  const [workerDispatchOpen, setWorkerDispatchOpen] = useState(
+    Boolean(location.workerDispatchRequestId),
+  )
+  const [workerDispatchVersion, setWorkerDispatchVersion] = useState(0)
+  const [workerDispatchRead, setWorkerDispatchRead] = useState<{
+    taskId: string
+    job: WorkerDispatchJob | null
+    error: boolean
+  }>()
+  useEffect(() => {
+    if (!workerDispatchEnabled) return
+    const controller = new AbortController()
+    setWorkerDispatchRead(undefined)
+    void fetchPreparedWorkerDispatch(taskId, controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted)
+          setWorkerDispatchRead({
+            taskId,
+            job: value.prepared,
+            error: false,
+          })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setWorkerDispatchRead({ taskId, job: null, error: true })
+      })
+    return () => controller.abort()
+  }, [
+    taskId,
+    refreshRevision,
+    workerDispatchEnabled,
+    workerDispatchVersion,
+  ])
+  useEffect(() => {
+    setWorkerDispatchOpen(Boolean(location.workerDispatchRequestId))
+  }, [taskId])
+  useEffect(() => {
+    if (location.workerDispatchRequestId) setWorkerDispatchOpen(true)
+  }, [location.workerDispatchRequestId])
   useEffect(() => {
     setPiRefreshError(false)
     return () => piRefreshRequest.current?.abort()
@@ -233,6 +314,16 @@ export function TaskWorkspace({
     piToolReadPending ||
     (piToolRead?.taskId === taskId && piToolRead.error) ||
     (piToolRead?.taskId === taskId && piToolRead.job),
+  )
+  const workerDispatchReadPending =
+    workerDispatchEnabled &&
+    (!workerDispatchRead || workerDispatchRead.taskId !== taskId)
+  const workerDispatchBlocked = Boolean(
+    location.workerDispatchRequestId ||
+    workerDispatchOpen ||
+    workerDispatchReadPending ||
+    (workerDispatchRead?.taskId === taskId && workerDispatchRead.error) ||
+    (workerDispatchRead?.taskId === taskId && workerDispatchRead.job),
   )
   useEffect(() => {
     if (!codingEnabled) return
@@ -312,6 +403,7 @@ export function TaskWorkspace({
     location.pendingRequestId ||
     suggestionBlocked ||
     piToolBlocked ||
+    workerDispatchBlocked ||
     (turns.remote &&
       (turns.busy || turns.error || !turns.value || turns.value.prepared)),
   )
@@ -366,6 +458,7 @@ export function TaskWorkspace({
     !codingOpen &&
     !suggestionOpen &&
     !piToolBlocked &&
+    !workerDispatchBlocked &&
     !planEditor &&
     !location.error &&
     !location.pendingRequestId &&
@@ -406,6 +499,7 @@ export function TaskWorkspace({
           planRequestId: location.planRequestId,
           suggestionRequestId: location.suggestionRequestId,
           piToolRequestId: location.piToolRequestId,
+          workerDispatchRequestId: location.workerDispatchRequestId,
         }),
       )
     } finally {
@@ -613,6 +707,36 @@ export function TaskWorkspace({
               }}
             />
           )}
+          {workerDispatchEnabled && (
+            <AppButton
+              label={t('派发两个研究 Worker', 'Dispatch two research workers')}
+              icon={<GitBranch size={16} />}
+              disabled={
+                !admission.current.prepare ||
+                workerDispatchReadPending ||
+                (workerDispatchRead?.taskId === taskId &&
+                  (workerDispatchRead.error || !!workerDispatchRead.job)) ||
+                codingOpen ||
+                suggestionOpen ||
+                piToolBlocked ||
+                !canOpenWorkbenchForm()
+              }
+              onClick={() => {
+                if (
+                  !admission.current.prepare ||
+                  workerDispatchReadPending ||
+                  workerDispatchRead?.error ||
+                  workerDispatchRead?.job ||
+                  codingOpen ||
+                  suggestionOpen ||
+                  piToolBlocked ||
+                  !canOpenWorkbenchForm()
+                )
+                  return
+                setWorkerDispatchOpen(true)
+              }}
+            />
+          )}
           {data.capabilities.device_run_history === true && (
             <AppButton
               label={t('复制设备接续链接', 'Copy device continuation link')}
@@ -728,6 +852,117 @@ export function TaskWorkspace({
             }}
           />
         </div>
+      )}
+      {(location.workerDispatchRequestId ||
+        workerDispatchReadPending ||
+        (workerDispatchRead?.taskId === taskId &&
+          (workerDispatchRead.job || workerDispatchRead.error))) && (
+        <div className="wb-task-prepared-state" data-testid="worker-dispatch-lock">
+          <p
+            role={
+              workerDispatchRead?.error || !workerDispatchEnabled
+                ? 'alert'
+                : 'status'
+            }
+          >
+            {!workerDispatchEnabled
+              ? t(
+                  '有界 Worker 派发能力不可用，原请求仍保持锁定。',
+                  'Bounded worker dispatch is unavailable. The original request remains locked.',
+                )
+              : workerDispatchReadPending
+                ? t(
+                    '正在核对 Worker 派发状态。',
+                    'Checking worker dispatch state.',
+                  )
+                : workerDispatchRead?.error
+                  ? t(
+                      'Worker 派发状态读取失败，相关执行和计划修改已阻止。',
+                      'Worker dispatch state could not be read. Dependent execution and plan changes are blocked.',
+                    )
+                  : t(
+                      'Worker 派发候选或未知运行待核对，请继续原请求。',
+                      'A worker dispatch candidate or unknown Run needs reconciliation. Continue the original request.',
+                    )}
+          </p>
+          <AppButton
+            label={t('核对 Worker 派发状态', 'Check worker dispatch state')}
+            icon={<RefreshCw size={16} />}
+            disabled={Boolean(workerDispatchReadPending && !location.workerDispatchRequestId)}
+            onClick={() => {
+              if (!canOpenWorkbenchForm()) return
+              if (workerDispatchRead?.error && !location.workerDispatchRequestId)
+                setWorkerDispatchVersion((value) => value + 1)
+              else setWorkerDispatchOpen(true)
+            }}
+          />
+        </div>
+      )}
+      {workerDispatchOpen && item && (
+        <Suspense
+          fallback={
+            <AppLoading
+              label={t('正在读取 Worker 派发设置', 'Loading worker dispatch settings')}
+            />
+          }
+        >
+          <WorkerDispatchDialog
+            key={taskId}
+            task={item.task}
+            models={data.models}
+            enabled={workerDispatchEnabled}
+            initial={
+              location.workerDispatchRequestId ??
+              (workerDispatchRead?.taskId === taskId
+                ? workerDispatchRead.job?.request_id
+                : undefined)
+            }
+            t={t}
+            onClose={(settled) => {
+              setWorkerDispatchOpen(false)
+              setWorkerDispatchVersion((value) => value + 1)
+              pushWorkbenchNavigation(
+                taskWorkspaceHref(taskId, {
+                  tab: location.tab,
+                  runId: location.runId,
+                }),
+                { replace: true },
+              )
+            }}
+            onRequestId={(workerDispatchRequestId) =>
+              admitWorkerDispatchRequest({
+                taskId,
+                tab: location.tab,
+                runId: location.runId,
+                currentRequestId: location.workerDispatchRequestId,
+                requestId: workerDispatchRequestId,
+                push: pushWorkbenchNavigation,
+                canOpen: canOpenWorkbenchForm,
+              })
+            }
+            onStarted={(job) => {
+              if (
+                job.task_id !== taskId ||
+                job.state !== 'applied' ||
+                !job.run_id ||
+                job.run?.outcome_unknown
+              )
+                return
+              setWorkerDispatchOpen(false)
+              setWorkerDispatchVersion((value) => value + 1)
+              read.retry()
+              turns.retry()
+              plans.retry()
+              pushWorkbenchNavigation(
+                taskWorkspaceHref(taskId, {
+                  tab: 'work',
+                  runId: job.run_id,
+                }),
+                { replace: true },
+              )
+            }}
+          />
+        </Suspense>
       )}
       {piToolOpen && (
         <Suspense

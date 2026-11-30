@@ -12,6 +12,7 @@ import { AppBadge, AppButton, AppSelect } from '../components/ui'
 import type { RunDetail } from './api'
 import { statusText, statusTone, type Copy } from './state'
 import { runStageTitle } from './run-stages'
+import { workerDispatchRunFacts } from './WorkerDispatchRunFacts'
 
 export function RunGraph({
   detail,
@@ -33,6 +34,70 @@ export function RunGraph({
         )?.key) ?? detail.harness.stages[0]?.key,
   )
   const [zoom, setZoom] = useState(100)
+  if (detail.run.context.mode === 'bounded-workers-v1') {
+    const { candidate, dispatch } = workerDispatchRunFacts(detail)
+    return (
+      <section
+        className="wb-graph-editor"
+        aria-label={t('Worker 派发记录', 'Worker dispatch records')}
+        data-testid="worker-dispatch-graph"
+      >
+        <header className="wb-graph-tools">
+          <div className="wb-inline">
+            <GitBranch size={16} />
+            <strong>{t('Worker 派发', 'Worker dispatch')}</strong>
+            <AppBadge>
+              {t('两个独立 Worker · 只读', 'Two independent workers · Read only')}
+            </AppBadge>
+          </div>
+        </header>
+        <div className="wb-graph-layout">
+          <div className="wb-graph-viewport">
+            {candidate.snapshot.workers.map((worker) => {
+              const attempt = dispatch.workers.find(
+                (item) => item.worker_key === worker.key,
+              )!
+              return (
+                <article className="wb-agent" key={worker.key}>
+                  <div className="wb-agent-body">
+                    <div className="wb-agent-meta">
+                      <strong>{worker.title}</strong>
+                      <AppBadge tone={statusTone(attempt.status)}>
+                        {statusText(attempt.status, t)}
+                      </AppBadge>
+                    </div>
+                    <p>{worker.objective}</p>
+                    <small className="wb-muted">
+                      {worker.model.id} · {worker.files.length}{' '}
+                      {t('份冻结文件', 'frozen files')}
+                    </small>
+                    <div className="wb-inline">
+                      {attempt.call_id && (
+                        <AppButton
+                          label={t('查看调用', 'View call')}
+                          size="sm"
+                          tone="ghost"
+                          onClick={onCalls}
+                        />
+                      )}
+                      {attempt.artifact_id && (
+                        <AppButton
+                          label={t('查看报告', 'View report')}
+                          size="sm"
+                          tone="ghost"
+                          onClick={() => onArtifact(attempt.artifact_id!)}
+                        />
+                      )}
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
   const stage =
     detail.harness.stages.find((stage) => stage.key === selected) ??
     detail.harness.stages[0]

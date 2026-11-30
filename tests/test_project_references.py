@@ -382,8 +382,53 @@ def test_disposable_reference_seed_is_bounded_terminal_and_refuses_second_write(
         assert store.list("models") == []
         with sqlite3.connect(store.path) as db:
             assert db.execute("SELECT COUNT(*) FROM events").fetchone()[0] == 0
+            before = {
+                table: db.execute(f'SELECT * FROM "{table}" ORDER BY rowid').fetchall()
+                for table in ("projects", "tasks", "runs", "worker_dispatch_jobs", "worker_dispatch_attempts")
+            }
         with pytest.raises(ValueError, match="no business records"):
             seed(directory_path)
+        with sqlite3.connect(store.path) as db:
+            assert {
+                table: db.execute(f'SELECT * FROM "{table}" ORDER BY rowid').fetchall()
+                for table in before
+            } == before
+
+
+@pytest.mark.parametrize("table", ["worker_dispatch_jobs", "worker_dispatch_attempts"])
+def test_disposable_reference_seed_refuses_nonempty_dispatch_tables(table):
+    from seed_project_references_fixture import seed
+    from seed_task_detail_fixture import MARKER
+
+    with tempfile.TemporaryDirectory(prefix="mybot-astryx-workbench.references_", dir="/tmp") as directory_path:
+        root = Path(directory_path)
+        (root / "workspace").mkdir()
+        (root / "workspace/README.md").write_text(MARKER, encoding="utf-8")
+        store = Store(root / "data")
+        with sqlite3.connect(store.path) as db:
+            # Orphan sentinels isolate the new table guard from all other business tables.
+            assert db.execute("PRAGMA foreign_keys").fetchone()[0] == 0
+            if table == "worker_dispatch_jobs":
+                db.execute(
+                    "INSERT INTO worker_dispatch_jobs"
+                    "(request_id,task_id,candidate_hash,input_hash,candidate,state,created_at)"
+                    " VALUES('seed-guard-job','missing-task','hash','input','{}','prepared','fixture')",
+                )
+            else:
+                db.execute(
+                    "INSERT INTO worker_dispatch_attempts"
+                    "(id,request_id,task_id,run_id,worker_key,attempt,input_hash,model_id,status,created_at)"
+                    " VALUES('seed-guard-attempt','missing-job','missing-task','missing-run',"
+                    "'worker',1,'input','model','queued','fixture')",
+                )
+            before = db.execute(f'SELECT * FROM "{table}"').fetchall()
+        with pytest.raises(ValueError, match="no business records"):
+            seed(directory_path)
+        with sqlite3.connect(store.path) as db:
+            assert db.execute(f'SELECT * FROM "{table}"').fetchall() == before
+            assert db.execute("SELECT COUNT(*) FROM projects").fetchone()[0] == 0
+            assert db.execute("SELECT COUNT(*) FROM tasks").fetchone()[0] == 0
+            assert db.execute("SELECT COUNT(*) FROM runs").fetchone()[0] == 0
 
 
 def test_disposable_reference_seed_rejects_unmarked_or_unrelated_paths(tmp_path):

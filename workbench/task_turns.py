@@ -274,9 +274,12 @@ class TaskTurnService:
 
     @staticmethod
     def require_mutexes(db, task_id, own_turn_id=None, own_coding_id=None,
-                        own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None):
+                        own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None,
+                        own_worker_id=None):
         from .pi_tool_runs import require_no_lock
         require_no_lock(db, task_id, own_pi_tools_id)
+        from .bounded_workers import require_no_lock as require_worker_no_lock
+        require_worker_no_lock(db, task_id, own_worker_id)
         if db.execute(
             "SELECT 1 FROM plan_suggestion_jobs WHERE task_id=? "
             "AND (state IN ('prepared','applying','unknown') OR outcome_unknown=1) AND request_id!=?",
@@ -308,10 +311,11 @@ class TaskTurnService:
 
     @staticmethod
     def require_ready(db, task_id, own_turn_id=None, own_coding_id=None,
-                      own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None):
+                      own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None,
+                      own_worker_id=None):
         TaskTurnService.require_mutexes(
             db, task_id, own_turn_id, own_coding_id, own_pi_tools_id,
-            own_suggestion_id, own_run_id,
+            own_suggestion_id, own_run_id, own_worker_id,
         )
         return require_dependencies(db, task_id)
 

@@ -3,7 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Bootstrap, Task } from '../src/workbench/api'
 import type { TaskDetail } from '../src/workbench/task-detail'
-import { TaskWorkspace } from '../src/workbench/TaskWorkspace'
+import {
+  admitWorkerDispatchRequest,
+  TaskWorkspace,
+} from '../src/workbench/TaskWorkspace'
 
 const mocks = vi.hoisted(() => ({
   buttons: [] as Record<string, any>[],
@@ -272,6 +275,69 @@ beforeEach(() => {
 })
 
 describe('Task workspace composition', () => {
+  it('accepts an already-present Worker request marker without rewriting history', () => {
+    const push = vi.fn(() => false)
+    expect(
+      admitWorkerDispatchRequest({
+        taskId: task.id,
+        tab: 'goal',
+        currentRequestId: 'worker-request',
+        requestId: 'worker-request',
+        push,
+        canOpen: () => false,
+      }),
+    ).toBe(true)
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it('rejects replacing a different existing Worker request marker', () => {
+    const push = vi.fn(() => true)
+    expect(
+      admitWorkerDispatchRequest({
+        taskId: task.id,
+        tab: 'goal',
+        currentRequestId: 'existing-request',
+        requestId: 'other-request',
+        push,
+        canOpen: () => true,
+      }),
+    ).toBe(false)
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it('starts a managed segment for an unmanaged prepared request only when clean', () => {
+    const push = vi.fn((_href: string, options?: { replace?: boolean }) =>
+      options?.replace === true ? false : true,
+    )
+    expect(
+      admitWorkerDispatchRequest({
+        taskId: task.id,
+        tab: 'goal',
+        requestId: 'worker-request',
+        push,
+        canOpen: () => true,
+      }),
+    ).toBe(true)
+    expect(push.mock.calls.map(([, options]) => options)).toEqual([
+      { replace: true },
+      undefined,
+    ])
+  })
+
+  it('keeps a rejected replace from falling back while another guard is busy', () => {
+    const push = vi.fn(() => false)
+    expect(
+      admitWorkerDispatchRequest({
+        taskId: task.id,
+        tab: 'goal',
+        requestId: 'worker-request',
+        push,
+        canOpen: () => false,
+      }),
+    ).toBe(false)
+    expect(push).toHaveBeenCalledTimes(1)
+  })
+
   it.each([undefined, false, true])(
     'passes only explicit nested capability to current plan admission %j',
     (nested_task_plans) => {

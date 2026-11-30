@@ -1,0 +1,1246 @@
+{
+  "fixture": true,
+  "status": "final",
+  "acceptanceComplete": true,
+  "generatedAt": "2026-11-30T13:14:42.640Z",
+  "runtime": "Production frontend/dist with real FastAPI, SQLite, Engine, Worker and local deterministic model fixture.",
+  "checks": [
+    "owner dialog edits two workers, preserves key focus, and shows frozen model/files/budget facts",
+    "preview and candidate preparation path has zero provider calls",
+    "UI lost prepare uses one POST, preserves original marker, reloads prepared facts, and requires fresh consent",
+    "UI 404 reconciliation keeps the original marker locked and does not admit a replacement",
+    "lost execute reconciles by original GET; same Task Run has schema2, two calls, agents, and pending reports",
+    "global Run view exposes exact worker/call/report links without pause/resume or fictitious planning",
+    "dirty Escape navigation protects the draft and busy preview blocks close without a mutation",
+    "unknown Run/Call/Report link opens a real new tab while the original marker remains unchanged",
+    "partial HTTP5xx keeps sibling report readable and original unknown Run link facts",
+    "model drift preserves known prepared candidate and blocks execution",
+    "known prepared candidate remains explicitly discardable after a 409 drift rejection",
+    "malformed advertised job DTO fails closed while preserving the original marker",
+    "hard authentication cleanup hides private candidate data without dropping the pending request marker",
+    "dialog and Run surfaces cover three styles, both modes, desktop/mobile, reduced motion and no overflow",
+    "fixture protocol, request identities, overlap, attempts, and unchanged source hashes collected"
+  ],
+  "geometry": [
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 143,
+        "width": 592,
+        "height": 1357.78125
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 123.203125,
+        "width": 326,
+        "height": 1774.171875
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 585.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 143,
+        "width": 592,
+        "height": 1357.78125
+      },
+      "outOfBounds": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(28, 31, 34)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(28, 31, 34)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 123.203125,
+        "width": 326,
+        "height": 1774.171875
+      },
+      "outOfBounds": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(28, 31, 34)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 585.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(28, 31, 34)",
+      "backgroundToken": "light-dark(#ffffff, #1c1f22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 143,
+        "width": 592,
+        "height": 1409.203125
+      },
+      "outOfBounds": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 123.203125,
+        "width": 326,
+        "height": 1774.171875
+      },
+      "outOfBounds": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 585.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(255, 255, 255)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 143,
+        "width": 592,
+        "height": 1409.203125
+      },
+      "outOfBounds": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(22, 26, 34)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(22, 26, 34)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 123.203125,
+        "width": 326,
+        "height": 1774.171875
+      },
+      "outOfBounds": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(22, 26, 34)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 585.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(22, 26, 34)",
+      "backgroundToken": "light-dark(#ffffff, #161a22)",
+      "surfaceToken": "",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 143,
+        "width": 592,
+        "height": 1438.5
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 436.59375,
+        "width": 1134,
+        "height": 554
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 123.203125,
+        "width": 326,
+        "height": 1912.5
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 587.6875,
+        "width": 328,
+        "height": 842
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 143,
+        "width": 592,
+        "height": 1438.5
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 436.59375,
+        "width": 1134,
+        "height": 554
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "en",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 123.203125,
+        "width": 326,
+        "height": 1912.5
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 587.6875,
+        "width": 328,
+        "height": 842
+      },
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "locale": "zh-CN",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "surfaceColor": "rgb(16, 19, 20)",
+      "backgroundToken": "#101314",
+      "surfaceToken": "",
+      "radius": "4px"
+    }
+  ],
+  "screenshots": [
+    "dialog-neutral-light-1440.png",
+    "run-neutral-light-1440.png",
+    "dialog-neutral-light-390.png",
+    "run-neutral-light-390.png",
+    "dialog-neutral-dark-1440.png",
+    "run-neutral-dark-1440.png",
+    "dialog-neutral-dark-390.png",
+    "run-neutral-dark-390.png",
+    "dialog-zira-light-1440.png",
+    "run-zira-light-1440.png",
+    "dialog-zira-light-390.png",
+    "run-zira-light-390.png",
+    "dialog-zira-dark-1440.png",
+    "run-zira-dark-1440.png",
+    "dialog-zira-dark-390.png",
+    "run-zira-dark-390.png",
+    "dialog-gothic-light-1440.png",
+    "run-gothic-light-1440.png",
+    "dialog-gothic-light-390.png",
+    "run-gothic-light-390.png",
+    "dialog-gothic-dark-1440.png",
+    "run-gothic-dark-1440.png",
+    "dialog-gothic-dark-390.png",
+    "run-gothic-dark-390.png"
+  ],
+  "requestIdentities": [
+    {
+      "kind": "prepare",
+      "requestId": "205bee49-aedf-453c-9bd2-d462d37bb384",
+      "posts": 1
+    },
+    {
+      "kind": "execute",
+      "requestId": "205bee49-aedf-453c-9bd2-d462d37bb384",
+      "posts": 1,
+      "runId": "34fe455291e74131831b5bc077b3b5c1"
+    }
+  ],
+  "network": [
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/preview"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/preview",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 primary same Task worker dispatch\",\"goal\":\"Prepare, reconcile, and execute two independent research workers.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:14:44.378790+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107\"}],\"input_hash\":\"e423edab4e838e14aedb5ddf15dc01cfdbc21f6f37ef0c5abe089a74a7c4ceaa\"},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping a"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/preview"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/preview",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 primary same Task worker dispatch\",\"goal\":\"Prepare, reconcile, and execute two independent research workers.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:14:44.378790+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107\"}],\"input_hash\":\"e423edab4e838e14aedb5ddf15dc01cfdbc21f6f37ef0c5abe089a74a7c4ceaa\"},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping a"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/prepare"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"205bee49-aedf-453c-9bd2-d462d37bb384\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"candidate_hash\":\"fdc1c305104321d1c6de9e3275a907828fd01fd8d2e6bb03aa573a668ca297e6\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 primary same Task worker dispatch\",\"goal\":\"Prepare, reconcile, and execute two independent research workers.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:14:44.378790+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "response",
+      "status": 404,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384",
+      "body": "{\"detail\":{\"code\":\"worker_dispatch_request_unavailable\"}}"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "response",
+      "status": 404,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384",
+      "body": "{\"detail\":{\"code\":\"worker_dispatch_request_unavailable\"}}"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"205bee49-aedf-453c-9bd2-d462d37bb384\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"candidate_hash\":\"fdc1c305104321d1c6de9e3275a907828fd01fd8d2e6bb03aa573a668ca297e6\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 primary same Task worker dispatch\",\"goal\":\"Prepare, reconcile, and execute two independent research workers.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:14:44.378790+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384/execute"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"205bee49-aedf-453c-9bd2-d462d37bb384\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"candidate_hash\":\"fdc1c305104321d1c6de9e3275a907828fd01fd8d2e6bb03aa573a668ca297e6\",\"state\":\"applied\",\"run_id\":\"34fe455291e74131831b5bc077b3b5c1\",\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 primary same Task worker dispatch\",\"goal\":\"Prepare, reconcile, and execute two independent research workers.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:14:44.378790+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"pa"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"205bee49-aedf-453c-9bd2-d462d37bb384\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"candidate_hash\":\"fdc1c305104321d1c6de9e3275a907828fd01fd8d2e6bb03aa573a668ca297e6\",\"state\":\"applied\",\"run_id\":\"34fe455291e74131831b5bc077b3b5c1\",\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 primary same Task worker dispatch\",\"goal\":\"Prepare, reconcile, and execute two independent research workers.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:14:44.378790+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"pa"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/aaf63d3ea67f4a3daba67ef3849146c3/worker-dispatches/205bee49-aedf-453c-9bd2-d462d37bb384",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"205bee49-aedf-453c-9bd2-d462d37bb384\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"candidate_hash\":\"fdc1c305104321d1c6de9e3275a907828fd01fd8d2e6bb03aa573a668ca297e6\",\"state\":\"applied\",\"run_id\":\"34fe455291e74131831b5bc077b3b5c1\",\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"aaf63d3ea67f4a3daba67ef3849146c3\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 primary same Task worker dispatch\",\"goal\":\"Prepare, reconcile, and execute two independent research workers.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:14:44.378790+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"pa"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/374f16b60a054e74a985b0ad8c67ed8b/worker-dispatches/preview"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/374f16b60a054e74a985b0ad8c67ed8b/worker-dispatches/preview",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"374f16b60a054e74a985b0ad8c67ed8b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"374f16b60a054e74a985b0ad8c67ed8b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 dirty and busy navigation\",\"goal\":\"Retain unsaved Worker edits and block navigation while preview is busy.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:08.979470+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107\"}],\"input_hash\":\"0b1c1885bf66e79c836da72ea0f5e26c9ceb568496b1046b269f5f1c2297fdb0\"},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/preview"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/preview",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 partial unknown worker dispatch\",\"goal\":\"Retain a successful sibling when one HTTP5xx outcome is unknown.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:09.920528+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107\"}],\"input_hash\":\"16f2c37712a41295a9c0c81b36e7d568ec96af3b711650db361edaf8ba942406\"},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and "
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/prepare"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/prepare",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-partial-original\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"candidate_hash\":\"6ed2c46f60c2ef7f86bacedbad179b5a3785a7f63328275d353573d0926db1a6\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 partial unknown worker dispatch\",\"goal\":\"Retain a successful sibling when one HTTP5xx outcome is unknown.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:09.920528+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa46"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-partial-original\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"candidate_hash\":\"6ed2c46f60c2ef7f86bacedbad179b5a3785a7f63328275d353573d0926db1a6\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 partial unknown worker dispatch\",\"goal\":\"Retain a successful sibling when one HTTP5xx outcome is unknown.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:09.920528+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa46"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original/execute"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original/execute",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-partial-original\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"candidate_hash\":\"6ed2c46f60c2ef7f86bacedbad179b5a3785a7f63328275d353573d0926db1a6\",\"state\":\"applied\",\"run_id\":\"956c9af021c74c44ad422d03b99a60a2\",\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 partial unknown worker dispatch\",\"goal\":\"Retain a successful sibling when one HTTP5xx outcome is unknown.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:09.920528+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"byte"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-partial-original\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"candidate_hash\":\"6ed2c46f60c2ef7f86bacedbad179b5a3785a7f63328275d353573d0926db1a6\",\"state\":\"applied\",\"run_id\":\"956c9af021c74c44ad422d03b99a60a2\",\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 partial unknown worker dispatch\",\"goal\":\"Retain a successful sibling when one HTTP5xx outcome is unknown.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:09.920528+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"byte"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/f22530b2ba2f4e84a612a7891685dee5/worker-dispatches/c02-partial-original",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-partial-original\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"candidate_hash\":\"6ed2c46f60c2ef7f86bacedbad179b5a3785a7f63328275d353573d0926db1a6\",\"state\":\"applied\",\"run_id\":\"956c9af021c74c44ad422d03b99a60a2\",\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"f22530b2ba2f4e84a612a7891685dee5\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 partial unknown worker dispatch\",\"goal\":\"Retain a successful sibling when one HTTP5xx outcome is unknown.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:09.920528+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"byte"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/preview"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/preview",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"19bbc963a7e2407c9b7487104991c330\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"19bbc963a7e2407c9b7487104991c330\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 drift and malformed DTO checks\",\"goal\":\"Reject model drift and malformed worker facts without execution.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.398658+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107\"}],\"input_hash\":\"e4343de3400a0edd65428807ab079c6f24363635929b83d45a28a883e6295608\"},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and f"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/prepare"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/prepare",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-drift-original\",\"task_id\":\"19bbc963a7e2407c9b7487104991c330\",\"candidate_hash\":\"21207d1a1484efe4def2d727b33970606745171f68b36462444222ecb5d78fe2\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"19bbc963a7e2407c9b7487104991c330\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"19bbc963a7e2407c9b7487104991c330\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 drift and malformed DTO checks\",\"goal\":\"Reject model drift and malformed worker facts without execution.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.398658+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/c02-drift-original/execute"
+    },
+    {
+      "kind": "response",
+      "status": 409,
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/c02-drift-original/execute",
+      "body": "{\"detail\":{\"code\":\"worker_dispatch_model_changed\"}}"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/c02-drift-original"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/c02-drift-original",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-drift-original\",\"task_id\":\"19bbc963a7e2407c9b7487104991c330\",\"candidate_hash\":\"21207d1a1484efe4def2d727b33970606745171f68b36462444222ecb5d78fe2\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"19bbc963a7e2407c9b7487104991c330\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"19bbc963a7e2407c9b7487104991c330\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 drift and malformed DTO checks\",\"goal\":\"Reject model drift and malformed worker facts without execution.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.398658+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/c02-drift-original/discard"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/19bbc963a7e2407c9b7487104991c330/worker-dispatches/c02-drift-original/discard",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-drift-original\",\"task_id\":\"19bbc963a7e2407c9b7487104991c330\",\"candidate_hash\":\"21207d1a1484efe4def2d727b33970606745171f68b36462444222ecb5d78fe2\",\"state\":\"discarded\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"19bbc963a7e2407c9b7487104991c330\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"19bbc963a7e2407c9b7487104991c330\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 drift and malformed DTO checks\",\"goal\":\"Reject model drift and malformed worker facts without execution.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.398658+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/owned-fixture-alpha/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/preview"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/preview",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107\"}],\"input_hash\":\"7797fe042f865b02c0ff175089c5d8984bd717268249bb9f22cf24003fcb374b\"},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retent"
+    },
+    {
+      "kind": "request",
+      "method": "POST",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/prepare"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/prepare",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"state\":\"prepared\",\"run_id\":null,\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"candidate\":{},\"created_at\":\"2026-11-30T13:15:13.534927+00:00\",\"run\":null,\"workers\":[]}"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    },
+    {
+      "kind": "request",
+      "method": "GET",
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared"
+    },
+    {
+      "kind": "response",
+      "status": 200,
+      "path": "/api/tasks/6ccc46ffbf6a43629494a3e0280a557b/worker-dispatches/c02-geometry-prepared",
+      "body": "{\"schema_version\":1,\"unit\":\"worker_dispatch_job\",\"request_id\":\"c02-geometry-prepared\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"candidate_hash\":\"9ded533d806f4e1011fed961462e505992ba9f1b31e0380a47a64fb7906377c5\",\"state\":\"prepared\",\"run_id\":null,\"candidate\":{\"schema_version\":1,\"unit\":\"worker_dispatch_candidate\",\"task_id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"config\":{\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model_id\":\"75742487495047d982c1c8235a1274ce\",\"files\":[\"alpha.md\",\"中文资料.md\"]},{\"key\":\"beta\",\"title\":\"Beta worker\",\"objective\":\"OBJECTIVE_BETA 仅分析 beta.md。报告必须区分事实、推断与未知。Long objective for wrapping and focus retention.\",\"model_id\":\"1bee7f0a86624cfba13c346e4349dd49\",\"files\":[\"beta.md\"]}],\"parallel\":2,\"max_output_tokens\":512,\"call_timeout_seconds\":30,\"minutes\":2},\"snapshot\":{\"task\":{\"id\":\"6ccc46ffbf6a43629494a3e0280a557b\",\"project_id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"title\":\"C02 geometry and auth fixture\",\"goal\":\"Render long worker facts across styles and responsive viewports.\",\"acceptance\":\"Reports remain separate and require human review.\",\"files\":[\"alpha.md\",\"beta.md\",\"中文资料.md\"],\"created_at\":\"2026-11-30T13:15:13.506315+00:00\"},\"project\":{\"id\":\"4cdef3be6c8a468f8fc497b14ca7b279\",\"name\":\"C02 browser project\",\"goal\":\"Verify durable bounded worker dispatch\",\"notes\":\"Owned disposable browser fixture\"},\"workers\":[{\"key\":\"alpha\",\"title\":\"Alpha worker\",\"objective\":\"OBJECTIVE_ALPHA 仅分析 alpha.md。需要人工审查，不代表已执行测试。长目标用于换行检查：这是一个较长的中文研究目标，必须保持焦点和原始内容。\",\"model\":{\"id\":\"75742487495047d982c1c8235a1274ce\",\"name\":\"Alpha model endpoint with a deliberately long display name for wrapping\",\"kind\":\"chat_completions\",\"endpoint\":\"http://127.0.0.1:4197/drifted-model/v1\",\"model\":\"fixture-alpha-long-model-name\"},\"files\":[{\"path\":\"alpha.md\",\"bytes\":30,\"sha256\":\"99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594\"},{\"path\":\"中文资料.md\",\"bytes\":28,\"sha256\":\"4cb359852fa4646e500c33cf"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "retainedFailures": [],
+  "services": {
+    "backendPort": 4197,
+    "frontendPort": 5197,
+    "frontendMode": "production",
+    "stopped": true,
+    "backendClosed": true,
+    "frontendClosed": true,
+    "childExited": true,
+    "output": ""
+  },
+  "geometryRequestId": "c02-geometry-prepared",
+  "fixtureStatus": {
+    "fixture": true,
+    "runtime": "FastAPI + SQLite + Engine + Worker + deterministic provider fixture",
+    "mode": "partial_unknown",
+    "delay": 0.18,
+    "requests": [
+      {
+        "key": "alpha",
+        "model_id": "75742487495047d982c1c8235a1274ce",
+        "model": "fixture-alpha-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "alpha.md",
+          "中文资料.md"
+        ],
+        "selected_source_bodies": [
+          "ALPHA_SELECTED_SOURCE",
+          "中文选中资料"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796044487.4573042,
+        "ended_at": 1796044487.638215
+      },
+      {
+        "key": "beta",
+        "model_id": "1bee7f0a86624cfba13c346e4349dd49",
+        "model": "fixture-beta-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "beta.md"
+        ],
+        "selected_source_bodies": [
+          "BETA_SELECTED_SOURCE"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796044487.490822,
+        "ended_at": 1796044487.6711326
+      },
+      {
+        "key": "alpha",
+        "model_id": "75742487495047d982c1c8235a1274ce",
+        "model": "fixture-alpha-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "alpha.md",
+          "中文资料.md"
+        ],
+        "selected_source_bodies": [
+          "ALPHA_SELECTED_SOURCE",
+          "中文选中资料"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796044511.7746925,
+        "ended_at": 1796044511.9579134
+      },
+      {
+        "key": "beta",
+        "model_id": "1bee7f0a86624cfba13c346e4349dd49",
+        "model": "fixture-beta-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "beta.md"
+        ],
+        "selected_source_bodies": [
+          "BETA_SELECTED_SOURCE"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796044511.817032,
+        "ended_at": 1796044511.9990673
+      }
+    ],
+    "request_count": 4,
+    "peak_active": 2,
+    "counts": {
+      "projects": 1,
+      "tasks": 5,
+      "models": 2,
+      "runs": 2,
+      "agents": 4,
+      "calls": 4,
+      "artifacts": 3,
+      "events": 47,
+      "worker_dispatch_jobs": 4,
+      "worker_dispatch_attempts": 4
+    },
+    "jobs": [
+      {
+        "request_id": "205bee49-aedf-453c-9bd2-d462d37bb384",
+        "task_id": "aaf63d3ea67f4a3daba67ef3849146c3",
+        "state": "applied",
+        "run_id": "34fe455291e74131831b5bc077b3b5c1",
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "c02-partial-original",
+        "task_id": "f22530b2ba2f4e84a612a7891685dee5",
+        "state": "applied",
+        "run_id": "956c9af021c74c44ad422d03b99a60a2",
+        "outcome_unknown": 1
+      },
+      {
+        "request_id": "c02-drift-original",
+        "task_id": "19bbc963a7e2407c9b7487104991c330",
+        "state": "discarded",
+        "run_id": null,
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "c02-geometry-prepared",
+        "task_id": "6ccc46ffbf6a43629494a3e0280a557b",
+        "state": "prepared",
+        "run_id": null,
+        "outcome_unknown": 0
+      }
+    ],
+    "attempts": [
+      {
+        "request_id": "205bee49-aedf-453c-9bd2-d462d37bb384",
+        "worker_key": "alpha",
+        "status": "succeeded",
+        "attempt": 1,
+        "model_id": "75742487495047d982c1c8235a1274ce",
+        "call_id": "853316663ea74ccbaa4458638150d4f0",
+        "artifact_id": "9c9cac5487e0433fb8b45f518bb1bf5a",
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "205bee49-aedf-453c-9bd2-d462d37bb384",
+        "worker_key": "beta",
+        "status": "succeeded",
+        "attempt": 1,
+        "model_id": "1bee7f0a86624cfba13c346e4349dd49",
+        "call_id": "5f8d045302cb4ffda9a057ffded016de",
+        "artifact_id": "8a199884b8624ae78f43b980599b6923",
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "c02-partial-original",
+        "worker_key": "alpha",
+        "status": "failed",
+        "attempt": 1,
+        "model_id": "75742487495047d982c1c8235a1274ce",
+        "call_id": "426d65d767264732b21dc8b73d50843a",
+        "artifact_id": null,
+        "outcome_unknown": 1
+      },
+      {
+        "request_id": "c02-partial-original",
+        "worker_key": "beta",
+        "status": "succeeded",
+        "attempt": 1,
+        "model_id": "1bee7f0a86624cfba13c346e4349dd49",
+        "call_id": "2ce6f2954cb949798950d0ac47bb4511",
+        "artifact_id": "aa1dae5c336f4d9abc04c2187b193265",
+        "outcome_unknown": 0
+      }
+    ],
+    "initial_hashes": {
+      "alpha.md": "99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594",
+      "beta.md": "e9445975c5bc2ad7af8e7d5ec72bad6ead4c27e37cc3ceb9e2eb1b1d6aa448b7",
+      "中文资料.md": "4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107"
+    },
+    "current_hashes": {
+      "alpha.md": "99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594",
+      "beta.md": "e9445975c5bc2ad7af8e7d5ec72bad6ead4c27e37cc3ceb9e2eb1b1d6aa448b7",
+      "中文资料.md": "4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107"
+    }
+  },
+  "expectedBrowserErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ]
+}

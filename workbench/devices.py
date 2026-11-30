@@ -172,6 +172,10 @@ class DeviceService:
     def prior(db, request_id, kind, candidate_hash):
         row = db.execute("SELECT * FROM device_operations WHERE request_id=?", (request_id,)).fetchone()
         if row is None:
+            if db.execute(
+                "SELECT 1 FROM worker_dispatch_jobs WHERE request_id=?", (request_id,),
+            ).fetchone():
+                raise DeviceError("worker_dispatch_request_conflict")
             return None
         if row["kind"] != kind or row["candidate_hash"] != candidate_hash:
             raise DeviceError("device_request_conflict")
@@ -235,6 +239,10 @@ class DeviceService:
                     raise DeviceError("device_claim_conflict")
                 self.active(db, body.device_secret)
                 return public_device(prior)
+            if db.execute(
+                "SELECT 1 FROM worker_dispatch_jobs WHERE request_id=?", (body.request_id,),
+            ).fetchone():
+                raise DeviceError("worker_dispatch_request_conflict")
             pairing = db.execute(
                 "SELECT * FROM device_pairings WHERE id=?", (body.pairing_id,),
             ).fetchone()

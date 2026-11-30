@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+from pathlib import Path
 
 from .provider import ChatProvider, ProviderError
 from .harness import LocalSuperagentHarness, Paused, parse_plan
@@ -11,9 +12,14 @@ from .coding_runner import PythonTestRunner, CodingError
 from .plan_suggestions import PlanSuggestionHarness
 from .pi_tool_runs import PiToolRunHarness
 from .execution_contracts import (
-    MODE_PI, ExecutionContractError, recorded_mode, resolve_execution,
+    MODE_PI, MODE_WORKERS, ExecutionContractError, recorded_mode, resolve_execution,
 )
 from .execution_ports import ModelPortRegistry, mode_ports
+from .bounded_workers import (
+    BoundedWorkerHarness, WorkerDispatchService, SYSTEM as WORKER_SYSTEM,
+    safe_diagnostics as safe_worker_diagnostics,
+)
+from .recovery import fingerprint
 
 
 SYSTEM = """你是研发工作台中的受限 AI。仅分析提供的目标与资料。
@@ -23,7 +29,7 @@ SYSTEM = """你是研发工作台中的受限 AI。仅分析提供的目标与�
 
 
 class Engine:
-    def __init__(self, store: Store, provider=None, poll_interval=0.25):
+    def __init__(self, store: Store, provider=None, poll_interval=0.25, workspace: Path | None = None):
         self.store = store
         self.provider = provider or ChatProvider()
         self.poll_interval = poll_interval
@@ -36,9 +42,12 @@ class Engine:
         self.plan_suggestions = PlanSuggestionHarness(store)
         pi_provider = getattr(self.provider, "pi_tools", None)
         self.pi_tools = PiToolRunHarness(store, pi_provider)
+        self.worker_dispatch = WorkerDispatchService(store, workspace or Path("."))
+        self.store.worker_dispatch_service = self.worker_dispatch
+        self.workers = BoundedWorkerHarness(store, self.worker_dispatch)
         self.model_ports = ModelPortRegistry(self.provider, pi_provider)
         self.harness_ports = mode_ports(
-            self.harness, self.coding, self.plan_suggestions, self.pi_tools,
+            self.harness, self.coding, self.plan_suggestions, self.pi_tools, self.workers,
         )
         self.pi_tools.model_port = self.model_ports.pi_native
 
@@ -48,6 +57,7 @@ class Engine:
 
     async def stop(self):
         self.stopping = True
+        self.workers.stopping = True
         if self.current:
             self.current.cancel()
         if self.loop_task:
@@ -91,7 +101,14 @@ class Engine:
         timeout_seconds = run["config"].get("call_timeout_seconds")
         if timeout_seconds is not None:
             model = {**model, "_timeout_seconds": timeout_seconds}
-        call_id = self.store.start_call(run["id"], agent, model)
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": prompt},
+        ]
+        if recorded_mode(run["context"]) == MODE_WORKERS:
+            call_id = self.store.start_call(run["id"], agent, model, fingerprint(messages))
+        else:
+            call_id = self.store.start_call(run["id"], agent, model)
         self.store.agent_status(agent["id"], "running")
         start = time.monotonic()
         try:
@@ -101,9 +118,9 @@ class Engine:
                     else timeout_seconds
                 )
                 async with asyncio.timeout(deadline):
-                    result = await port.complete(binding, [
-                        {"role": "system", "content": system}, {"role": "user", "content": prompt},
-                    ], run["config"]["max_output_tokens"], model=model)
+                    result = await port.complete(
+                        binding, messages, run["config"]["max_output_tokens"], model=model,
+                    )
             except TimeoutError as exc:
                 raise ProviderError("call_timeout_outcome_unknown", detail={
                     "timeout_seconds": timeout_seconds,
@@ -112,7 +129,11 @@ class Engine:
             self.store.finish_call(call_id, status, result=result,
                                    duration=round((time.monotonic() - start) * 1000),
                                    error="output_truncated" if result.get("truncated") else None,
-                                   error_detail=result.get("diagnostics") or {})
+                                   error_detail=(
+                                       safe_worker_diagnostics(result.get("diagnostics"))
+                                       if recorded_mode(run["context"]) == MODE_WORKERS
+                                       else result.get("diagnostics") or {}
+                                   ))
             if result.get("truncated"):
                 raise ProviderError("output_truncated")
             self.store.agent_status(agent["id"], "succeeded", result["text"])
@@ -126,6 +147,8 @@ class Engine:
         except Exception as exc:
             code = exc.code if isinstance(exc, ProviderError) else "model_execution_error"
             detail = exc.detail if isinstance(exc, ProviderError) else {}
+            if recorded_mode(run["context"]) == MODE_WORKERS:
+                detail = safe_worker_diagnostics(detail)
             # Do not overwrite a completed metered response when validation fails.
             if self.store.get("calls", call_id)["status"] == "running":
                 self.store.finish_call(
@@ -149,6 +172,8 @@ class Engine:
                     CODING_SYSTEM if mode == "coding-v1"
                     else self.plan_suggestions.system
                     if mode == "plan-suggestion-v1"
+                    else WORKER_SYSTEM
+                    if mode == MODE_WORKERS
                     else SYSTEM
                 )
                 await harness.execute(

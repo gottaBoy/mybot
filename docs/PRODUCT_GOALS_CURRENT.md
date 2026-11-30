@@ -5,6 +5,13 @@
 
 ## 最新产品反馈
 
+2026-11-30 C01推送`27393bf`后用户继续，交付并启用C02本地派发首片。
+[ADR-0041](decisions/ADR-0041-durable-bounded-worker-dispatch.md)与
+[实施计划](CORE_WORKER_DISPATCH_PLAN_2026-11-30.md)冻结两个只读worker、独立输入与
+durable attempt/回执、父Run预算和部分成果审查；最终生产15检查/24几何/24PNG、
+主8GET-only和原行不变通过。初全量故障修复、最后定向与构建分别保留口径。
+当前19包剩余数不减；更多工具、远端、多实例与中途提问不是本次自动授权范围。
+
 2026-11-30按用户“继续”交付C01（ADR-0040）：统一真实执行Port、有限能力声明、
 冻结模型binding、Store/API/同Run界面准入；旧快照和Pi私有job身份合同保持。
 完成相关/全量/生产浏览器验收及本机启用，原行不变，没有正式模型请求。
@@ -139,7 +146,7 @@ Cindy的任务接力、OpenMausBot的会话管理、nanoMuse的自托管控制�
 | 项目与任务 | 根→子→孙有界嵌套、每层2–8真实Task、不可变计划修订/历史、祖先门禁与父收尾证据、AI建议草稿与人工发布 | 跨层依赖/自动调度、团队分工及通用Task验收状态 |
 | 任务持续工作 | 持久消息、选单条补充与同Task前轮成果，核对正文/来源后冻结到下一研究Run；原快照保留 | 没有自动历史、长期记忆、旧patch自动应用或通用聊天执行器 |
 | 研发实现与验证 | 固定unittest/pytest/node:test隔离修改/有限修正、checkpoint接续；当前基线变化可人工全文解决并重新验证，累计/增量/来源分开 | 更多runtime/项目依赖/可写fixture、路径增删/rename/自动行合并、原项目应用/合并、真实模型效果与规模验收 |
-| 多Agent执行 | 固定Planning/Research/Synthesis只读流程、四模式真实Harness/Model Port及有限能力准入；可配置阶段模型/指令/资源、保存与发布 | 独立worker派发、长期Agent、中途提问/决定、更多角色及任意流程 |
+| 多Agent执行 | 固定研究流程与真实执行Port；新增同Task两个显式worker独立冻结/持久派发/Call/报告、部分失败及unknown原ID核对 | 多实例租约/主机liveness、长期Agent、中途提问/决定、更多角色及任意流程 |
 | 可视化 | Task/Run/Agent/Call/Artifact，固定阶段配置、版本历史与运行快照、预算和已知用量 | 任意DAG编辑、插件执行及更多Workflow对象 |
 | 模型 | Codex CLI、OpenAI-compatible和受限Pi SDK文本适配；新增独立Pi冻结快照只读工具Run，逐Call/工具事件；实际用量/cache口径 | Pi更广工具/长期会话、其他Provider/native协议、账单对账、真实模型效果认证 |
 | 多端 | 单Task配对/到期/撤销、历史/位置接续；owner可将精确prepared下一轮一次授权给设备，设备再确认启动；未知原ID核对 | 通用执行控制/租约、跨设备草稿/更广未决请求、远程HTTPS/网络、执行迁移和手机真机认证 |

@@ -9,6 +9,7 @@ export type TaskWorkspaceLocation = {
   planRequestId?: string
   suggestionRequestId?: string
   piToolRequestId?: string
+  workerDispatchRequestId?: string
   error?:
     | 'tab_invalid'
     | 'run_invalid'
@@ -16,6 +17,7 @@ export type TaskWorkspaceLocation = {
     | 'coding_invalid'
     | 'plan_invalid'
     | 'pi_tool_invalid'
+    | 'worker_dispatch_invalid'
 }
 export type TaskWorkspaceDestination = {
   tab?: TaskWorkspaceTab
@@ -25,6 +27,7 @@ export type TaskWorkspaceDestination = {
   planRequestId?: string
   suggestionRequestId?: string
   piToolRequestId?: string
+  workerDispatchRequestId?: string
 }
 
 export function taskWorkspaceHref(
@@ -37,6 +40,7 @@ export function taskWorkspaceHref(
     destination.planRequestId,
     destination.suggestionRequestId,
     destination.piToolRequestId,
+    destination.workerDispatchRequestId,
   ].filter((value) => value !== undefined)
   if (
     requests.length > 1 ||
@@ -60,7 +64,22 @@ export function taskWorkspaceHref(
       (!/^[A-Za-z0-9_-]{8,100}$/.test(destination.suggestionRequestId) ||
         destination.pendingRequestId !== undefined ||
         destination.codingRequestId !== undefined ||
-        destination.planRequestId !== undefined))
+        destination.planRequestId !== undefined ||
+        destination.workerDispatchRequestId !== undefined)) ||
+    (destination.piToolRequestId !== undefined &&
+      (!/^[A-Za-z0-9_-]{8,100}$/.test(destination.piToolRequestId) ||
+        destination.workerDispatchRequestId !== undefined ||
+        destination.pendingRequestId !== undefined ||
+        destination.codingRequestId !== undefined ||
+        destination.planRequestId !== undefined ||
+        destination.suggestionRequestId !== undefined)) ||
+    (destination.workerDispatchRequestId !== undefined &&
+      (!/^[A-Za-z0-9_-]{8,100}$/.test(destination.workerDispatchRequestId) ||
+        destination.pendingRequestId !== undefined ||
+        destination.codingRequestId !== undefined ||
+        destination.planRequestId !== undefined ||
+        destination.suggestionRequestId !== undefined ||
+        destination.piToolRequestId !== undefined))
   )
     throw new Error('task_workspace_location_invalid')
   const params = new URLSearchParams()
@@ -77,6 +96,8 @@ export function taskWorkspaceHref(
     params.set('taskSuggestionRequest', destination.suggestionRequestId)
   if (destination.piToolRequestId !== undefined)
     params.set('taskPiToolRequest', destination.piToolRequestId)
+  if (destination.workerDispatchRequestId !== undefined)
+    params.set('taskWorkerDispatchRequest', destination.workerDispatchRequestId)
   return `#task/${encodeURIComponent(taskId)}${params.size ? `?${params}` : ''}`
 }
 
@@ -199,6 +220,23 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
         suggestions[0] !== undefined))
   )
     return { tab: selectedTab, error: 'pi_tool_invalid' }
+  let workerDispatch: string[]
+  try {
+    workerDispatch = values('taskWorkerDispatchRequest')
+  } catch {
+    return { tab: selectedTab, error: 'worker_dispatch_invalid' }
+  }
+  if (
+    workerDispatch.length > 1 ||
+    (workerDispatch[0] !== undefined &&
+      (!/^[A-Za-z0-9_-]{8,100}$/.test(workerDispatch[0]) ||
+        pendingRequestId !== undefined ||
+        coding[0] !== undefined ||
+        plans[0] !== undefined ||
+        suggestions[0] !== undefined ||
+        piTools[0] !== undefined))
+  )
+    return { tab: selectedTab, error: 'worker_dispatch_invalid' }
   return {
     tab: selectedTab,
     ...(runId === undefined ? {} : { runId }),
@@ -209,5 +247,8 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
       ? {}
       : { suggestionRequestId: suggestions[0] }),
     ...(piTools[0] === undefined ? {} : { piToolRequestId: piTools[0] }),
+    ...(workerDispatch[0] === undefined
+      ? {}
+      : { workerDispatchRequestId: workerDispatch[0] }),
   }
 }

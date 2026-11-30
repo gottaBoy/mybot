@@ -292,6 +292,31 @@ CREATE TABLE IF NOT EXISTS pi_tool_jobs (
 CREATE UNIQUE INDEX IF NOT EXISTS pi_tool_jobs_prepared
  ON pi_tool_jobs(task_id) WHERE state='prepared';
 CREATE INDEX IF NOT EXISTS pi_tool_jobs_task ON pi_tool_jobs(task_id);
+CREATE TABLE IF NOT EXISTS worker_dispatch_jobs (
+ request_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ candidate_hash TEXT NOT NULL, input_hash TEXT NOT NULL, candidate TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('prepared','applied','discarded')),
+ run_id TEXT UNIQUE REFERENCES runs(id), created_at TEXT NOT NULL,
+ outcome_unknown INTEGER NOT NULL DEFAULT 0 CHECK(outcome_unknown IN (0,1)),
+ CHECK((state='applied' AND run_id IS NOT NULL) OR (state!='applied' AND run_id IS NULL))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS worker_dispatch_jobs_prepared
+ ON worker_dispatch_jobs(task_id) WHERE state='prepared';
+CREATE INDEX IF NOT EXISTS worker_dispatch_jobs_task ON worker_dispatch_jobs(task_id);
+CREATE TABLE IF NOT EXISTS worker_dispatch_attempts (
+ id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES worker_dispatch_jobs(request_id),
+ task_id TEXT NOT NULL REFERENCES tasks(id), run_id TEXT NOT NULL REFERENCES runs(id),
+ worker_key TEXT NOT NULL, attempt INTEGER NOT NULL CHECK(attempt=1),
+ input_hash TEXT NOT NULL, model_id TEXT NOT NULL,
+ status TEXT NOT NULL CHECK(status IN ('queued','running','succeeded','failed','canceled','interrupted')),
+ owner_instance_id TEXT, agent_id TEXT REFERENCES agents(id), call_id TEXT REFERENCES calls(id),
+ artifact_id TEXT REFERENCES artifacts(id), error TEXT, outcome_unknown INTEGER NOT NULL DEFAULT 0
+   CHECK(outcome_unknown IN (0,1)),
+ created_at TEXT NOT NULL, claimed_at TEXT, started_at TEXT, ended_at TEXT,
+ UNIQUE(request_id,worker_key), UNIQUE(request_id,attempt,worker_key),
+ UNIQUE(agent_id), UNIQUE(call_id), UNIQUE(artifact_id)
+);
+CREATE INDEX IF NOT EXISTS worker_dispatch_attempts_run ON worker_dispatch_attempts(run_id);
 """
 
 
@@ -373,6 +398,7 @@ class Store:
             ("runs", "run_request_conflict"), ("task_turns", "task_turn_request_conflict"),
             ("coding_jobs", "coding_request_conflict"), ("recovery_intents", "recovery_intent_request_id_conflict"),
             ("plan_suggestion_jobs", "plan_suggestion_request_conflict"), ("pi_tool_jobs", "pi_tools_request_conflict"),
+            ("worker_dispatch_jobs", "worker_dispatch_request_conflict"),
             ("task_plan_operations", "task_plan_request_conflict"),
             ("task_plan_revision_operations", "task_plan_request_conflict"),
         ):
@@ -566,6 +592,10 @@ class Store:
 
     def claim_model_test(self, model_id: str, request_id: str) -> tuple[dict, bool, dict]:
         with self.transaction() as db:
+            if db.execute(
+                "SELECT 1 FROM worker_dispatch_jobs WHERE request_id=?", (request_id,),
+            ).fetchone():
+                raise ValueError("worker_dispatch_request_conflict")
             model = decode(db.execute("SELECT * FROM models WHERE id=?", (model_id,)).fetchone())
             if model is None:
                 raise KeyError(model_id)
@@ -831,6 +861,8 @@ class Store:
                 raise ValueError("task_turn_request_conflict")
             if db.execute("SELECT 1 FROM plan_suggestion_jobs WHERE request_id=?", (request_id,)).fetchone():
                 raise ValueError("plan_suggestion_request_conflict")
+            if db.execute("SELECT 1 FROM worker_dispatch_jobs WHERE request_id=?", (request_id,)).fetchone():
+                raise ValueError("worker_dispatch_request_conflict")
             existing = decode(db.execute("SELECT * FROM runs WHERE request_id=?", (request_id,)).fetchone())
             if existing:
                 if (existing.get("source_run_id") or existing["task_id"] != task_id or existing["config"] != config
@@ -870,6 +902,8 @@ class Store:
     def _require_no_task_turn(db, task_id, own_suggestion_id=None):
         from .pi_tool_runs import require_no_lock
         require_no_lock(db, task_id)
+        from .bounded_workers import require_no_lock as require_worker_no_lock
+        require_worker_no_lock(db, task_id)
         if db.execute(
             "SELECT 1 FROM coding_jobs WHERE task_id=? AND state='prepared'", (task_id,),
         ).fetchone():
@@ -899,6 +933,8 @@ class Store:
             raise ValueError("pi_tools_recovery_unsupported")
         if execution.actions["resume"] == "unsupported" and execution.mode == "plan-suggestion-v1":
             raise ValueError("plan_suggestion_recovery_unsupported")
+        if execution.actions["resume"] == "unsupported" and execution.mode == "bounded-workers-v1":
+            raise ValueError("worker_dispatch_recovery_unsupported")
         facts = [
             [decode(row) for row in db.execute(f"SELECT * FROM {table} WHERE run_id=?", (identifier,))]
             for table in ("agents", "calls", "artifacts")
@@ -1239,16 +1275,43 @@ class Store:
             row = db.execute("SELECT * FROM runs WHERE status='queued' ORDER BY created_at LIMIT 1").fetchone()
             if not row:
                 return None
+            context = {}
             try:
                 context = json.loads(row["context"])
                 run = decode(row)
                 mode = recorded_mode(context)
+                from .bounded_workers import require_no_lock as require_worker_no_lock
+                require_worker_no_lock(
+                    db, row["task_id"], row["request_id"] if mode == "bounded-workers-v1" else None,
+                )
                 if mode == "pi-tools-v1":
                     from .pi_tool_runs import verify_current, require_no_lock, run_candidate
                     if db.execute("SELECT 1 FROM calls WHERE run_id=?", (row["id"],)).fetchone():
                         raise ValueError("pi_tools_restart_replay_forbidden")
                     require_no_lock(db, row["task_id"], row["request_id"])
                     verify_current(db, row["task_id"], run_candidate(db, run))
+                elif mode == "bounded-workers-v1":
+                    from .bounded_workers import WorkerDispatchService, run_candidate
+                    job = db.execute(
+                        "SELECT * FROM worker_dispatch_jobs WHERE run_id=? AND request_id=?",
+                        (row["id"], row["request_id"]),
+                    ).fetchone()
+                    if job is None or job["state"] != "applied" or job["candidate_hash"] != run["context"].get("hash"):
+                        raise ValueError("worker_dispatch_receipt_inconsistent")
+                    service = getattr(self, "worker_dispatch_service", None)
+                    if service is None:
+                        service = WorkerDispatchService(self, Path("."))
+                    candidate, _ = run_candidate(db, run)
+                    from .task_turns import TaskTurnService
+                    TaskTurnService.require_mutexes(
+                        db, row["task_id"], own_worker_id=row["request_id"], own_run_id=row["id"],
+                    )
+                    service.verify_current(db, row["task_id"], candidate)
+                    if db.execute(
+                        "SELECT 1 FROM worker_dispatch_attempts WHERE run_id=? AND status!='queued'",
+                        (row["id"],),
+                    ).fetchone():
+                        raise ValueError("worker_dispatch_restart_replay_forbidden")
                 execution = resolve_execution(run)
                 if execution.mode == "plan-suggestion-v1":
                     from .plan_suggestions import PlanSuggestionService
@@ -1266,6 +1329,9 @@ class Store:
                     require_run_scope(context, dependencies)
             except (TaskPlanError, ValueError, TaskTurnError, PlanSuggestionError, ExecutionContractError) as error:
                 code = error.code if hasattr(error, "code") else str(error)
+                if isinstance(context, dict) and context.get("mode") == "bounded-workers-v1":
+                    from .bounded_workers import settle_parent
+                    settle_parent(db, row["id"], "failed", code)
                 db.execute("UPDATE runs SET status='failed',error=?,ended_at=? WHERE id=?",
                            (code, now(), row["id"]))
                 self.event(db, "run.failed", {
@@ -1311,9 +1377,40 @@ class Store:
                            (status, output, now(), identifier))
             self.event(db, f"agent.{status}", {"role": row["role"]}, row["run_id"], identifier)
 
-    def start_call(self, run_id: str, agent: dict, model: dict) -> str:
+    def start_call(self, run_id: str, agent: dict, model: dict, input_hash=None) -> str:
         with self.transaction() as db:
             run = decode(db.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone())
+            from .bounded_workers import require_no_lock as require_worker_no_lock
+            mode = recorded_mode(run.get("context"))
+            require_worker_no_lock(
+                db, run["task_id"], run["request_id"] if mode == "bounded-workers-v1" else None,
+            )
+            worker_attempt = None
+            if mode == "bounded-workers-v1":
+                from .bounded_workers import run_candidate
+                candidate, _ = run_candidate(db, run)
+                from .task_turns import TaskTurnService
+                TaskTurnService.require_mutexes(
+                    db, run["task_id"], own_worker_id=run["request_id"], own_run_id=run_id,
+                )
+                self.worker_dispatch_service.verify_current(db, run["task_id"], candidate)
+                worker_attempt = db.execute(
+                    "SELECT * FROM worker_dispatch_attempts WHERE run_id=? AND agent_id=?",
+                    (run_id, agent["id"]),
+                ).fetchone()
+                if (
+                    worker_attempt is None
+                    or worker_attempt["status"] != "running"
+                    or worker_attempt["model_id"] != agent["model_id"]
+                    or worker_attempt["call_id"] is not None
+                    or worker_attempt["input_hash"] != input_hash
+                    or not agent.get("_worker_instance_id")
+                    or worker_attempt["owner_instance_id"] != agent["_worker_instance_id"]
+                    or db.execute(
+                        "SELECT 1 FROM calls WHERE agent_id=?", (agent["id"],),
+                    ).fetchone() is not None
+                ):
+                    raise ValueError("worker_dispatch_attempt_call_exists")
             binding = resolve_execution(run).model(agent["model_id"])
             supplied = {key: value for key, value in model.items() if key != "_timeout_seconds"}
             if any(supplied.get(key) != binding.model.get(key) for key in (
@@ -1328,6 +1425,8 @@ class Store:
                     raise ValueError("pi_tools_call_identity_changed")
             if run["status"] == "cancel_requested":
                 raise ValueError("Cancellation requested")
+            if worker_attempt is not None and run["status"] != "running":
+                raise ValueError("worker_dispatch_parent_not_running")
             used = db.execute("SELECT count(*) FROM calls WHERE run_id=?", (run_id,)).fetchone()[0]
             if used >= run["config"]["max_calls"]:
                 raise ValueError("Model call budget exhausted")
@@ -1335,14 +1434,38 @@ class Store:
             identifier = uid()
             db.execute("INSERT INTO calls(id,run_id,agent_id,model_id,attempt,status,requested_model,started_at) VALUES(?,?,?,?,?,'running',?,?)",
                        (identifier, run_id, agent["id"], model["id"], attempt, model["model"], now()))
-            self.event(db, "model.started", {"model": model["model"], "attempt": attempt,
-                                           "agent_id": agent["id"]}, run_id, identifier)
+            if worker_attempt is not None:
+                db.execute(
+                    "UPDATE worker_dispatch_attempts SET call_id=?,started_at=? "
+                    "WHERE id=? AND status='running' AND call_id IS NULL",
+                    (identifier, now(), worker_attempt["id"]),
+                )
+                if db.execute(
+                    "SELECT call_id FROM worker_dispatch_attempts WHERE id=?",
+                    (worker_attempt["id"],),
+                ).fetchone()["call_id"] != identifier:
+                    raise ValueError("worker_dispatch_attempt_call_exists")
+            payload = {"model": model["model"], "attempt": attempt, "agent_id": agent["id"]}
+            if worker_attempt is not None:
+                payload.update({
+                    "request_id": worker_attempt["request_id"],
+                    "dispatch_id": worker_attempt["id"],
+                    "worker_key": worker_attempt["worker_key"],
+                    "input_hash": worker_attempt["input_hash"],
+                })
+            self.event(db, "model.started", payload, run_id, identifier)
         return identifier
 
     def finish_call(self, identifier: str, status: str, *, result=None, duration=0,
                     error=None, error_detail=None):
         with self.transaction() as db:
             row = db.execute("SELECT * FROM calls WHERE id=?", (identifier,)).fetchone()
+            worker_attempt = db.execute(
+                "SELECT * FROM worker_dispatch_attempts WHERE call_id=?", (identifier,),
+            ).fetchone()
+            if worker_attempt is not None:
+                from .bounded_workers import safe_diagnostics
+                error_detail = safe_diagnostics(error_detail)
             db.execute("UPDATE calls SET status=?,returned_model=?,input_tokens=?,output_tokens=?,duration_ms=?,error=?,ended_at=? WHERE id=?",
                        (status, result.get("model") if result else None,
                         result.get("input_tokens") if result else None,
@@ -1354,11 +1477,27 @@ class Store:
             current = db.execute("SELECT * FROM calls WHERE id=?", (identifier,)).fetchone()
             if unknown_call(current):
                 db.execute("UPDATE pi_tool_jobs SET outcome_unknown=1 WHERE run_id=?", (row["run_id"],))
-            self.event(db, f"model.{status}", {
+            payload = {
                 "duration_ms": duration, "error": error,
                 "error_detail": error_detail or {},
                 "agent_id": row["agent_id"],
-            }, row["run_id"], identifier)
+            }
+            if worker_attempt is not None:
+                from .bounded_workers import _unknown_call
+                if _unknown_call(current):
+                    db.execute(
+                        "UPDATE worker_dispatch_jobs SET outcome_unknown=1 WHERE request_id=?",
+                        (worker_attempt["request_id"],),
+                    )
+                    db.execute(
+                        "UPDATE worker_dispatch_attempts SET outcome_unknown=1 WHERE id=?",
+                        (worker_attempt["id"],),
+                    )
+                payload.update({
+                    "request_id": worker_attempt["request_id"], "dispatch_id": worker_attempt["id"],
+                    "worker_key": worker_attempt["worker_key"], "input_hash": worker_attempt["input_hash"],
+                })
+            self.event(db, f"model.{status}", payload, row["run_id"], identifier)
 
     def artifact(self, run_id: str, agent_id: str, title: str, kind: str, content: str):
         with self.transaction() as db:
@@ -1393,6 +1532,20 @@ class Store:
             current = db.execute("SELECT status FROM runs WHERE id=?", (identifier,)).fetchone()
             if current["status"] == "cancel_requested":
                 status = "canceled"
+            worker_job = db.execute(
+                "SELECT request_id FROM worker_dispatch_jobs WHERE run_id=?", (identifier,),
+            ).fetchone()
+            if worker_job is not None and db.execute(
+                "SELECT 1 FROM worker_dispatch_attempts WHERE request_id=? AND outcome_unknown=1",
+                (worker_job["request_id"],),
+            ).fetchone():
+                db.execute(
+                    "UPDATE worker_dispatch_jobs SET outcome_unknown=1 WHERE request_id=?",
+                    (worker_job["request_id"],),
+                )
+            if worker_job is not None and status in TERMINAL | {"interrupted"}:
+                from .bounded_workers import settle_parent
+                settle_parent(db, identifier, status, error)
             db.execute("UPDATE runs SET status=?,error=?,ended_at=? WHERE id=?",
                        (status, error, now() if status in TERMINAL else None, identifier))
             db.execute("UPDATE agents SET status=?,ended_at=? WHERE run_id=? AND status='running'",
@@ -1422,6 +1575,13 @@ class Store:
             job = db.execute("SELECT * FROM pi_tool_jobs WHERE run_id=?", (identifier,)).fetchone()
             if job is None or job_unknown(db, job):
                 raise ValueError("pi_tools_outcome_unknown_get_only")
+        if execution.mode == "bounded-workers-v1":
+            from .bounded_workers import job_unknown
+            job = db.execute(
+                "SELECT * FROM worker_dispatch_jobs WHERE run_id=?", (identifier,)
+            ).fetchone()
+            if job is None or job_unknown(db, job):
+                raise ValueError("worker_dispatch_outcome_unknown_get_only")
         if action == "resume":
             self._require_no_recovery_intent(db, identifier, own_intent_id)
             dependencies = self._require_no_task_turn(db, row["task_id"])
@@ -1457,6 +1617,12 @@ class Store:
             raise ValueError(f"Cannot {action} run in state {src}")
         db.execute("UPDATE runs SET status=?,error=NULL,ended_at=? WHERE id=?",
                    (dst, now() if dst == "canceled" else None, identifier))
+        if execution.mode == "bounded-workers-v1" and dst == "canceled":
+            db.execute(
+                "UPDATE worker_dispatch_attempts SET status='canceled',error='parent_canceled',ended_at=? "
+                "WHERE run_id=? AND status='queued'",
+                (now(), identifier),
+            )
         self.event(db, f"control.{action}", {"from": src, "to": dst, "replay_acknowledged": acknowledge},
                    identifier, actor="user")
         if action == "resume" and dependencies is not None:
@@ -1505,6 +1671,59 @@ class Store:
                         "UPDATE runs SET status=?,error='pi_tools_interrupted_before_call',ended_at=? WHERE id=?",
                         ("canceled" if run["status"] == "cancel_requested" else "failed", now(), job["run_id"]),
                     )
+            worker_jobs = db.execute(
+                "SELECT * FROM worker_dispatch_jobs WHERE state='applied'"
+            ).fetchall()
+            from .bounded_workers import _unknown_call, settle_parent
+            for job in worker_jobs:
+                run = decode(db.execute(
+                    "SELECT * FROM runs WHERE id=?", (job["run_id"],)
+                ).fetchone())
+                attempts = db.execute(
+                    "SELECT * FROM worker_dispatch_attempts WHERE request_id=? ORDER BY attempt",
+                    (job["request_id"],),
+                ).fetchall()
+                calls = list(db.execute(
+                    "SELECT * FROM calls WHERE run_id=?", (job["run_id"],),
+                ))
+                uncertain = bool(job["outcome_unknown"]) or any(
+                    call["status"] == "running" or _unknown_call(call)
+                    for call in calls
+                )
+                if uncertain:
+                    db.execute(
+                        "UPDATE worker_dispatch_jobs SET outcome_unknown=1 WHERE request_id=?",
+                        (job["request_id"],),
+                    )
+                untouched = bool(
+                    run and run["status"] == "queued" and len(attempts) == 2 and not calls
+                    and all(
+                        attempt["status"] == "queued" and attempt["owner_instance_id"] is None
+                        and attempt["agent_id"] is None and attempt["call_id"] is None
+                        and attempt["claimed_at"] is None
+                        for attempt in attempts
+                    )
+                )
+                if run and not untouched and run["status"] in ACTIVE:
+                    dst = "canceled" if run["status"] == "cancel_requested" else "failed"
+                    code = (
+                        "worker_dispatch_restart_outcome_unknown" if uncertain
+                        else "worker_dispatch_interrupted_before_call"
+                    )
+                    settle_parent(db, run["id"], dst, code)
+                    db.execute(
+                        "UPDATE runs SET status=?,error=?,ended_at=? WHERE id=?",
+                        (dst, code, now(), run["id"]),
+                    )
+                    db.execute(
+                        "UPDATE agents SET status='interrupted',ended_at=? "
+                        "WHERE run_id=? AND status IN ('pending','running')",
+                        (now(), run["id"]),
+                    )
+                    self.event(db, "run.recovered", {
+                        "status": dst, "automatic_replay": False,
+                        "error": code, "outcome_unknown": uncertain,
+                    }, run["id"])
             tests = db.execute("SELECT * FROM model_tests WHERE state='running'").fetchall()
             for row in tests:
                 db.execute(

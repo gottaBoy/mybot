@@ -1,5 +1,105 @@
 # 下次从这里继续
 
+最新交付：2026-11-30（Asia/Singapore），**C02本地只读双worker首片已验收并启用**。
+[ADR-0041](docs/decisions/ADR-0041-durable-bounded-worker-dispatch.md)、
+[交付记录](docs/CORE_WORKER_DISPATCH_PLAN_2026-11-30.md)、
+[最终浏览器证据](frontend/evidence/worker-dispatch-2026-11-30/final/README.md)。
+同Task两个明确目标/模型/文件子集，独立冻结与durable job/attempt/claim/Call/报告，
+父Run预算/取消；partial保留成功报告，unknown仅原ID GET，不重发/换模式/计划/设备绕过。
+首片每worker一次文本请求，无工具/隐藏规划汇总/自动重试或隐式历史；两报告仍需人审。
+新bounded-workers-v1用execution schema2，原schema1/候选/回执不改。
+root初全量Python1812pass/3旧fixturefail；后fixture215、分类器相关257、独立14均通过。
+前端全量2813后再修marker，最后118定向/tsc/build通过；不推算新全量数。
+生产最终15check/24geometry/24PNG、原ID/unknown新tab/dirtybusy/主题等全过，
+外部HTTP/pageerror0、4fixture请求/4Call/并行峰值2/源hash不变；模型为fixture。
+主4180从3168126经空闲/一致backup/副本演练/原行比对/优雅退出锁释放启用561949，
+5173原1305022保持；原6Run schema1及8主GET-only后原列原行再比不变：
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，原Workflow保留，
+旧prepared/test表与新worker_dispatch_jobs/attempts均空，无正式候选/调用/测试或Run新增。
+私有备份`.runtime/backups/before-worker-dispatch-20261130T132137Z/`700/文件600，
+不入Git、不导出原正文/截图/环境/摘要；旧PID脚本不可重跑，不热覆盖主库。
+20包目录仍剩19（排除暂缓17），C02更广多实例/租约仍部分；下一核心C03提问/人工决定
+须新合同。119/9/110历史保持。提交/push以本批Git回执为准。
+
+以下为本批实施过程历史，“尚未交付/启用”由上述最终记录接续：
+
+更新：2026-11-30（Asia/Singapore），C01已commit/push `27393bf`，
+用户再次“继续”，进入C02首个只读派发切片。最新合同
+[ADR-0041](docs/decisions/ADR-0041-durable-bounded-worker-dispatch.md)，
+[实施计划](docs/CORE_WORKER_DISPATCH_PLAN_2026-11-30.md)，**尚未完成/启用**。
+首版两个明确worker、各一文本请求、独立冻结目标/模型/资料、job/attempt/claim/
+Call/报告/unknown回执，父Run预算/取消；不是工具Agent/长期会话/远端或多实例调度。
+旧C01 schema1不变，新mode bounded-workers-v1只用execution schema2。
+context.worker_dispatch仅candidate_hash/config/snapshot，私有正文在job；两报告均人审
+才满足旧Task前置标准，partial/unknown不装成成功。跨入口锁、原ID核对与严格DTO都须实现。
+开发run_4fdbf547254b，backend ctx_c84d1dac6bd3、frontend ctx_13cbcac6f758已启动；
+先这两Agent，完成后独立验证。账号并发限制时仍按原worker重连，不换ID或重启。
+root持有ADR/计划/最终验证/本机启用/提交push；worker不得改正式4180/5173。
+当前本机仍C01版本，PID3168126/5173原进程；C02未跑正式候选或模型请求。
+当前19包待办数不减；本切片交付前不能声称C02完成，更广多实例合同仍独立。
+当前补充：frontend首版2793/tsc/build通过，但root审查发现prepared重开、实际manifest/
+budget确认与Reactkey焦点问题，follow-up ctx_5075e38b60a9补组件回归中。root拥有
+tests/test_worker_dispatch_independent.py（现7项），首轮6项3pass/3fail，其中1为
+fixture Task创建超64KiB已纠正，另2为queued cancel状态与共享文件union计数的实际缺陷。
+backend仍在修事务claim/privateRun身份/unknown与跨入口锁等，不跑全量或启用前须等稳定。
+本轮尚无C02最终独立浏览器、主服务启用或commit/push；详见实施计划最新审查记录。
+最新回报：backend319相关/164子集/最终69通过；root7独立API已通过。
+frontend补11组件测试，最后23定向/tsc与root最后production build通过。
+root全量1812pass/3fail：仅2旧seed精确schema名单缺新增2表，backend follow-up
+ctx_3da521973e1c修fixture并复验，12backend源摘要全量前后相同；不冒充全量已绿。
+独立verification ctx_dc5b72546bbb原task_6d9aadc15552首次providerUnavailable，
+Dispatch仍owned/live；实现Agent结算后已原Dispatch send恢复，不重建任务。最终API/
+production浏览器、临时进程关闭、main一致备份/启用/原行比对和commit/push仍待。
+再续：fixture修复215通过。root追加5xx/SDK rejected+502分类实际API回归初1pass3fail；
+backend ctx_4747a15f936c只改C02分类/测试，相关257通过，root独立组合14最终通过，
+含真实pinned Pi SDK→自有HTTP503和Chat兄弟200、exact2POST及重启sticky锁。
+front新问题为snapshot worker mock多带model_id而真实DTO无该字段，修复中
+ctx_5d58c4c207fe（含unit、行关联与unknown Run访问）；完成后root须重build。
+browser独立专任务ctx_a96ece149600，端口4197/5197、证据worker-dispatch-2026-11-30
+归其拥有。原审查worker的classifier/SDK单元交付不代表browser已完成。两worker遇并发限制
+按原任务重连，未擅自换模型/重建任务。主C01仍不动，19包计数保持。
+最新恢复：原frontend wire任务ctx_5d58c4c207fe的失败已从transcript确认
+account concurrency limit，Dispatch ready/live/idle；root原Dispatch send后仍由SDK
+重连，未停止或替代。browser任务仍active，最终验收等待修复后root新build。
+root已准备新的私有C02启用/GET-only检查脚本，空闲预检通过：
+主PID3168126、1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event原计数。
+启用脚本包含新两表空闲/空表检查、原进程身份、一致备份/副本演练/原行比对，
+尚未执行--activate；不运行旧C01 PID脚本。没有正式候选、模型调用或数据库迁移。
+再续：wire修复已交，root前端全量2813/98文件、tsc/build及后端独立14再次通过。
+browser首批13check/24geometry/24PNG经root审查未接受完整验收：主题未reload/确认实际
+data-style/mode，dark/中文截图仍英文浅色；多张dialog只有原地址恢复错误；丢响应/404
+多用rawfetch/history而非真实UI，unknown新窗口链接/dirtybusy导航未测。
+保留首批基础HTTP/SQLite/隔离事实但不声称上述UI已验。browser补正ctx_4f2f2d59d439，
+frontend地址恢复诊断ctx_c6af30d52094；若产品变化root重build，等待最终真实浏览器。
+主C01 PID3168126与原数据保持，C02未启用/未提交push，19包数不减。
+地址错误已定位为Dialog initial保存marker时replace遇unmanaged history被拒；
+frontend正补精确已存在marker与共享guard准入，不放宽通用导航/覆盖未知条目。
+browser已同步等待新build；定位不等于修复通过。
+地址恢复首修62定向/tsc已交，root补审发现不同原ID可能被replace，已要求
+ctx_8f8a3336d56c加立即拒绝与反例。最终build/浏览器继续等待这项，未启用。
+最后ID补正已交，root118项/6文件定向与production build/tsc通过，19:11后新dist
+已通知browserctx_4f2f2d59d439使用。仍待真实UI/主题/导航补证；此前2813全量与最新
+118定向分别保留，不推算新全量结果。启用脚本已准备但未执行，主数据无迁移/新候选。
+browser上报lostprepare重开未结算，root派frontend诊断ctx_63b0f4b515f0并要求exactGET；
+较晚final/verification.json(11:34:10.855Z)实际已过UI lostprepare/freshconsent/404/
+lostexecute，首张prepared完整，后续geometry超时且dirtybusy/newtab未测。
+该报告acceptanceComplete=false、2几何/2PNG，不与旧13check/24PNG拼合。
+两worker正对齐轮次与网络，先排runner再做必要产品修复；当前dist仍19:11后版本，
+主C01不动、C02未启用/未提交push。
+最新root独立4203夹具+当前dist，en/zh、neutral/gothic/zira、1440/390四轮prepared
+恢复均通过、0provider/pageerror0，child退出且4203/4197/5197均关闭。runner已定位：
+中文还只等英文Frozen标题、错误日志用等待前text、离开Dialog后才找unknown新tab链接。
+browser补正ctx_cc4cfe64b7c0继续原范围，产品无需据此修改/重build；dirtybusy/真实newtab/
+24geometry仍须最终交付。主服务与19包不变，C02未启用/未提交push。
+最新browser14check/24geometry/24PNG主题/导航已过，root实看样式与中文正常；
+仅unknown新tab路径用旁路执行后samehash goto未重新GET，仍是旧prepared。
+已要求原marker reload/GET-only；root4203独立unknown点击newtab已通过：
+2fixture请求/2Call/1报告，原marker不变且无execute/discard、源hash不变、child退出。
+browserctx_cc4cfe64b7c0继续最后整轮，当前仍未最终验收/启用/提交。
+用户再“继续”：root最新空闲预检仍PID3168126且原计数不变；browser13:08轮次已过
+unknown新tab，后续在原unknown/busy页openRun被guard按合同拒绝。已要求保留原页，
+在popup/新page继续剩余检查，不能放宽guard或等不存在新build。待最终完整证据启用。
+
 更新：2026-11-30（Asia/Singapore），用户“继续”后按ADR-0040交付C01。
 起点63cd7ad干净，三Orca worker分backend/frontend/verification，root整合与本机启用；
 [计划与结果](docs/CORE_EXECUTION_PORTS_PLAN_2026-11-30.md)、

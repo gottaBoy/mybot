@@ -29,6 +29,10 @@ from .devices import (
 from .device_execution import DeviceExecutionService, ExecutionGrantCreate, ExecutionGrantRevoke
 from .engine import Engine
 from .execution_contracts import ExecutionContractError, resolve_execution
+from .bounded_workers import (
+    WorkerDispatchConfig, WorkerDispatchError, WorkerDispatchExecute,
+    WorkerDispatchPrepare, WorkerDispatchService,
+)
 from .harness import LocalSuperagentHarness
 from .model_test_service import ModelTestService
 from .provider import ProviderRouter, key_available
@@ -73,7 +77,7 @@ from .store import Store
 def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     settings = settings or Settings.from_env()
     store = Store(settings.data_dir)
-    engine = Engine(store, provider or ProviderRouter(), settings.poll_interval)
+    engine = Engine(store, provider or ProviderRouter(), settings.poll_interval, settings.workspace)
     model_tests = ModelTestService(store, engine.provider, settings.workspace)
     backends = BackendService(store, backend_adapter)
     task_turns = TaskTurnService(store, settings.workspace)
@@ -85,6 +89,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     task_plan_revisions = TaskPlanRevisionService(store)
     plan_suggestions = PlanSuggestionService(store, settings.workspace)
     pi_tools = PiToolRunService(store, settings.workspace)
+    worker_dispatch = WorkerDispatchService(store, settings.workspace)
     sessions = {}
     login_attempts = {}
     claim_attempts = {}
@@ -118,6 +123,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     app.state.task_plan_revisions = task_plan_revisions
     app.state.plan_suggestions = plan_suggestions
     app.state.pi_tools = pi_tools
+    app.state.worker_dispatch = worker_dispatch
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
 
     def loopback(request):
@@ -254,6 +260,10 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     async def pi_tools_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
 
+    @app.exception_handler(WorkerDispatchError)
+    async def worker_dispatch_error(request, exc):
+        return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
+
     @app.exception_handler(ExecutionContractError)
     async def execution_contract_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=409)
@@ -380,6 +390,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "task_turn_discard": True,
                                  "task_artifact_references": True,
                                  "execution_contract_v1": True,
+                                 "worker_dispatch_v1": True,
                                  "workspace_counts": True,
                                  "workspace_search": True,
                                  "project_references": True,
@@ -890,6 +901,44 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
         pi_tools_parameters(request)
         return pi_tools.read(identifier, request_id)
 
+    def worker_dispatch_parameters(request):
+        if request.query_params:
+            raise WorkerDispatchError("worker_dispatch_parameters_invalid", 422)
+
+    @app.post("/api/tasks/{identifier}/worker-dispatches/preview")
+    def worker_dispatch_preview(identifier: str, body: WorkerDispatchConfig, request: Request):
+        worker_dispatch_parameters(request)
+        return worker_dispatch.preview(identifier, body)
+
+    @app.post("/api/tasks/{identifier}/worker-dispatches/prepare")
+    def worker_dispatch_prepare(identifier: str, body: WorkerDispatchPrepare, request: Request):
+        worker_dispatch_parameters(request)
+        return worker_dispatch.prepare(identifier, body)
+
+    @app.get("/api/tasks/{identifier}/worker-dispatches")
+    def worker_dispatch_list(identifier: str, request: Request):
+        worker_dispatch_parameters(request)
+        return worker_dispatch.read(identifier)
+
+    @app.get("/api/tasks/{identifier}/worker-dispatches/{request_id}")
+    def worker_dispatch_read(identifier: str, request_id: str, request: Request):
+        worker_dispatch_parameters(request)
+        return worker_dispatch.read(identifier, request_id)
+
+    @app.post("/api/tasks/{identifier}/worker-dispatches/{request_id}/execute")
+    def worker_dispatch_execute(
+        identifier: str, request_id: str, body: WorkerDispatchExecute, request: Request,
+    ):
+        worker_dispatch_parameters(request)
+        return worker_dispatch.execute(identifier, request_id, body)
+
+    @app.post("/api/tasks/{identifier}/worker-dispatches/{request_id}/discard")
+    def worker_dispatch_discard(
+        identifier: str, request_id: str, body: WorkerDispatchExecute, request: Request,
+    ):
+        worker_dispatch_parameters(request)
+        return worker_dispatch.discard(identifier, request_id, body)
+
     @app.post("/api/tasks/{identifier}/pi-tools/{request_id}/execute")
     def pi_tools_execute(identifier: str, request_id: str, body: PiToolExecute, request: Request):
         pi_tools_parameters(request)
@@ -1096,17 +1145,20 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     async def run_detail(identifier: str):
         run = store.get("runs", identifier)
         execution = resolve_execution(run)
+        if execution.mode == "bounded-workers-v1":
+            return worker_dispatch.run_detail(identifier, engine.harness_ports.resolve(execution.mode))
         task = store.get("tasks", run["task_id"])
         agents = store.list("agents", identifier)
         calls = store.list("calls", identifier)
         artifacts = store.list("artifacts", identifier)
         events = store.events(identifier)
         harness = engine.harness_ports.resolve(execution.mode)
-        return {"run": run, "task": task, "project": store.get("projects", task["project_id"]),
-                "agents": agents, "calls": calls, "artifacts": artifacts, "events": events,
-                "retry_runs": store.retry_children(identifier),
-                "execution": execution.projection(),
-                "harness": harness.describe(run, agents, calls, artifacts, events)}
+        result = {"run": run, "task": task, "project": store.get("projects", task["project_id"]),
+                  "agents": agents, "calls": calls, "artifacts": artifacts, "events": events,
+                  "retry_runs": store.retry_children(identifier),
+                  "execution": execution.projection(),
+                  "harness": harness.describe(run, agents, calls, artifacts, events)}
+        return result
 
     @app.get("/api/runs/{identifier}/events")
     async def run_events(identifier: str, after: int = 0):
@@ -1152,6 +1204,8 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     @app.get("/api/runs/{identifier}/retry-preview")
     async def run_retry_preview(identifier: str):
         run = store.get("runs", identifier)
+        if run["context"].get("mode") == "bounded-workers-v1":
+            raise WorkerDispatchError("worker_dispatch_recovery_unsupported")
         if run.get("run_kind") == "plan_suggestion":
             raise HTTPException(409, "plan_suggestion_recovery_unsupported")
         if run["context"].get("mode") == "coding-v1":
@@ -1161,6 +1215,8 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     @app.post("/api/runs/{identifier}/retry", status_code=201)
     async def run_retry(identifier: str, body: RunRetry):
         run = store.get("runs", identifier)
+        if run["context"].get("mode") == "bounded-workers-v1":
+            raise WorkerDispatchError("worker_dispatch_recovery_unsupported")
         if run.get("run_kind") == "plan_suggestion":
             raise HTTPException(409, "plan_suggestion_recovery_unsupported")
         if run["context"].get("mode") == "coding-v1":

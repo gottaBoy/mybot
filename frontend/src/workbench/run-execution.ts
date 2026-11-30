@@ -2,13 +2,14 @@ import type { RunDetail } from './api'
 import { isTaskReadIdentifier } from './task-query'
 
 export type ExecutionProjection = {
-  schema_version: 1
+  schema_version: 1 | 2
   harness: {
     id:
       | 'local-superagent'
       | 'isolated-coding'
       | 'plan-suggestion-v1'
       | 'pi-tools-v1'
+      | 'bounded-workers-v1'
     version: 1
   }
   actions: {
@@ -51,7 +52,8 @@ export function recordedExecutionMode(context: unknown) {
   if (
     value.mode === 'coding-v1' ||
     value.mode === 'plan-suggestion-v1' ||
-    value.mode === 'pi-tools-v1'
+    value.mode === 'pi-tools-v1' ||
+    value.mode === 'bounded-workers-v1'
   )
     return value.mode
   throw new Error('run_execution_mode_invalid')
@@ -93,7 +95,13 @@ export function recordedRunExecution(
   const harness = exact(value.harness, ['id', 'version'])
   const actions = exact(value.actions, ['pause', 'cancel', 'resume', 'close'])
   const research = mode === 'local-superagent'
-  const expectedHarness = mode === 'coding-v1' ? 'isolated-coding' : mode
+  const expectedHarness =
+    mode === 'coding-v1'
+      ? 'isolated-coding'
+      : mode === 'bounded-workers-v1'
+        ? 'bounded-workers-v1'
+        : mode
+  const schemaVersion = mode === 'bounded-workers-v1' ? 2 : 1
   const expectedScope =
     mode === 'coding-v1'
       ? 'isolated_tests'
@@ -101,7 +109,7 @@ export function recordedRunExecution(
         ? 'frozen_read_search'
         : 'none'
   if (
-    value.schema_version !== 1 ||
+    value.schema_version !== schemaVersion ||
     harness.id !== expectedHarness ||
     harness.version !== 1 ||
     actions.pause !== (research ? 'boundary' : 'unsupported') ||
@@ -125,14 +133,29 @@ export function recordedRunExecution(
             ? 'coding'
             : mode === 'pi-tools-v1'
               ? 'pi_tools'
-              : 'plan_suggestion'
+              : mode === 'bounded-workers-v1'
+                ? 'worker_dispatch'
+                : 'plan_suggestion'
         ],
       )
   const ids = research
     ? roles.map((role) => identifier(config[role]))
-    : [identifier(object(candidate!.config).model_id)]
+    : mode === 'bounded-workers-v1'
+      ? (() => {
+          const workerConfig = object(candidate!.config)
+          if (
+            !Array.isArray(workerConfig.workers) ||
+            workerConfig.workers.length !== 2
+          )
+            throw new Error('run_execution_model_invalid')
+          return workerConfig.workers.map((worker) =>
+            identifier(object(worker).model_id),
+          )
+        })()
+      : [identifier(object(candidate!.config).model_id)]
   if (
     !research &&
+    mode !== 'bounded-workers-v1' &&
     (roles.some((role) => config[role] !== ids[0]) ||
       (Object.hasOwn(config, 'model_id') && config.model_id !== ids[0]))
   )
@@ -158,23 +181,38 @@ export function recordedRunExecution(
       : 'chat_completions'
     const frozenModels: Record<string, unknown>[] = []
     if (candidate) {
-      const requiredModel =
-        mode === 'pi-tools-v1'
-          ? object(object(candidate.snapshot).model)
-          : object(candidate.model)
-      identifier(requiredModel.id)
-      if (
-        [
-          'endpoint',
-          'model',
-          ...(mode === 'pi-tools-v1' ? [] : ['key_env']),
-        ].some((key) => typeof requiredModel[key] !== 'string') ||
-        (Object.hasOwn(requiredModel, 'kind')
-          ? requiredModel.kind
-          : 'chat_completions') !== provider
-      )
-        throw new Error('run_execution_model_invalid')
-      frozenModels.push(requiredModel)
+      if (mode === 'bounded-workers-v1') {
+        const snapshot = object(candidate.snapshot)
+        if (!Array.isArray(snapshot.workers) || snapshot.workers.length !== 2)
+          throw new Error('run_execution_model_invalid')
+        for (const worker of snapshot.workers) {
+          const requiredModel = object(object(worker).model)
+          if (requiredModel.id === id) frozenModels.push(requiredModel)
+        }
+        if (frozenModels.length !== 1)
+          throw new Error('run_execution_model_invalid')
+      } else {
+        const requiredModel =
+          mode === 'pi-tools-v1'
+            ? object(object(candidate.snapshot).model)
+            : object(candidate.model)
+        identifier(requiredModel.id)
+        frozenModels.push(requiredModel)
+      }
+      for (const requiredModel of frozenModels)
+        if (
+          [
+            'endpoint',
+            'model',
+            ...(mode === 'pi-tools-v1' || mode === 'bounded-workers-v1'
+              ? []
+              : ['key_env']),
+          ].some((key) => typeof requiredModel[key] !== 'string') ||
+          (Object.hasOwn(requiredModel, 'kind')
+            ? requiredModel.kind
+            : 'chat_completions') !== provider
+        )
+          throw new Error('run_execution_model_invalid')
       if (mode === 'pi-tools-v1' && Object.hasOwn(candidate, 'model'))
         frozenModels.push(object(candidate.model))
       if (mode !== 'pi-tools-v1' && Object.hasOwn(candidate, 'snapshot')) {
@@ -208,7 +246,7 @@ export function recordedRunExecution(
     }
   })
   return {
-    schema_version: 1,
+    schema_version: schemaVersion,
     harness: { id: expectedHarness, version: 1 },
     actions: {
       pause: research ? 'boundary' : 'unsupported',

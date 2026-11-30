@@ -10,6 +10,7 @@ from .execution_contracts import (
     ExecutionContractError,
     MODE_CODING,
     MODE_PI,
+    MODE_WORKERS,
     MODE_SUGGESTION,
     ModelBinding,
     resolve_execution,
@@ -156,13 +157,17 @@ def mode_ports(
     coding: Any,
     suggestion: Any,
     pi_tools: Any,
+    workers: Any = None,
 ) -> HarnessPortRegistry:
-    return HarnessPortRegistry({
+    values = {
         DEFAULT_MODE: HarnessPort(DEFAULT_MODE, research),
         MODE_CODING: HarnessPort(MODE_CODING, coding),
         MODE_SUGGESTION: HarnessPort(MODE_SUGGESTION, suggestion),
         MODE_PI: HarnessPort(MODE_PI, pi_tools),
-    })
+    }
+    if workers is not None:
+        values[MODE_WORKERS] = HarnessPort(MODE_WORKERS, workers)
+    return HarnessPortRegistry(values)
 
 
 def _default_pi_provider():

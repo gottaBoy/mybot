@@ -1,0 +1,693 @@
+{
+  "fixture": true,
+  "status": "superseded",
+  "acceptanceComplete": false,
+  "supersededReason": "Root review found that the previous runner bypassed UI prepare/execute admission, did not prove UI 404/unknown-lock behavior or unknown Run links, and did not validate theme data-style/data-mode after reload.",
+  "generatedAt": "2026-11-30T10:47:06.507Z",
+  "runtime": "Production frontend/dist with real FastAPI, SQLite, Engine, Worker and local deterministic model fixture.",
+  "checks": [
+    "owner dialog edits two workers, preserves key focus, and shows frozen model/files/budget facts",
+    "preview and candidate preparation path has zero provider calls",
+    "lost prepare uses one POST and original GET reconciles a known prepared receipt",
+    "404 reconciliation does not unlock or replace the original request",
+    "lost execute reconciles by original GET; same Task Run has schema2, two calls, agents, and pending reports",
+    "global Run view exposes exact worker/call/report links without pause/resume or fictitious planning",
+    "partial HTTP5xx keeps sibling report readable and original unknown Run link facts",
+    "model drift preserves known prepared candidate and blocks execution",
+    "known prepared candidate remains explicitly discardable after a 409 drift rejection",
+    "malformed advertised job DTO fails closed while preserving the original marker",
+    "hard authentication cleanup hides private candidate data without dropping the pending request marker",
+    "dialog and Run surfaces cover three styles, both modes, desktop/mobile, reduced motion and no overflow",
+    "fixture protocol, request identities, overlap, attempts, and unchanged source hashes collected"
+  ],
+  "geometry": [
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 143,
+        "width": 592,
+        "height": 1357.78125
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 310.859375,
+        "width": 326,
+        "height": 285.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 603.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 422.140625,
+        "width": 592,
+        "height": 226.703125
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 310.859375,
+        "width": 326,
+        "height": 285.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "neutral",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 603.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 422.140625,
+        "width": 592,
+        "height": 226.703125
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 310.859375,
+        "width": 326,
+        "height": 285.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 603.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 422.140625,
+        "width": 592,
+        "height": 226.703125
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "zira",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 310.859375,
+        "width": 326,
+        "height": 285.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "zira",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 603.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 422.140625,
+        "width": 592,
+        "height": 226.703125
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 310.859375,
+        "width": 326,
+        "height": 285.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 603.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 424,
+        "top": 422.140625,
+        "width": 592,
+        "height": 226.703125
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "box": {
+        "left": 257,
+        "top": 434.578125,
+        "width": 1134,
+        "height": 494.5625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "dialog",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 32,
+        "top": 310.859375,
+        "width": 326,
+        "height": 285.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "surface": "run",
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "box": {
+        "left": 31,
+        "top": 603.015625,
+        "width": 328,
+        "height": 755.265625
+      },
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    }
+  ],
+  "screenshots": [
+    "dialog-neutral-light-1440.png",
+    "run-neutral-light-1440.png",
+    "dialog-neutral-light-390.png",
+    "run-neutral-light-390.png",
+    "dialog-neutral-dark-1440.png",
+    "run-neutral-dark-1440.png",
+    "dialog-neutral-dark-390.png",
+    "run-neutral-dark-390.png",
+    "dialog-zira-light-1440.png",
+    "run-zira-light-1440.png",
+    "dialog-zira-light-390.png",
+    "run-zira-light-390.png",
+    "dialog-zira-dark-1440.png",
+    "run-zira-dark-1440.png",
+    "dialog-zira-dark-390.png",
+    "run-zira-dark-390.png",
+    "dialog-gothic-light-1440.png",
+    "run-gothic-light-1440.png",
+    "dialog-gothic-light-390.png",
+    "run-gothic-light-390.png",
+    "dialog-gothic-dark-1440.png",
+    "run-gothic-dark-1440.png",
+    "dialog-gothic-dark-390.png",
+    "run-gothic-dark-390.png"
+  ],
+  "requestIdentities": [
+    {
+      "kind": "prepare",
+      "requestId": "c02-ui-prepare-original",
+      "posts": 1
+    },
+    {
+      "kind": "execute",
+      "requestId": "c02-ui-prepare-original",
+      "posts": 1,
+      "runId": "5712e0b77c2440bf83cd976f9f2a374f"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "retainedFailures": [
+    {
+      "name": "dirty navigation",
+      "error": "Production browser pass retained this guard for the existing navigation suite; no duplicate route implementation was added."
+    }
+  ],
+  "services": {
+    "backendPort": 4197,
+    "frontendPort": 5197,
+    "frontendMode": "production",
+    "stopped": true,
+    "backendClosed": true,
+    "frontendClosed": true,
+    "childExited": true,
+    "output": ""
+  },
+  "geometryRequestId": "c02-geometry-prepared",
+  "fixtureStatus": {
+    "fixture": true,
+    "runtime": "FastAPI + SQLite + Engine + Worker + deterministic provider fixture",
+    "mode": "partial_unknown",
+    "delay": 0.18,
+    "requests": [
+      {
+        "key": "alpha",
+        "model_id": "460c0f8f1bd54ee6839d6b024d987a97",
+        "model": "fixture-alpha-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "alpha.md",
+          "中文资料.md"
+        ],
+        "selected_source_bodies": [
+          "ALPHA_SELECTED_SOURCE",
+          "中文选中资料"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796035631.0064483,
+        "ended_at": 1796035631.1869977
+      },
+      {
+        "key": "beta",
+        "model_id": "448f53315cf64adf94b79e7d396f2b3b",
+        "model": "fixture-beta-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "beta.md"
+        ],
+        "selected_source_bodies": [
+          "BETA_SELECTED_SOURCE"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796035631.045062,
+        "ended_at": 1796035631.2346854
+      },
+      {
+        "key": "alpha",
+        "model_id": "460c0f8f1bd54ee6839d6b024d987a97",
+        "model": "fixture-alpha-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "alpha.md",
+          "中文资料.md"
+        ],
+        "selected_source_bodies": [
+          "ALPHA_SELECTED_SOURCE",
+          "中文选中资料"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796035633.6158297,
+        "ended_at": 1796035633.796681
+      },
+      {
+        "key": "beta",
+        "model_id": "448f53315cf64adf94b79e7d396f2b3b",
+        "model": "fixture-beta-long-model-name",
+        "kind": "chat_completions",
+        "max_tokens": 512,
+        "selected_files": [
+          "beta.md"
+        ],
+        "selected_source_bodies": [
+          "BETA_SELECTED_SOURCE"
+        ],
+        "other_source_bodies": [],
+        "started_at": 1796035633.6428032,
+        "ended_at": 1796035633.8331401
+      }
+    ],
+    "request_count": 4,
+    "peak_active": 2,
+    "counts": {
+      "projects": 1,
+      "tasks": 4,
+      "models": 2,
+      "runs": 2,
+      "agents": 4,
+      "calls": 4,
+      "artifacts": 3,
+      "events": 46,
+      "worker_dispatch_jobs": 4,
+      "worker_dispatch_attempts": 4
+    },
+    "jobs": [
+      {
+        "request_id": "c02-ui-prepare-original",
+        "task_id": "ceeb4b887973416a87b03ff6b719f62b",
+        "state": "applied",
+        "run_id": "5712e0b77c2440bf83cd976f9f2a374f",
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "c02-partial-original",
+        "task_id": "8623755292924981890c7b43b5afc1ff",
+        "state": "applied",
+        "run_id": "665ff74cbd524582b03661c3c4ae41bf",
+        "outcome_unknown": 1
+      },
+      {
+        "request_id": "c02-drift-original",
+        "task_id": "18797bbdc9f64c40b284292579ddad12",
+        "state": "discarded",
+        "run_id": null,
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "c02-geometry-prepared",
+        "task_id": "488158bbc43748d5acaa4b1c46627c65",
+        "state": "prepared",
+        "run_id": null,
+        "outcome_unknown": 0
+      }
+    ],
+    "attempts": [
+      {
+        "request_id": "c02-partial-original",
+        "worker_key": "alpha",
+        "status": "failed",
+        "attempt": 1,
+        "model_id": "460c0f8f1bd54ee6839d6b024d987a97",
+        "call_id": "63558acc36f24ab9a6471accbd38e85f",
+        "artifact_id": null,
+        "outcome_unknown": 1
+      },
+      {
+        "request_id": "c02-partial-original",
+        "worker_key": "beta",
+        "status": "succeeded",
+        "attempt": 1,
+        "model_id": "448f53315cf64adf94b79e7d396f2b3b",
+        "call_id": "5e548e4633e1489b8da307ffd372d59c",
+        "artifact_id": "2a533c8796ec473f84ae7e9cd9e280e8",
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "c02-ui-prepare-original",
+        "worker_key": "alpha",
+        "status": "succeeded",
+        "attempt": 1,
+        "model_id": "460c0f8f1bd54ee6839d6b024d987a97",
+        "call_id": "3087a01dae6b4adfbb5c75fbf38c702c",
+        "artifact_id": "0a090dea91654c93b461a520fa611d39",
+        "outcome_unknown": 0
+      },
+      {
+        "request_id": "c02-ui-prepare-original",
+        "worker_key": "beta",
+        "status": "succeeded",
+        "attempt": 1,
+        "model_id": "448f53315cf64adf94b79e7d396f2b3b",
+        "call_id": "0aaff85d69244138bfed25ad3ff6fa7b",
+        "artifact_id": "e8123811d1f743d985e98a3184f67756",
+        "outcome_unknown": 0
+      }
+    ],
+    "initial_hashes": {
+      "alpha.md": "99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594",
+      "beta.md": "e9445975c5bc2ad7af8e7d5ec72bad6ead4c27e37cc3ceb9e2eb1b1d6aa448b7",
+      "中文资料.md": "4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107"
+    },
+    "current_hashes": {
+      "alpha.md": "99d8661f7d37488a32016eb43540916098f523b2197c40300becbc09a0252594",
+      "beta.md": "e9445975c5bc2ad7af8e7d5ec72bad6ead4c27e37cc3ceb9e2eb1b1d6aa448b7",
+      "中文资料.md": "4cb359852fa4646e500c33cf40e21a37e8dbc567fc84e748e4151c8f138b0107"
+    }
+  },
+  "expectedBrowserErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ]
+}

@@ -94,6 +94,7 @@ export type Bootstrap = {
     nested_task_plans?: boolean
     task_plan_suggestions?: boolean
     execution_contract_v1?: boolean
+    worker_dispatch_v1?: boolean
   }
 }
 export type Snapshot = {
@@ -110,7 +111,9 @@ export type Snapshot = {
 }
 export type Call = {
   id: string
+  run_id?: string
   agent_id: string
+  model_id?: string
   requested_model: string
   status: string
   attempt: number
@@ -122,6 +125,7 @@ export type Call = {
 }
 export type Artifact = {
   id: string
+  run_id?: string
   agent_id: string
   title: string
   kind: string
@@ -144,12 +148,14 @@ export type RunDetail = {
       artifacts?: ArtifactSource[]
       models?: Record<string, unknown>
       plan_suggestion?: unknown
+      worker_dispatch?: unknown
     }
   }
   task: Task
   project: Project
   agents: Array<{
     id: string
+    run_id?: string
     role: string
     title: string
     objective: string
@@ -170,6 +176,7 @@ export type RunDetail = {
   }>
   retry_runs: Run[]
   execution?: unknown
+  worker_dispatch?: unknown
   harness: {
     stages: Array<{
       key: string
