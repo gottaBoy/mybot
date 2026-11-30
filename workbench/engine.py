@@ -12,13 +12,14 @@ from .coding_runner import PythonTestRunner, CodingError
 from .plan_suggestions import PlanSuggestionHarness
 from .pi_tool_runs import PiToolRunHarness
 from .execution_contracts import (
-    MODE_PI, MODE_WORKERS, ExecutionContractError, recorded_mode, resolve_execution,
+    MODE_PI, MODE_WORKERS, MODE_QUESTIONS, ExecutionContractError, recorded_mode, resolve_execution,
 )
 from .execution_ports import ModelPortRegistry, mode_ports
 from .bounded_workers import (
     BoundedWorkerHarness, WorkerDispatchService, SYSTEM as WORKER_SYSTEM,
     safe_diagnostics as safe_worker_diagnostics,
 )
+from .worker_questions import QuestionWorkerHarness, WorkerQuestionService, SYSTEM as QUESTION_SYSTEM
 from .recovery import fingerprint
 
 
@@ -45,9 +46,12 @@ class Engine:
         self.worker_dispatch = WorkerDispatchService(store, workspace or Path("."))
         self.store.worker_dispatch_service = self.worker_dispatch
         self.workers = BoundedWorkerHarness(store, self.worker_dispatch)
+        self.worker_questions = WorkerQuestionService(store, workspace or Path("."))
+        self.store.worker_questions_service = self.worker_questions
+        self.questions = QuestionWorkerHarness(store, self.worker_questions)
         self.model_ports = ModelPortRegistry(self.provider, pi_provider)
         self.harness_ports = mode_ports(
-            self.harness, self.coding, self.plan_suggestions, self.pi_tools, self.workers,
+            self.harness, self.coding, self.plan_suggestions, self.pi_tools, self.workers, self.questions,
         )
         self.pi_tools.model_port = self.model_ports.pi_native
 
@@ -105,7 +109,7 @@ class Engine:
             {"role": "system", "content": system},
             {"role": "user", "content": prompt},
         ]
-        if recorded_mode(run["context"]) == MODE_WORKERS:
+        if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS}:
             call_id = self.store.start_call(run["id"], agent, model, fingerprint(messages))
         else:
             call_id = self.store.start_call(run["id"], agent, model)
@@ -131,7 +135,7 @@ class Engine:
                                    error="output_truncated" if result.get("truncated") else None,
                                    error_detail=(
                                        safe_worker_diagnostics(result.get("diagnostics"))
-                                       if recorded_mode(run["context"]) == MODE_WORKERS
+                    if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS}
                                        else result.get("diagnostics") or {}
                                    ))
             if result.get("truncated"):
@@ -147,7 +151,7 @@ class Engine:
         except Exception as exc:
             code = exc.code if isinstance(exc, ProviderError) else "model_execution_error"
             detail = exc.detail if isinstance(exc, ProviderError) else {}
-            if recorded_mode(run["context"]) == MODE_WORKERS:
+            if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS}:
                 detail = safe_worker_diagnostics(detail)
             # Do not overwrite a completed metered response when validation fails.
             if self.store.get("calls", call_id)["status"] == "running":
@@ -174,6 +178,8 @@ class Engine:
                     if mode == "plan-suggestion-v1"
                     else WORKER_SYSTEM
                     if mode == MODE_WORKERS
+                    else QUESTION_SYSTEM
+                    if mode == MODE_QUESTIONS
                     else SYSTEM
                 )
                 await harness.execute(

@@ -313,6 +313,8 @@ class TaskPlanService:
             require_no_lock(db, task_id)
             from .bounded_workers import require_no_lock as require_worker_no_lock
             require_worker_no_lock(db, task_id)
+            from .worker_questions import require_no_lock as require_question_no_lock
+            require_question_no_lock(db, task_id)
             try:
                 self.store.require_request_id_available(db, body.request_id, {"task_plan_operations"})
             except ValueError as error:

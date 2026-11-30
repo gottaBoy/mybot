@@ -1,8 +1,9 @@
 import type { RunDetail } from './api'
 import { isTaskReadIdentifier } from './task-query'
+import { questionRunFacts } from './QuestionRunFacts'
 
 export type ExecutionProjection = {
-  schema_version: 1 | 2
+  schema_version: 1 | 2 | 3
   harness: {
     id:
       | 'local-superagent'
@@ -10,6 +11,7 @@ export type ExecutionProjection = {
       | 'plan-suggestion-v1'
       | 'pi-tools-v1'
       | 'bounded-workers-v1'
+      | 'question-worker-v1'
     version: 1
   }
   actions: {
@@ -53,7 +55,8 @@ export function recordedExecutionMode(context: unknown) {
     value.mode === 'coding-v1' ||
     value.mode === 'plan-suggestion-v1' ||
     value.mode === 'pi-tools-v1' ||
-    value.mode === 'bounded-workers-v1'
+    value.mode === 'bounded-workers-v1' ||
+    value.mode === 'question-worker-v1'
   )
     return value.mode
   throw new Error('run_execution_mode_invalid')
@@ -81,8 +84,10 @@ export function recordedRunExecution(
   )
     throw new Error('run_execution_identity_invalid')
   const mode = recordedExecutionMode(detail.run.context)
+  questionRunFacts(detail)
   if (!Object.hasOwn(detail, 'execution')) {
-    if (required) throw new Error('run_execution_required')
+    if (required || mode === 'question-worker-v1')
+      throw new Error('run_execution_required')
     return undefined
   }
   const value = exact(detail.execution, [
@@ -101,7 +106,8 @@ export function recordedRunExecution(
       : mode === 'bounded-workers-v1'
         ? 'bounded-workers-v1'
         : mode
-  const schemaVersion = mode === 'bounded-workers-v1' ? 2 : 1
+  const schemaVersion =
+    mode === 'question-worker-v1' ? 3 : mode === 'bounded-workers-v1' ? 2 : 1
   const expectedScope =
     mode === 'coding-v1'
       ? 'isolated_tests'
@@ -125,6 +131,11 @@ export function recordedRunExecution(
   const context = object(detail.run.context)
   const bindings = object(context.models)
   const roles = ['coordinator_model', 'researcher_model', 'reviewer_model']
+  if (
+    mode === 'question-worker-v1' &&
+    (config.max_calls !== 1 || config.parallel !== 1)
+  )
+    throw new Error('run_execution_invalid')
   const candidate = research
     ? undefined
     : object(
@@ -135,7 +146,9 @@ export function recordedRunExecution(
               ? 'pi_tools'
               : mode === 'bounded-workers-v1'
                 ? 'worker_dispatch'
-                : 'plan_suggestion'
+                : mode === 'question-worker-v1'
+                  ? 'question_run'
+                  : 'plan_suggestion'
         ],
       )
   const ids = research
@@ -193,7 +206,7 @@ export function recordedRunExecution(
           throw new Error('run_execution_model_invalid')
       } else {
         const requiredModel =
-          mode === 'pi-tools-v1'
+          mode === 'pi-tools-v1' || mode === 'question-worker-v1'
             ? object(object(candidate.snapshot).model)
             : object(candidate.model)
         identifier(requiredModel.id)
@@ -204,7 +217,9 @@ export function recordedRunExecution(
           [
             'endpoint',
             'model',
-            ...(mode === 'pi-tools-v1' || mode === 'bounded-workers-v1'
+            ...(mode === 'pi-tools-v1' ||
+            mode === 'bounded-workers-v1' ||
+            mode === 'question-worker-v1'
               ? []
               : ['key_env']),
           ].some((key) => typeof requiredModel[key] !== 'string') ||
@@ -228,6 +243,11 @@ export function recordedRunExecution(
         )
       )
         throw new Error('run_execution_model_invalid')
+    if (
+      mode === 'question-worker-v1' &&
+      frozenModels.some((frozen) => frozen.name !== recorded.name)
+    )
+      throw new Error('run_execution_model_invalid')
     if (
       id !== expectedIds[index] ||
       recorded.id !== id ||
@@ -292,7 +312,14 @@ export function runControlAllowed(
     const { status } = detail.run
     if (control === 'cancel')
       return (
-        (recordedExecutionMode(detail.run.context) !== 'pi-tools-v1' ||
+        !(
+          recordedExecutionMode(detail.run.context) === 'question-worker-v1' &&
+          (questionRunFacts(detail)?.projection.outcome_unknown ||
+            questionRunFacts(detail)?.projection.result !== null)
+        ) &&
+        (!['pi-tools-v1', 'question-worker-v1'].includes(
+          recordedExecutionMode(detail.run.context),
+        ) ||
           (status !== 'interrupted' && !runHasUnknownOutcome(detail))) &&
         (!projection || projection.actions.cancel === 'local_request') &&
         [

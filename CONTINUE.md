@@ -1,5 +1,96 @@
 # 下次从这里继续
 
+最新交付：2026-11-30（America/Los_Angeles），**C03单Worker有界问答首片已验收并启用**。
+[ADR-0042](docs/decisions/ADR-0042-bounded-worker-questions.md)、
+[交付记录](docs/CORE_WORKER_QUESTIONS_PLAN_2026-11-30.md)、
+[最终证据](frontend/evidence/worker-questions-2026-11-30/README.md)。
+新question-worker-v1/schema3，明确title/objective/model/files/budget，严格question/report；
+提问持久等待无活模型进程，原Run成功仅指一次模型阶段结束、0报告不能满足Task依赖。
+回答冻结原资料/问题/答案/模型/新预算，prepare0调用，freshconsent仅一次新Run继续，
+source_run_id精确关联，最终报告仍人审。最多一问一答、两次分别授权，不热改/隐式记忆/
+工具/重试；pending/prepared/unknown跨入口锁，dismiss独立原ID回执/互斥URLmarker。
+不修改旧C02/schema1/2，双Worker提问整合和更多决定类型仍待新合同。
+
+root全量1896pass/5fail/751.72s，失败为新门禁过宽造成的device2/C02preview3回归；
+已窄修为C03-only，owner修后92/72相关通过，root最终19覆盖所有原5失败、
+原independent12/真实PiHTTP/新设备gate；另外完整C0345、seed相关215、
+独立review20均各自记录，不拼成新全量绿。前端全量2978/103文件、tsc/build通过。
+最终生产18check/48geometry/54PNG，160产品源码/2verifier/561构建摘要一致，
+10fixture请求/10Run/10Call/5报告；主问答链2Call，真实UI人工接受1报告，
+scope准备另外4报告API接受，不虚称UI操作。源文件/来源Run账本不变，外部HTTP/非预期错误0。
+旧失败/网络变化/主题定位及superseded轮次独立保留，占用端口与进程退出验证通过。
+
+主4180从空闲561949经一致backup/Store副本/原行比对/优雅退出锁释放启用1232042；
+5173原1305022保持。6旧Run仍schema1；8主GET-only桌面/中文390后原列原行再比不变：
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，原Workflow保留，
+旧prepared/modeltest/C02两表及C03三表均空，没有正式candidate/模型/测试或Run新增。
+私有备份`.runtime/backups/before-worker-questions-20261130T171816Z/`700/文件600不入Git，
+不导出原正文/截图/环境/摘要；旧PID脚本不可重跑，不热覆盖主库。
+19包（非暂缓17）和历史119/9/110不变，C02/C03更广范围仍部分；下一步先明确双Worker
+提问整合，再推进C04显式Task验收。提交push以本批Git回执为准。
+
+以下C03为实施过程历史，“尚未交付/启用”由上述最终记录接续：
+
+当前工作：2026-11-30用户再“继续”，从已push干净`6dbc0ce`开始C03首片。
+[ADR-0042](docs/decisions/ADR-0042-bounded-worker-questions.md)、
+[计划](docs/CORE_WORKER_QUESTIONS_PLAN_2026-11-30.md)已冻结，尚未实施/启用。
+一个显式只读Worker可返回严格question/report，等待是持久问题不是活进程；
+人答冻结原资料/问题/回答/原模型/新预算，prepare0调用，freshconsent后独立新Run一次继续。
+最多一问一答，两请求分别授权；问题Run没有最终报告，不能供Task依赖接受。
+新question-worker-v1/schema3，旧C02/schema1/2不变；双worker中途问/长期会话仍另列。
+backend/frontend将按路径并行，之后独立验证；root拥有合同/最终测试/启用/提交push。
+主C02 PID561949/5173保持，无正式新candidate/模型请求/数据库迁移。19包计数保持。
+C03开发Run `run_8e5ad8066c8d`，backend `ctx_ddc1e7b596dc`，frontend
+`ctx_642c1995dfe3`均ready/sharedcheckout，已按ADR和路径分工派发并互告peer。
+独立verification等实现稳定再派，不把开发Orca当产品已集成。C02提交`6dbc0ce`已push。
+frontend问dismiss刷新回执后root冻结Task级GET /tasks/{task}/question-dismissals/{requestid}
+及互斥taskQuestionDismissRequest marker，不依赖已消失的pendingquestion ID；
+ADR已更新并同步。root新增6项公开API独立测试（尚未跑），文件
+tests/test_worker_questions_independent.py归root，等backend稳定执行。
+C03 frontend已交并自报2966/103文件+typecheck/diffcheck通过，尚无rootbuild/browser。
+root独立API首6项4pass/2fail：pending未拦C02preview；503结算写unknown违反新表CHECK，
+Call仍running/jobunknownfalse。已送backend修。独立文件现10项，追加initial同ID变输入
+旧hash返200已复现；其他3反例被实现中ownprepared自锁挡在setup，未算缺陷确认。
+backend仍WIP，root等ready再最终复测，主C02未动，不以frontend自报绿灯启用。
+C03 backend首版ready，root实际复跑独立10+C02两模块共78通过。后续源码审查：
+genericretry未拒新mode、answerpreviewcurrentness/source64KiB重复占候选、
+source/Run/Call/result完整性和取消等仍需补强；原owner followup ctx_76649ec6d74f
+继续产品与feature测试/旧seed精确3表。独立verification ctx_60d787f9d627新派，同
+run_8e5ad8066c8d，先API/fixture；4195/5195归其，root最终build gate尚未开。
+当前dist仍C02，无C03生产browser/启用/提交；root主数据仍不动、19包计数保持。
+C03独立API首轮11项2pass9fail与backend同轮messages重构交织，多在setup0Call，
+保留WIP不计9种bug。actualanswerRun来源NULL而mock省略已确认，root明确ADR：
+newmode initial source_run_id=null，answer严格=reply.source_run_id，同准入事务写；
+backendctx_76649ec6d74f与frontendfollowupctx_867e3d69ad7a修产品/反例，
+verificationctx_60d787f9d627已同步。root独立10项补实际来源断言，等稳定再跑。
+frontend来源修复已交292定向/10文件+typecheck，legacy absent/null保留。
+verificationctx_60d787f9d627有意idle等backend/finalbuild，Dispatchopen不当lost/完成，
+不重派。backendctx_76649ec6d74f继续working。root私有C03启用/GET-only脚本已准备，
+只读预检PID561949 idle且原计数保持，C02两表空；尚未--activate/主库迁移/正式请求。
+backend补强已交90定向；root新12/独立10/review非actual39pass3deselected、
+旧seed相关215pass。root frontendfull2978/103文件、productionbuild/tsc通过，
+distindexhash8cadd9399f60986b8479bf50d724bf2f5baa6768b42898961e940185c0851d6b已发verifier。
+Pi200失败实为fixture未按stream=true返回SSE，修fixture后完整review20pass0skip，
+原adapter不改。rootsource边界增加至独立12项：64KiBpass、emptyfile误拒409，
+backendctx_811dd9409896小修0<=bytes，verifier等稳定后用已有最终dist跑整轮。
+主仍C02、C03未全量Python/最终browser/启用/提交。
+emptyfile/byteconsistency已交，root专项45通过；browsergate已开。root全量Python仍跑
+session68623/log.runtime/operations/c03-python-full-20261130.log，已2fail并精确复现：
+devices pair/claim整个TaskTurnmutex过宽挡旧preparedturn配对，ownerctx_38410d960ca1
+窄修为仅C03 gate并跑旧device/nested相关。全量结果尚未结算，不能宣称绿。
+browser初轮占位定位/重启后登录页失败保留，最终须绑定窄修稳定source，dist不变。
+root全量已结算1896pass5fail/751.72s/oldwarning：2device回归窄修后owner92pass、
+root最终C0345+两旧失败/新设备gate共48pass。另3oldC02classifier同源：C02build误接
+TaskTurn.require_ready阻自身unknown只读preview（旧合同preview200/prepare409）。
+ownerctx_208b41ba9510仅换C03gate不改旧test/wire；最终browser待稳定source，dist不变。
+browserfreshconflict已过，后轮11流程23几何遇真实ERR_NETWORK_CHANGED保留失败，
+原端口/child已停。尚无C03最终browser/主启用/commitpush，不能宣称新全量绿。
+最后C02preview窄修ctx_208b41ba9510已交72相关+13专项通过，root实际最终19项全过，
+覆盖C0312/C02classifier3/PiHTTP1/旧设备nested2/新设备C03gate1；原全量5fail均修后覆盖，
+不推算新全量结果。全部productowner已settled，dist不变。browser48geometry某轮因误要求
+gothic双mode不同palette失败，已按实际固定theme合同验证data-mode/color-scheme等，
+旧失败保留；网络变化另轮仍failed，不拼证据。最终wholebrowser/启用/提交继续等待。
+
 最新交付：2026-11-30（Asia/Singapore），**C02本地只读双worker首片已验收并启用**。
 [ADR-0041](docs/decisions/ADR-0041-durable-bounded-worker-dispatch.md)、
 [交付记录](docs/CORE_WORKER_DISPATCH_PLAN_2026-11-30.md)、

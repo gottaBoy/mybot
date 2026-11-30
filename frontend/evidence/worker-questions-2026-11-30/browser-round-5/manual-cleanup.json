@@ -1,0 +1,10 @@
+{
+  "round": "browser-round-5",
+  "ownedPid": 1140732,
+  "ownership": "exact proc argv, pgid and fixture marker",
+  "signal": "SIGTERM to owned process group",
+  "childExited": true,
+  "backendClosed": true,
+  "frontendClosed": true,
+  "cleanupRequiredAfterRunnerCrash": true
+}

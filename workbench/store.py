@@ -317,6 +317,39 @@ CREATE TABLE IF NOT EXISTS worker_dispatch_attempts (
  UNIQUE(agent_id), UNIQUE(call_id), UNIQUE(artifact_id)
 );
 CREATE INDEX IF NOT EXISTS worker_dispatch_attempts_run ON worker_dispatch_attempts(run_id);
+CREATE TABLE IF NOT EXISTS question_run_jobs (
+ request_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ stage TEXT NOT NULL CHECK(stage IN ('initial','answer')),
+ candidate_hash TEXT NOT NULL, input_hash TEXT NOT NULL, candidate TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('prepared','applied','discarded','unknown')),
+ run_id TEXT UNIQUE REFERENCES runs(id), created_at TEXT NOT NULL,
+ agent_id TEXT REFERENCES agents(id), call_id TEXT REFERENCES calls(id),
+ result TEXT, outcome_unknown INTEGER NOT NULL DEFAULT 0 CHECK(outcome_unknown IN (0,1)),
+ CHECK((state='applied' AND run_id IS NOT NULL) OR
+       (state IN ('prepared','discarded') AND run_id IS NULL) OR state='unknown')
+);
+CREATE UNIQUE INDEX IF NOT EXISTS question_run_jobs_unresolved
+ ON question_run_jobs(task_id) WHERE state IN ('prepared','unknown');
+CREATE INDEX IF NOT EXISTS question_run_jobs_task ON question_run_jobs(task_id);
+CREATE TABLE IF NOT EXISTS worker_questions (
+ id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ question_hash TEXT NOT NULL, source_request_id TEXT NOT NULL REFERENCES question_run_jobs(request_id),
+ source_run_id TEXT NOT NULL REFERENCES runs(id), source_agent_id TEXT NOT NULL REFERENCES agents(id),
+ source_call_id TEXT NOT NULL REFERENCES calls(id), input_hash TEXT NOT NULL,
+ model_id TEXT NOT NULL, question TEXT NOT NULL, reason TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('pending','answered','dismissed')),
+ answer_request_id TEXT, answer_run_id TEXT REFERENCES runs(id),
+ created_at TEXT NOT NULL, answered_at TEXT, dismissed_at TEXT,
+ UNIQUE(source_request_id), UNIQUE(task_id,question_hash)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS worker_questions_pending
+ ON worker_questions(task_id) WHERE state='pending';
+CREATE TABLE IF NOT EXISTS worker_question_dismissals (
+ request_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ question_id TEXT NOT NULL REFERENCES worker_questions(id), question_hash TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state='applied'), created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS worker_question_dismissals_task ON worker_question_dismissals(task_id);
 """
 
 
@@ -396,9 +429,12 @@ class Store:
     def require_request_id_available(db, request_id, exclude=()):
         for table, code in (
             ("runs", "run_request_conflict"), ("task_turns", "task_turn_request_conflict"),
+            ("model_tests", "model_test_request_conflict"),
             ("coding_jobs", "coding_request_conflict"), ("recovery_intents", "recovery_intent_request_id_conflict"),
             ("plan_suggestion_jobs", "plan_suggestion_request_conflict"), ("pi_tool_jobs", "pi_tools_request_conflict"),
             ("worker_dispatch_jobs", "worker_dispatch_request_conflict"),
+            ("question_run_jobs", "worker_question_request_conflict"),
+            ("worker_question_dismissals", "worker_question_request_conflict"),
             ("task_plan_operations", "task_plan_request_conflict"),
             ("task_plan_revision_operations", "task_plan_request_conflict"),
         ):
@@ -592,10 +628,7 @@ class Store:
 
     def claim_model_test(self, model_id: str, request_id: str) -> tuple[dict, bool, dict]:
         with self.transaction() as db:
-            if db.execute(
-                "SELECT 1 FROM worker_dispatch_jobs WHERE request_id=?", (request_id,),
-            ).fetchone():
-                raise ValueError("worker_dispatch_request_conflict")
+            self.require_request_id_available(db, request_id, {"model_tests"})
             model = decode(db.execute("SELECT * FROM models WHERE id=?", (model_id,)).fetchone())
             if model is None:
                 raise KeyError(model_id)
@@ -904,6 +937,8 @@ class Store:
         require_no_lock(db, task_id)
         from .bounded_workers import require_no_lock as require_worker_no_lock
         require_worker_no_lock(db, task_id)
+        from .worker_questions import require_no_lock as require_question_no_lock
+        require_question_no_lock(db, task_id)
         if db.execute(
             "SELECT 1 FROM coding_jobs WHERE task_id=? AND state='prepared'", (task_id,),
         ).fetchone():
@@ -935,6 +970,8 @@ class Store:
             raise ValueError("plan_suggestion_recovery_unsupported")
         if execution.actions["resume"] == "unsupported" and execution.mode == "bounded-workers-v1":
             raise ValueError("worker_dispatch_recovery_unsupported")
+        if execution.actions["resume"] == "unsupported" and execution.mode == "question-worker-v1":
+            raise ValueError("worker_question_recovery_unsupported")
         facts = [
             [decode(row) for row in db.execute(f"SELECT * FROM {table} WHERE run_id=?", (identifier,))]
             for table in ("agents", "calls", "artifacts")
@@ -1282,8 +1319,19 @@ class Store:
                 mode = recorded_mode(context)
                 from .bounded_workers import require_no_lock as require_worker_no_lock
                 require_worker_no_lock(
-                    db, row["task_id"], row["request_id"] if mode == "bounded-workers-v1" else None,
+                    db, row["task_id"], row["request_id"] if mode in {"bounded-workers-v1", "question-worker-v1"} else None,
                 )
+                if mode == "question-worker-v1":
+                    from .worker_questions import require_no_lock as require_question_no_lock
+                    require_question_no_lock(db, row["task_id"], row["request_id"])
+                    job = db.execute(
+                        "SELECT * FROM question_run_jobs WHERE run_id=? AND request_id=?",
+                        (row["id"], row["request_id"]),
+                    ).fetchone()
+                    if job is None or job["state"] != "applied" or job["candidate_hash"] != run["context"].get("hash"):
+                        raise ValueError("worker_question_receipt_inconsistent")
+                    if db.execute("SELECT 1 FROM calls WHERE run_id=?", (row["id"],)).fetchone():
+                        raise ValueError("worker_question_restart_replay_forbidden")
                 if mode == "pi-tools-v1":
                     from .pi_tool_runs import verify_current, require_no_lock, run_candidate
                     if db.execute("SELECT 1 FROM calls WHERE run_id=?", (row["id"],)).fetchone():
@@ -1383,8 +1431,29 @@ class Store:
             from .bounded_workers import require_no_lock as require_worker_no_lock
             mode = recorded_mode(run.get("context"))
             require_worker_no_lock(
-                db, run["task_id"], run["request_id"] if mode == "bounded-workers-v1" else None,
+                db, run["task_id"], run["request_id"] if mode in {"bounded-workers-v1", "question-worker-v1"} else None,
             )
+            if mode == "question-worker-v1":
+                from .worker_questions import require_no_lock as require_question_no_lock
+                from .worker_questions import _load as load_question_candidate
+                question_job = db.execute(
+                    "SELECT * FROM question_run_jobs WHERE run_id=? AND request_id=?",
+                    (run_id, run["request_id"]),
+                ).fetchone()
+                if question_job is None or question_job["state"] != "applied":
+                    raise ValueError("worker_question_receipt_inconsistent")
+                question_candidate = load_question_candidate(question_job["candidate"])
+                own_question_id = (
+                    question_candidate.get("snapshot", {}).get("reply", {}).get("question_id")
+                    if question_candidate.get("stage") == "answer" else None
+                )
+                require_question_no_lock(db, run["task_id"], run["request_id"], own_question_id)
+                service = getattr(self, "worker_questions_service", None)
+                if service is None:
+                    raise ValueError("worker_question_service_unavailable")
+                service.verify_current(db, run["task_id"], question_candidate)
+                if input_hash != question_candidate["snapshot"]["input_hash"]:
+                    raise ValueError("worker_question_input_inconsistent")
             worker_attempt = None
             if mode == "bounded-workers-v1":
                 from .bounded_workers import run_candidate
@@ -1445,6 +1514,13 @@ class Store:
                     (worker_attempt["id"],),
                 ).fetchone()["call_id"] != identifier:
                     raise ValueError("worker_dispatch_attempt_call_exists")
+            if mode == "question-worker-v1":
+                changed = db.execute(
+                    "UPDATE question_run_jobs SET call_id=? WHERE run_id=? AND call_id IS NULL",
+                    (identifier, run_id),
+                )
+                if changed.rowcount != 1:
+                    raise ValueError("worker_question_call_exists")
             payload = {"model": model["model"], "attempt": attempt, "agent_id": agent["id"]}
             if worker_attempt is not None:
                 payload.update({
@@ -1475,6 +1551,16 @@ class Store:
                        (dump(error_detail or {}), identifier))
             from .pi_tool_runs import unknown_call
             current = db.execute("SELECT * FROM calls WHERE id=?", (identifier,)).fetchone()
+            question_job = db.execute(
+                "SELECT * FROM question_run_jobs WHERE run_id=?", (row["run_id"],)
+            ).fetchone()
+            if question_job is not None:
+                from .worker_questions import _unknown_call
+                if _unknown_call(current):
+                    db.execute(
+                        "UPDATE question_run_jobs SET outcome_unknown=1,state='unknown' WHERE run_id=?",
+                        (row["run_id"],),
+                    )
             if unknown_call(current):
                 db.execute("UPDATE pi_tool_jobs SET outcome_unknown=1 WHERE run_id=?", (row["run_id"],))
             payload = {
@@ -1582,6 +1668,18 @@ class Store:
             ).fetchone()
             if job is None or job_unknown(db, job):
                 raise ValueError("worker_dispatch_outcome_unknown_get_only")
+        if execution.mode == "question-worker-v1":
+            from .worker_questions import _unknown_call
+            job = db.execute(
+                "SELECT * FROM question_run_jobs WHERE run_id=?", (identifier,)
+            ).fetchone()
+            unknown = bool(job and job["outcome_unknown"]) or bool(
+                job and any(_unknown_call(call) for call in db.execute(
+                    "SELECT * FROM calls WHERE run_id=?", (identifier,)
+                ))
+            )
+            if job is None or unknown:
+                raise ValueError("worker_question_outcome_unknown_get_only")
         if action == "resume":
             self._require_no_recovery_intent(db, identifier, own_intent_id)
             dependencies = self._require_no_task_turn(db, row["task_id"])
@@ -1722,6 +1820,40 @@ class Store:
                     )
                     self.event(db, "run.recovered", {
                         "status": dst, "automatic_replay": False,
+                        "error": code, "outcome_unknown": uncertain,
+                    }, run["id"])
+            question_jobs = db.execute(
+                "SELECT * FROM question_run_jobs WHERE state='applied'"
+            ).fetchall()
+            from .worker_questions import _unknown_call as question_unknown_call
+            for job in question_jobs:
+                run = decode(db.execute(
+                    "SELECT * FROM runs WHERE id=?", (job["run_id"],)
+                ).fetchone())
+                calls = list(db.execute("SELECT * FROM calls WHERE run_id=?", (job["run_id"],)))
+                uncertain = bool(job["outcome_unknown"]) or any(
+                    call["status"] == "running" or question_unknown_call(call) for call in calls
+                )
+                if uncertain:
+                    db.execute(
+                        "UPDATE question_run_jobs SET outcome_unknown=1,state='unknown' WHERE request_id=?",
+                        (job["request_id"],),
+                    )
+                untouched = bool(
+                    run and run["status"] == "queued" and not calls
+                )
+                if run and not untouched and run["status"] in ACTIVE:
+                    code = "worker_question_restart_outcome_unknown" if uncertain else "worker_question_interrupted_before_call"
+                    db.execute(
+                        "UPDATE runs SET status='failed',error=?,ended_at=? WHERE id=?",
+                        (code, now(), run["id"]),
+                    )
+                    db.execute(
+                        "UPDATE agents SET status='interrupted',ended_at=? WHERE run_id=? AND status IN ('pending','running')",
+                        (now(), run["id"]),
+                    )
+                    self.event(db, "run.recovered", {
+                        "status": "failed", "automatic_replay": False,
                         "error": code, "outcome_unknown": uncertain,
                     }, run["id"])
             tests = db.execute("SELECT * FROM model_tests WHERE state='running'").fetchall()

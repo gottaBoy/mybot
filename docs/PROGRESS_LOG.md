@@ -2,6 +2,36 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-11-30：C03单Worker提问与人工回答
+
+起点6dbc0ce，用户继续核心交付；三Orca owner分后端/前端/独立验证，root冻结ADR-0042、
+集成审查/回归/build/主库备份启用/提交push。明确一个只读研究Worker可返回严格问题或
+报告；问题/来源Run/Agent/Call/hash持久，等待不占模型进程；人答冻结原资料/问题/
+回答/模型/新预算，prepare0调用、freshconsent一次新Run，报告仍需人工审查。
+一问一答/最多2次分别授权；source_run_id精确，newmode schema3，旧schema1/2不改。
+unknown原ID锁跨模式/计划/设备，dismiss原回执Task级GET，404不重发、不隐式载历史。
+
+root全量1896pass5fail/751.72s，门禁接线过宽导致device2/C02preview3失败，
+随后仅C03gate窄修，owner92/72相关和root最终19均过；完整C0345、seed相关215、
+独立API20分别保留时点，不拼接为新全量绿。前端全量2978/103文件/tsc/build通过，
+既有Starlette/chunk提醒保留。真实Pi200用SSE夹具、Pi503/Chat均1POST，未改适配器迎合错误JSON。
+最终生产18检查/48几何/54PNG，160产品源码/2verifier/561构建摘要一致；
+10fixture请求/Run/Call、5报告，主问答链2Call+1UI报告接受，另外4报告scope准备经API审查。
+源hash与原来源账本不变；三style双mode/英文1440/中文390，外部HTTP/非预期错误0，
+临时进程组/4195/5195 IPv4/IPv6退出和占用端口拒绝验证通过。
+旧WIP/Select定位/重启认证/Markdown空白/双Keep按钮/heldroute/
+busy页冲突导航/实际网络变化/gothic固定palette失败与superseded轮次均独立保留。
+
+主561949空闲经一致backup/Store副本/逐原行比对/SIGTERM和锁释放启用1232042，
+5173原1305022保持；6旧Run schema1与8主GET-only后原行不变：
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，原Workflow保留，
+旧prepared/test及C02/C03新表均空，无正式模型/候选/测试/Run。
+私有backup before-worker-questions-20261130T171816Z目录700/文件600，不入Git或公开原内容。
+C03单Worker首片交付，不代表双Worker整合/长期会话；19包/历史119口径保持。
+[交付](CORE_WORKER_QUESTIONS_PLAN_2026-11-30.md)、
+[ADR](decisions/ADR-0042-bounded-worker-questions.md)、
+[最终证据](../frontend/evidence/worker-questions-2026-11-30/README.md)。
+
 ## 2026-11-30：C02本地只读双worker派发
 
 起点27393bf，沿用户多Agent/核心实现/提交push授权，backend/frontend/verification

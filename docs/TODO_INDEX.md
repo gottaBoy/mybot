@@ -9,7 +9,8 @@
 包与历史原编号不是同一种计数，不相加、不据此算完成率。
 C02首个本地只读双worker切片已验收/启用，见[交付](CORE_WORKER_DISPATCH_PLAN_2026-11-30.md)；
 独立冻结/Dispatch/Call/报告已实现，更多实例/租约仍部分，保持19包待办口径。
-下一核心为C03提问/人工决定，长期会话与任意流程未交付。
+C03单Worker问题/人答新Run首片已启用，见[交付](CORE_WORKER_QUESTIONS_PLAN_2026-11-30.md)；
+下一步明确双Worker提问整合与C04显式Task验收，长期会话/任意流程未交付，19包数保持。
 任务会话、固定版本、嵌套/AI建议、三profile与Pi只读工具Run已交付，不能重复当作未开始。
 
 **此前研究入口：** 用户提供新的 Issues 截图，要求深度学习后继续。
@@ -29,6 +30,7 @@ UI 的 WUI 编号是交叉整改视图，执行包是实施组织方式，均可
 
 | 交付 | 当前事实 | 剩余 |
 | --- | --- | --- |
+| ADR-0042有界问答 | 持久单Worker问题、人答冻结/新Run、dismiss回执与unknown锁已启用 | 双Worker整合、更多人工决定与长期会话 |
 | ADR-0041本地派发 | 两worker独立输入、durable claim/Call/报告、unknown原ID锁与部分成果已启用 | 多实例/主机liveness、远端、长期会话和中途提问 |
 | ADR-0040执行合同 | 真实Harness/Model Port、冻结绑定、能力/状态准入、scope投影已启用 | 长期会话、其他执行器、真实Provider认证 |
 | ADR-0035 Node.js | 固定node:test、真实隔离验证与检查点接续已启用 | 项目依赖/完整构建；不是Rust执行Node |

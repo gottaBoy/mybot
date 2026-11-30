@@ -28,10 +28,14 @@ from .devices import (
 )
 from .device_execution import DeviceExecutionService, ExecutionGrantCreate, ExecutionGrantRevoke
 from .engine import Engine
-from .execution_contracts import ExecutionContractError, resolve_execution
+from .execution_contracts import ExecutionContractError, MODE_QUESTIONS, resolve_execution
 from .bounded_workers import (
     WorkerDispatchConfig, WorkerDispatchError, WorkerDispatchExecute,
     WorkerDispatchPrepare, WorkerDispatchService,
+)
+from .worker_questions import (
+    AnswerPrepare, AnswerPreview, QuestionConfig, QuestionDismiss, QuestionExecute,
+    QuestionPrepare, WorkerQuestionError, WorkerQuestionService,
 )
 from .harness import LocalSuperagentHarness
 from .model_test_service import ModelTestService
@@ -90,6 +94,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     plan_suggestions = PlanSuggestionService(store, settings.workspace)
     pi_tools = PiToolRunService(store, settings.workspace)
     worker_dispatch = WorkerDispatchService(store, settings.workspace)
+    worker_questions = engine.worker_questions
     sessions = {}
     login_attempts = {}
     claim_attempts = {}
@@ -124,6 +129,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     app.state.plan_suggestions = plan_suggestions
     app.state.pi_tools = pi_tools
     app.state.worker_dispatch = worker_dispatch
+    app.state.worker_questions = worker_questions
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
 
     def loopback(request):
@@ -264,6 +270,10 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     async def worker_dispatch_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
 
+    @app.exception_handler(WorkerQuestionError)
+    async def worker_question_error(request, exc):
+        return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
+
     @app.exception_handler(ExecutionContractError)
     async def execution_contract_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=409)
@@ -391,6 +401,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "task_artifact_references": True,
                                  "execution_contract_v1": True,
                                  "worker_dispatch_v1": True,
+                                 "worker_questions_v1": True,
                                  "workspace_counts": True,
                                  "workspace_search": True,
                                  "project_references": True,
@@ -939,6 +950,81 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
         worker_dispatch_parameters(request)
         return worker_dispatch.discard(identifier, request_id, body)
 
+    def worker_question_parameters(request):
+        if request.query_params:
+            raise WorkerQuestionError("worker_question_parameters_invalid", 422)
+
+    @app.post("/api/tasks/{identifier}/question-runs/preview")
+    def question_run_preview(identifier: str, body: QuestionConfig, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.preview(identifier, body)
+
+    @app.post("/api/tasks/{identifier}/question-runs/prepare")
+    def question_run_prepare(identifier: str, body: QuestionPrepare, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.prepare(identifier, body)
+
+    @app.get("/api/tasks/{identifier}/question-runs")
+    def question_run_list(identifier: str, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.read(identifier)
+
+    @app.get("/api/tasks/{identifier}/question-runs/{request_id}")
+    def question_run_read(identifier: str, request_id: str, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.read(identifier, request_id)
+
+    @app.post("/api/tasks/{identifier}/question-runs/{request_id}/execute")
+    def question_run_execute(identifier: str, request_id: str, body: QuestionExecute, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.execute(identifier, request_id, body)
+
+    @app.post("/api/tasks/{identifier}/question-runs/{request_id}/discard")
+    def question_run_discard(identifier: str, request_id: str, body: QuestionExecute, request: Request):
+        worker_question_parameters(request)
+        # A known, never-attempted answer/initial job may be discarded.
+        if not body.consent:
+            raise WorkerQuestionError("worker_question_discard_consent_required", 422)
+        with store.transaction() as db:
+            row = worker_questions.exact(db, identifier, request_id)
+            if row["candidate_hash"] != body.candidate_hash:
+                raise WorkerQuestionError("worker_question_candidate_changed")
+            if row["state"] == "discarded":
+                return worker_questions.read(identifier, request_id)
+            if row["state"] != "prepared" or row["outcome_unknown"]:
+                raise WorkerQuestionError("worker_question_discard_conflict")
+            db.execute("UPDATE question_run_jobs SET state='discarded' WHERE request_id=?", (request_id,))
+            store.event(db, "worker_question.discarded", {
+                "request_id": request_id, "candidate_hash": body.candidate_hash,
+                "execution_authorized": False,
+            }, entity_id=request_id, actor="user")
+        return worker_questions.read(identifier, request_id)
+
+    @app.post("/api/tasks/{identifier}/questions/{question_id}/preview-answer")
+    def question_preview_answer(identifier: str, question_id: str, body: AnswerPreview, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.preview_answer(identifier, question_id, body)
+
+    @app.post("/api/tasks/{identifier}/questions/{question_id}/prepare-answer")
+    def question_prepare_answer(identifier: str, question_id: str, body: AnswerPrepare, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.prepare_answer(identifier, question_id, body)
+
+    @app.get("/api/tasks/{identifier}/questions/{question_id}")
+    def question_read(identifier: str, question_id: str, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.question(identifier, question_id)
+
+    @app.post("/api/tasks/{identifier}/questions/{question_id}/dismiss")
+    def question_dismiss(identifier: str, question_id: str, body: QuestionDismiss, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.dismiss(identifier, question_id, body)
+
+    @app.get("/api/tasks/{identifier}/question-dismissals/{request_id}")
+    def question_dismissal_read(identifier: str, request_id: str, request: Request):
+        worker_question_parameters(request)
+        return worker_questions.dismissal(identifier, request_id)
+
     @app.post("/api/tasks/{identifier}/pi-tools/{request_id}/execute")
     def pi_tools_execute(identifier: str, request_id: str, body: PiToolExecute, request: Request):
         pi_tools_parameters(request)
@@ -1147,6 +1233,8 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
         execution = resolve_execution(run)
         if execution.mode == "bounded-workers-v1":
             return worker_dispatch.run_detail(identifier, engine.harness_ports.resolve(execution.mode))
+        if execution.mode == MODE_QUESTIONS:
+            return worker_questions.run_detail(identifier, engine.harness_ports.resolve(execution.mode))
         task = store.get("tasks", run["task_id"])
         agents = store.list("agents", identifier)
         calls = store.list("calls", identifier)
@@ -1204,7 +1292,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     @app.get("/api/runs/{identifier}/retry-preview")
     async def run_retry_preview(identifier: str):
         run = store.get("runs", identifier)
-        if run["context"].get("mode") == "bounded-workers-v1":
+        if run["context"].get("mode") in {"bounded-workers-v1", "question-worker-v1"}:
             raise WorkerDispatchError("worker_dispatch_recovery_unsupported")
         if run.get("run_kind") == "plan_suggestion":
             raise HTTPException(409, "plan_suggestion_recovery_unsupported")
@@ -1215,7 +1303,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     @app.post("/api/runs/{identifier}/retry", status_code=201)
     async def run_retry(identifier: str, body: RunRetry):
         run = store.get("runs", identifier)
-        if run["context"].get("mode") == "bounded-workers-v1":
+        if run["context"].get("mode") in {"bounded-workers-v1", "question-worker-v1"}:
             raise WorkerDispatchError("worker_dispatch_recovery_unsupported")
         if run.get("run_kind") == "plan_suggestion":
             raise HTTPException(409, "plan_suggestion_recovery_unsupported")

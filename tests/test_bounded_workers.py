@@ -17,6 +17,7 @@ from workbench.app import create_app
 from workbench.config import Settings
 from workbench.provider import ProviderError
 from workbench.bounded_workers import WorkerDispatchError, _unknown_call
+from test_devices import insert_pending_question_lock
 
 
 def wait_status(client, run_id, statuses):
@@ -128,6 +129,17 @@ def test_prepare_is_zero_call_and_applied_receipt_has_two_attempts(worker_case):
     assert "Inspect README evidence" not in prompts[1]
     assert "calculator.py" not in prompts[0]
     assert "README.md" not in prompts[1]
+
+
+def test_pending_c03_question_blocks_c02_preview(worker_case):
+    client, app, _, _, model, task = worker_case
+    insert_pending_question_lock(app.state.store, task["id"])
+    response = post(
+        client, f"/api/tasks/{task['id']}/worker-dispatches/preview",
+        dispatch_config(model),
+    )
+    assert response.status_code == 409
+    assert response.json()["detail"]["code"] == "worker_question_pending"
 
 
 def test_one_worker_failure_retains_other_report(worker_case):

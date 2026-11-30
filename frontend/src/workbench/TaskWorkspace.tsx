@@ -40,7 +40,7 @@ import {
   taskWorkspaceHref,
   type TaskWorkspaceTab,
 } from './task-workspace-location'
-import { statusText, statusTone, type Copy, type Locale } from './state'
+import { activeStatuses, statusText, statusTone, type Copy, type Locale } from './state'
 import { useProjectDetail } from './useProjectDetail'
 import { useTaskWorkspace } from './useTaskWorkspace'
 import { useTaskTurns } from './useTaskTurns'
@@ -68,6 +68,9 @@ import {
   fetchPreparedWorkerDispatch,
   type WorkerDispatchJob,
 } from './worker-dispatch'
+import { fetchQuestionState, type QuestionJob, type WorkerQuestion } from './worker-questions'
+import { admitQuestionRequest, navigateQuestionResult } from './question-request-location'
+import { WorkerQuestionPanel } from './WorkerQuestionPanel'
 
 const RunWorkspace = lazy(() =>
   import('./RunWorkspace').then((module) => ({
@@ -98,6 +101,12 @@ const WorkerDispatchDialog = lazy(() =>
   import('./WorkerDispatchDialog').then((module) => ({
     default: module.WorkerDispatchDialog,
   })),
+)
+const QuestionRunDialog = lazy(() =>
+  import('./QuestionRunDialog').then((module) => ({ default: module.QuestionRunDialog })),
+)
+const QuestionDismissDialog = lazy(() =>
+  import('./QuestionDismissDialog').then((module) => ({ default: module.QuestionDismissDialog })),
 )
 
 export type TaskWorkspaceProps = {
@@ -250,6 +259,76 @@ export function TaskWorkspace({
     job: WorkerDispatchJob | null
     error: boolean
   }>()
+  const questionsEnabled = data.capabilities.worker_questions_v1 === true
+  const questionObserved = useRef({ taskId, advertised: questionsEnabled })
+  if (questionObserved.current.taskId !== taskId)
+    questionObserved.current = { taskId, advertised: questionsEnabled }
+  if (questionsEnabled) questionObserved.current.advertised = true
+  const [questionOpen, setQuestionOpen] = useState<{ questionId?: string } | undefined>(
+    location.questionRequestId ? {} : undefined,
+  )
+  const [dismissOpen, setDismissOpen] = useState<{ questionId?: string } | undefined>(
+    location.questionDismissRequestId ? {} : undefined,
+  )
+  const [questionVersion, setQuestionVersion] = useState(0)
+  const [questionRead, setQuestionRead] = useState<{
+    taskId: string
+    prepared: QuestionJob | null
+    question: WorkerQuestion | null
+    error: boolean
+  }>()
+  const [questionRefreshError, setQuestionRefreshError] = useState(false)
+  const questionRefreshRequest = useRef<AbortController | undefined>(undefined)
+  useEffect(() => {
+    if (!questionsEnabled) return
+    const controller = new AbortController()
+    setQuestionRead(undefined)
+    const timeout = setTimeout(() => {
+      if (controller.signal.aborted) return
+      controller.abort()
+      setQuestionRead({ taskId, prepared: null, question: null, error: true })
+    }, 15_000)
+    void fetchQuestionState(taskId, controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted)
+          setQuestionRead({ taskId, ...value, error: false })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setQuestionRead({ taskId, prepared: null, question: null, error: true })
+      })
+      .finally(() => clearTimeout(timeout))
+    const unauthorized = () => {
+      controller.abort()
+      clearTimeout(timeout)
+      setQuestionRead({ taskId, prepared: null, question: null, error: true })
+    }
+    window.addEventListener('mybot:unauthorized', unauthorized)
+    return () => {
+      controller.abort()
+      clearTimeout(timeout)
+      window.removeEventListener('mybot:unauthorized', unauthorized)
+    }
+  }, [taskId, refreshRevision, questionsEnabled, questionVersion, item?.run?.id, item?.run?.status])
+  useEffect(() => {
+    setQuestionOpen(location.questionRequestId ? {} : undefined)
+    setDismissOpen(location.questionDismissRequestId ? {} : undefined)
+    setQuestionRefreshError(false)
+    return () => questionRefreshRequest.current?.abort()
+  }, [taskId])
+  useEffect(() => {
+    if (location.questionRequestId) setQuestionOpen((value) => value ?? {})
+    if (location.questionDismissRequestId) setDismissOpen((value) => value ?? {})
+  }, [location.questionRequestId, location.questionDismissRequestId])
+  const questionReadPending = questionObserved.current.advertised &&
+    (!questionRead || questionRead.taskId !== taskId)
+  const currentRunActive = Boolean(item?.run && activeStatuses.has(item.run.status))
+  const questionBlocked = Boolean(
+    location.questionRequestId || location.questionDismissRequestId ||
+    questionOpen || dismissOpen || questionReadPending ||
+    (questionObserved.current.advertised && currentRunActive) ||
+    (questionRead?.taskId === taskId && (questionRead.error || questionRead.prepared || questionRead.question)),
+  )
   useEffect(() => {
     if (!workerDispatchEnabled) return
     const controller = new AbortController()
@@ -404,6 +483,7 @@ export function TaskWorkspace({
     suggestionBlocked ||
     piToolBlocked ||
     workerDispatchBlocked ||
+    questionBlocked ||
     (turns.remote &&
       (turns.busy || turns.error || !turns.value || turns.value.prepared)),
   )
@@ -459,6 +539,7 @@ export function TaskWorkspace({
     !suggestionOpen &&
     !piToolBlocked &&
     !workerDispatchBlocked &&
+    !questionBlocked &&
     !planEditor &&
     !location.error &&
     !location.pendingRequestId &&
@@ -500,6 +581,8 @@ export function TaskWorkspace({
           suggestionRequestId: location.suggestionRequestId,
           piToolRequestId: location.piToolRequestId,
           workerDispatchRequestId: location.workerDispatchRequestId,
+          questionRequestId: location.questionRequestId,
+          questionDismissRequestId: location.questionDismissRequestId,
         }),
       )
     } finally {
@@ -571,6 +654,33 @@ export function TaskWorkspace({
                 'The task could not be read. No content was shown.',
               )
   const arrangeLabel = t('安排执行', 'Arrange execution')
+  const refreshQuestionConsumers = () => {
+    setQuestionVersion((value) => value + 1)
+    setCodingVersion((value) => value + 1)
+    setSuggestionVersion((value) => value + 1)
+    setPiToolVersion((value) => value + 1)
+    setWorkerDispatchVersion((value) => value + 1)
+    read.retry()
+    turns.retry()
+    plans.retry()
+    questionRefreshRequest.current?.abort()
+    const controller = new AbortController()
+    questionRefreshRequest.current = controller
+    setQuestionRefreshError(false)
+    void onChanged?.().catch(() => {
+      if (!controller.signal.aborted) setQuestionRefreshError(true)
+    })
+  }
+  const questionActionsBlocked = Boolean(
+    !questionsEnabled || questionReadPending || questionRead?.error || questionRead?.prepared ||
+    location.error || location.questionRequestId || location.questionDismissRequestId ||
+    questionOpen || dismissOpen || !canNavigate() || !project || projectRead.busy || projectUnavailable ||
+    currentRunActive ||
+    composerLocked || preparing || codingOpen || suggestionOpen ||
+    codingBlocked || suggestionBlocked || piToolBlocked || workerDispatchBlocked ||
+    location.planRequestId || location.pendingRequestId ||
+    turns.busy || turns.error || turns.value?.prepared,
+  )
   if (read.error || !item)
     return (
       <section
@@ -631,9 +741,12 @@ export function TaskWorkspace({
             <code>{item.id}</code>
             <AppBadge tone={item.run ? statusTone(item.run.status) : 'neutral'}>
               {item.run
-                ? statusText(item.run.status, t)
+                ? `${t('最近运行', 'Latest Run')} · ${statusText(item.run.status, t)}`
                 : t('未运行', 'Not started')}
             </AppBadge>
+            {questionRead?.taskId === taskId && questionRead.question && (
+              <AppBadge tone="warning">{t('需要回答', 'Needs answer')}</AppBadge>
+            )}
             <span>
               {item.attempts} {t('次运行', 'runs')}
             </span>
@@ -646,6 +759,7 @@ export function TaskWorkspace({
               icon={<GitBranch size={16} />}
               disabled={
                 plans.blocked ||
+                questionBlocked ||
                 piToolBlocked ||
                 Boolean(location.planRequestId) ||
                 !canNavigate() ||
@@ -668,6 +782,7 @@ export function TaskWorkspace({
                   !preparing &&
                   !location.pendingRequestId &&
                   !plans.blocked &&
+                  !questionBlocked &&
                   !piToolBlocked &&
                   canOpenWorkbenchForm() &&
                   !location.planRequestId &&
@@ -737,6 +852,17 @@ export function TaskWorkspace({
               }}
             />
           )}
+          {questionsEnabled && (
+            <AppButton
+              label={t('可提问研究', 'Research with clarification')}
+              icon={<MessageSquare size={16} />}
+              disabled={!admission.current.prepare || !canOpenWorkbenchForm()}
+              onClick={() => {
+                if (admission.current.prepare && !composerLock.current && canOpenWorkbenchForm())
+                  setQuestionOpen({})
+              }}
+            />
+          )}
           {data.capabilities.device_run_history === true && (
             <AppButton
               label={t('复制设备接续链接', 'Copy device continuation link')}
@@ -794,7 +920,7 @@ export function TaskWorkspace({
             tone="ghost"
             busy={read.busy}
             disabled={read.busy}
-            onClick={read.retry}
+            onClick={() => { read.retry(); setQuestionVersion((value) => value + 1) }}
           />
           <AppButton
             label={arrangeLabel}
@@ -806,6 +932,110 @@ export function TaskWorkspace({
           />
         </div>
       </header>
+      {questionRefreshError && (
+        <p role="alert" className="wb-error">{t('写入已确认，但工作台未能更新；请保留并核对原记录。', 'The write is confirmed, but the workbench could not update. Retain and check the original record.')}</p>
+      )}
+      {(location.questionRequestId || location.questionDismissRequestId || questionReadPending ||
+        (questionRead?.taskId === taskId && (questionRead.error || questionRead.prepared))) && (
+        <div className="wb-task-prepared-state" data-testid="question-request-lock">
+          <p role={questionRead?.error || !questionsEnabled ? 'alert' : 'status'}>
+            {!questionsEnabled ? t('提问研究能力不可用，原请求保持锁定。', 'Clarification research is unavailable. The original request remains locked.') :
+              questionReadPending ? t('正在核对问题与研究请求。', 'Checking questions and research requests.') :
+                questionRead?.error ? t('问题状态读取失败，相关执行和计划修改已阻止。', 'Question state could not be read. Dependent execution and plan changes are blocked.') :
+                  t('研究或放弃请求待核对，请继续原请求。', 'A research or dismissal request needs reconciliation. Continue the original request.')}
+          </p>
+          <AppButton label={t('核对提问研究状态', 'Check clarification research state')} icon={<RefreshCw size={16} />}
+            disabled={Boolean(questionReadPending && !location.questionRequestId && !location.questionDismissRequestId)}
+            onClick={() => {
+              if (!canOpenWorkbenchForm()) return
+              if (location.questionDismissRequestId) setDismissOpen({})
+              else if (location.questionRequestId || questionRead?.prepared) setQuestionOpen({})
+              else setQuestionVersion((value) => value + 1)
+            }} />
+        </div>
+      )}
+      {questionRead?.taskId === taskId && questionRead.question && (
+        <WorkerQuestionPanel
+          taskId={taskId} questionId={questionRead.question.id}
+          enabled={questionsEnabled} blocked={questionActionsBlocked}
+          answerBlocked={plans.blocked}
+          revision={questionVersion + refreshRevision}
+          t={t}
+          onRefresh={() => { read.retry(); setQuestionVersion((value) => value + 1) }}
+          onAnswer={(questionId) => {
+            if (!questionActionsBlocked && !plans.blocked && !composerLock.current && canOpenWorkbenchForm())
+              setQuestionOpen({ questionId })
+          }}
+          onDismiss={(questionId) => {
+            if (!questionActionsBlocked && !composerLock.current && canOpenWorkbenchForm())
+              setDismissOpen({ questionId })
+          }}
+        />
+      )}
+      {questionOpen && (
+        <Suspense fallback={<AppLoading label={t('正在读取研究设置', 'Loading research settings')} />}>
+          <QuestionRunDialog
+            key={taskId} task={item.task} project={project} models={data.models}
+            enabled={questionsEnabled}
+            executionReady={!currentRunActive && !plans.blocked}
+            initial={location.questionRequestId ?? (questionRead?.taskId === taskId ? questionRead.prepared?.request_id : undefined)}
+            questionId={questionOpen.questionId}
+            scopeKnown={!plans.enabled || Boolean(plans.value && !plans.busy && !plans.error)}
+            currentScope={plans.value?.schema_version === 3 ? { schema_version: 1, task_id: taskId, scope_hash: plans.value.gate.scope_hash } : undefined}
+            t={t}
+            onRequestId={(requestId) => admitQuestionRequest({
+              taskId, location: readTaskWorkspaceLocation(window.location.href), requestId, kind: 'job',
+              push: pushWorkbenchNavigation, canOpen: canOpenWorkbenchForm,
+            })}
+            onClose={(settled) => {
+              setQuestionOpen(undefined)
+              setQuestionVersion((value) => value + 1)
+              if (settled) refreshQuestionConsumers()
+              if (settled || !location.questionRequestId) {
+                const navigated = navigateQuestionResult(
+                  taskWorkspaceHref(taskId, { tab: location.tab, runId: location.runId }),
+                  pushWorkbenchNavigation, canOpenWorkbenchForm,
+                )
+                if (settled && !navigated) setQuestionRefreshError(true)
+              }
+            }}
+            onStarted={(job) => {
+              if (job.task_id !== taskId || job.state !== 'applied' || !job.run_id ||
+                  !job.run || job.run.id !== job.run_id || job.run.outcome_unknown) return
+              setQuestionOpen(undefined)
+              refreshQuestionConsumers()
+              if (!navigateQuestionResult(
+                taskWorkspaceHref(taskId, { tab: 'work', runId: job.run_id }),
+                pushWorkbenchNavigation, canOpenWorkbenchForm,
+              )) setQuestionRefreshError(true)
+            }}
+          />
+        </Suspense>
+      )}
+      {dismissOpen && (
+        <Suspense fallback={<AppLoading label={t('正在读取问题', 'Loading question')} />}>
+          <QuestionDismissDialog
+            key={taskId} taskId={taskId} questionId={dismissOpen.questionId}
+            initial={location.questionDismissRequestId} enabled={questionsEnabled}
+            identity={JSON.stringify([item.task, project, data.models, plans.value?.gate])}
+            t={t}
+            onRequestId={(requestId) => admitQuestionRequest({
+              taskId, location: readTaskWorkspaceLocation(window.location.href), requestId, kind: 'dismiss',
+              push: pushWorkbenchNavigation, canOpen: canOpenWorkbenchForm,
+            })}
+            onClose={() => setDismissOpen(undefined)}
+            onDismissed={(receipt) => {
+              if (receipt.task_id !== taskId) return
+              setDismissOpen(undefined)
+              refreshQuestionConsumers()
+              if (!navigateQuestionResult(
+                taskWorkspaceHref(taskId, { tab: location.tab, runId: location.runId }),
+                pushWorkbenchNavigation, canOpenWorkbenchForm,
+              )) setQuestionRefreshError(true)
+            }}
+          />
+        </Suspense>
+      )}
       {piRefreshError && (
         <p role="alert" className="wb-error">
           {t(
@@ -1443,7 +1673,7 @@ export function TaskWorkspace({
               runId={location.runId}
               preparing={preparing || codingBlocked}
               executionBlocked={
-                plans.blocked || Boolean(location.planRequestId)
+                plans.blocked || Boolean(location.planRequestId) || questionBlocked
               }
               navigationAllowance={conversationNavigation}
               onComposerLockChange={setConversationLock}

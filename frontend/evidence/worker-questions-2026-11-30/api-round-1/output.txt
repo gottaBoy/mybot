@@ -1,0 +1,269 @@
+.FF.FFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+____________ test_untouched_queued_request_runs_once_after_restart _____________
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_untouched_queued_request_0/data'), w...0641418ca021941e6ae91b', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xf90d48442060>
+
+    def test_untouched_queued_request_runs_once_after_restart(review_case, monkeypatch):
+        case = review_case
+        monkeypatch.setattr(case.app.state.store, "claim", lambda: None)
+        job = prepare(case)
+        applied = execute(case, job)
+        assert read(case, f"/api/runs/{applied['run_id']}")["run"]["status"] == "queued"
+        assert not case.provider.requests
+        restart(case)
+        detail = wait(case, applied["run_id"])
+>       assert detail["run"]["status"] == "succeeded"
+E       AssertionError: assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+tests/test_worker_questions_review.py:160: AssertionError
+______ test_cancel_after_call_start_is_unknown_and_get_only_after_restart ______
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_cancel_after_call_start_i0/data'), w...fe43e2a85506906e99936f', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def test_cancel_after_call_start_is_unknown_and_get_only_after_restart(review_case):
+        case = review_case
+        case.provider.hold = True
+        job = prepare(case)
+        applied = execute(case, job)
+        deadline = time.monotonic() + 5
+        while not case.provider.requests and time.monotonic() < deadline:
+            time.sleep(0.01)
+>       assert len(case.provider.requests) == 1
+E       AssertionError: assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <test_worker_questions_review.ReviewProvider object at 0xf90d48187cb0>.requests
+E        +      where <test_worker_questions_review.ReviewProvider object at 0xf90d48187cb0> = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_cancel_after_call_start_i0/data'), w...fe43e2a85506906e99936f', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2}).provider
+
+tests/test_worker_questions_review.py:175: AssertionError
+_ test_model_connection_test_cannot_reuse_question_operation_request_id[dismissal] _
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_model_connection_test_can1/data'), w...b44d7997ef1c323342d604', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+operation = 'dismissal'
+
+    @pytest.mark.parametrize("operation", ["job", "dismissal"])
+    def test_model_connection_test_cannot_reuse_question_operation_request_id(review_case, operation):
+        case = review_case
+        if operation == "job":
+            job = prepare(case)
+            request_id = job["request_id"]
+        else:
+>           _, _, question = ask(case)
+                             ^^^^^^^^^
+
+tests/test_worker_questions_review.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_model_connection_test_can1/data'), w...b44d7997ef1c323342d604', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def ask(case):
+        job = prepare(case)
+        detail = wait(case, execute(case, job)["run_id"])
+>       assert detail["run"]["status"] == "succeeded", detail["run"]
+E       AssertionError: {'id': 'f0d262e3fd5045669f04edf380c8ffbe', 'task_id': 'e75205467a6e4509b5b4e962e8cbfda4', 'request_id': 'review-c03-initial', 'status': 'failed', ...}
+E       assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+tests/test_worker_questions_review.py:123: AssertionError
+_______ test_public_candidates_jobs_events_and_calls_omit_source_bodies ________
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_public_candidates_jobs_ev0/data'), w...964fe8bb7f069d1666844e', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def test_public_candidates_jobs_events_and_calls_omit_source_bodies(review_case):
+        case = review_case
+>       job, detail, question = ask(case)
+                                ^^^^^^^^^
+
+tests/test_worker_questions_review.py:212: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_public_candidates_jobs_ev0/data'), w...964fe8bb7f069d1666844e', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def ask(case):
+        job = prepare(case)
+        detail = wait(case, execute(case, job)["run_id"])
+>       assert detail["run"]["status"] == "succeeded", detail["run"]
+E       AssertionError: {'id': 'b6ab89436e744563b921effb266aa55a', 'task_id': '8d809acb75424608b4344c98746d56b0', 'request_id': 'review-c03-initial', 'status': 'failed', ...}
+E       assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+tests/test_worker_questions_review.py:123: AssertionError
+___ test_dependency_question_and_unreviewed_answer_are_not_accepted_reports ____
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_dependency_question_and_u0/data'), w...89406cae73ed35ff8cf3e5', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def test_dependency_question_and_unreviewed_answer_are_not_accepted_reports(review_case):
+        case = review_case
+        definition = {"items": [
+            {"key": "source", "title": "Source", "goal": "Research evidence",
+             "acceptance": "Reviewed source report", "files": ["selected.md"], "depends_on": []},
+            {"key": "dependent", "title": "Dependent", "goal": "Use reviewed evidence",
+             "acceptance": "Independent followup report", "files": ["selected.md"], "depends_on": ["source"]},
+        ]}
+        plan_path = f"/api/tasks/{case.task['id']}/plan"
+        candidate = post(case, plan_path + "/preview", definition)
+        receipt = post(case, plan_path, {
+            **definition, "request_id": "review-c03-dependency-plan",
+            "preview_hash": candidate["preview_hash"], "consent": True,
+        })
+        children = [item["task"] for item in receipt["result"]["plan"]["items"]]
+        case.task = children[0]
+>       _, source, question = ask(case)
+                              ^^^^^^^^^
+
+tests/test_worker_questions_review.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_dependency_question_and_u0/data'), w...89406cae73ed35ff8cf3e5', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def ask(case):
+        job = prepare(case)
+        detail = wait(case, execute(case, job)["run_id"])
+>       assert detail["run"]["status"] == "succeeded", detail["run"]
+E       AssertionError: {'id': '0e14c3e63f3643759b80f0ca7b0c2e6d', 'task_id': 'c8ff1a0680b742e085f6b4649d8cf32c', 'request_id': 'review-c03-initial', 'status': 'failed', ...}
+E       assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+tests/test_worker_questions_review.py:123: AssertionError
+_______ test_device_cookie_never_falls_back_to_owner_on_question_routes ________
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_device_cookie_never_falls0/data'), w...3940519cdebbfe2868ca28', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def test_device_cookie_never_falls_back_to_owner_on_question_routes(review_case):
+        case = review_case
+>       job, _, question = ask(case)
+                           ^^^^^^^^^
+
+tests/test_worker_questions_review.py:270: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_device_cookie_never_falls0/data'), w...3940519cdebbfe2868ca28', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+
+    def ask(case):
+        job = prepare(case)
+        detail = wait(case, execute(case, job)["run_id"])
+>       assert detail["run"]["status"] == "succeeded", detail["run"]
+E       AssertionError: {'id': 'c4e0b78bbd1f4999850af70c225cb664', 'task_id': '40a392b07e06421e8765b42bd7c12bb8', 'request_id': 'review-c03-initial', 'status': 'failed', ...}
+E       assert 'failed' == 'succeeded'
+E         
+E         - succeeded
+E         + failed
+
+tests/test_worker_questions_review.py:123: AssertionError
+_ test_actual_text_ports_use_one_owned_loopback_request[chat_completions-chat-owned-c03] _
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_actual_text_ports_use_one0/data'), w...ba4029b6fc1c37f17223b5', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+kind = 'chat_completions', model_name = 'chat-owned-c03'
+
+    @pytest.mark.parametrize("kind,model_name", [
+        ("chat_completions", "chat-owned-c03"), ("pi_sdk", "pi-owned-c03"),
+        ("pi_sdk", "pi-owned-503"),
+    ])
+    def test_actual_text_ports_use_one_owned_loopback_request(review_case, kind, model_name):
+        if kind == "pi_sdk" and not pi_sdk_available():
+            pytest.skip("Pinned Pi SDK runtime unavailable")
+        case = review_case
+        case.client.__exit__(None, None, None)
+        with loopback_provider() as fixture:
+            case.app = create_app(case.settings, ProviderRouter())
+            case.client = TestClient(case.app)
+            case.client.__enter__()
+            model = post(case, "/api/models", {
+                "name": "Owned actual text adapter", "kind": kind, "endpoint": fixture.endpoint,
+                "model": model_name, "key_env": "",
+            }, 201)
+            case.config["model_id"] = model["id"]
+            job = prepare(case)
+            result = wait(case, execute(case, job)["run_id"])
+>           assert len(fixture.requests) == len(result["calls"]) == 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/test_worker_questions_review.py:351: AssertionError
+__ test_actual_text_ports_use_one_owned_loopback_request[pi_sdk-pi-owned-c03] __
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_actual_text_ports_use_one1/data'), w...9143e1b3763c230f46ffc0', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+kind = 'pi_sdk', model_name = 'pi-owned-c03'
+
+    @pytest.mark.parametrize("kind,model_name", [
+        ("chat_completions", "chat-owned-c03"), ("pi_sdk", "pi-owned-c03"),
+        ("pi_sdk", "pi-owned-503"),
+    ])
+    def test_actual_text_ports_use_one_owned_loopback_request(review_case, kind, model_name):
+        if kind == "pi_sdk" and not pi_sdk_available():
+            pytest.skip("Pinned Pi SDK runtime unavailable")
+        case = review_case
+        case.client.__exit__(None, None, None)
+        with loopback_provider() as fixture:
+            case.app = create_app(case.settings, ProviderRouter())
+            case.client = TestClient(case.app)
+            case.client.__enter__()
+            model = post(case, "/api/models", {
+                "name": "Owned actual text adapter", "kind": kind, "endpoint": fixture.endpoint,
+                "model": model_name, "key_env": "",
+            }, 201)
+            case.config["model_id"] = model["id"]
+            job = prepare(case)
+            result = wait(case, execute(case, job)["run_id"])
+>           assert len(fixture.requests) == len(result["calls"]) == 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/test_worker_questions_review.py:351: AssertionError
+__ test_actual_text_ports_use_one_owned_loopback_request[pi_sdk-pi-owned-503] __
+
+review_case = namespace(settings=Settings(data_dir=PosixPath('/tmp/pytest-of-my/pytest-208/test_actual_text_ports_use_one2/data'), w...294bb78b854147db0ef54f', 'files': ['selected.md'], 'max_output_tokens': 512, 'call_timeout_seconds': 30, 'minutes': 2})
+kind = 'pi_sdk', model_name = 'pi-owned-503'
+
+    @pytest.mark.parametrize("kind,model_name", [
+        ("chat_completions", "chat-owned-c03"), ("pi_sdk", "pi-owned-c03"),
+        ("pi_sdk", "pi-owned-503"),
+    ])
+    def test_actual_text_ports_use_one_owned_loopback_request(review_case, kind, model_name):
+        if kind == "pi_sdk" and not pi_sdk_available():
+            pytest.skip("Pinned Pi SDK runtime unavailable")
+        case = review_case
+        case.client.__exit__(None, None, None)
+        with loopback_provider() as fixture:
+            case.app = create_app(case.settings, ProviderRouter())
+            case.client = TestClient(case.app)
+            case.client.__enter__()
+            model = post(case, "/api/models", {
+                "name": "Owned actual text adapter", "kind": kind, "endpoint": fixture.endpoint,
+                "model": model_name, "key_env": "",
+            }, 201)
+            case.config["model_id"] = model["id"]
+            job = prepare(case)
+            result = wait(case, execute(case, job)["run_id"])
+>           assert len(fixture.requests) == len(result["calls"]) == 1
+E           assert 0 == 1
+E            +  where 0 = len([])
+
+tests/test_worker_questions_review.py:351: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/my/workspace/ainfra/mywork/mybot/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_worker_questions_review.py::test_untouched_queued_request_runs_once_after_restart
+FAILED tests/test_worker_questions_review.py::test_cancel_after_call_start_is_unknown_and_get_only_after_restart
+FAILED tests/test_worker_questions_review.py::test_model_connection_test_cannot_reuse_question_operation_request_id[dismissal]
+FAILED tests/test_worker_questions_review.py::test_public_candidates_jobs_events_and_calls_omit_source_bodies
+FAILED tests/test_worker_questions_review.py::test_dependency_question_and_unreviewed_answer_are_not_accepted_reports
+FAILED tests/test_worker_questions_review.py::test_device_cookie_never_falls_back_to_owner_on_question_routes
+FAILED tests/test_worker_questions_review.py::test_actual_text_ports_use_one_owned_loopback_request[chat_completions-chat-owned-c03]
+FAILED tests/test_worker_questions_review.py::test_actual_text_ports_use_one_owned_loopback_request[pi_sdk-pi-owned-c03]
+FAILED tests/test_worker_questions_review.py::test_actual_text_ports_use_one_owned_loopback_request[pi_sdk-pi-owned-503]
+9 failed, 2 passed, 1 warning in 11.08s

@@ -55,6 +55,7 @@ import {
   WorkerDispatchRunFacts,
   workerDispatchRunFacts,
 } from './WorkerDispatchRunFacts'
+import { QuestionRunFacts, questionRunFacts } from './QuestionRunFacts'
 import {
   activeStatuses,
   errorText,
@@ -195,6 +196,7 @@ export function RunWorkspace({
         piToolRunFacts(next)
         if (next.run.context.mode === 'bounded-workers-v1')
           workerDispatchRunFacts(next)
+        questionRunFacts(next)
         if (next.run.context.task_dependencies !== undefined)
           parseAnyDependencyGate(
             next.run.context.task_dependencies,
@@ -312,6 +314,7 @@ export function RunWorkspace({
   const coding = run.context.mode === 'coding-v1'
   const piTools = run.context.mode === 'pi-tools-v1'
   const workerDispatch = run.context.mode === 'bounded-workers-v1'
+  const questionWorker = run.context.mode === 'question-worker-v1'
   const controls = {
     pause: canControl('pause'),
     cancel: canControl('cancel'),
@@ -719,7 +722,9 @@ export function RunWorkspace({
         data-testid="run-workflow-binding"
       >
         <GitBranch size={16} />
-        {piTools ? (
+        {questionWorker ? (
+          <AppBadge tone="neutral">{t('可提问研究', 'Research with clarification')}</AppBadge>
+        ) : piTools ? (
           <AppBadge tone="neutral">
             {t('Pi只读工具研究', 'Pi tool research')}
           </AppBadge>
@@ -752,6 +757,16 @@ export function RunWorkspace({
           </span>
         )}
       </div>
+      {questionWorker && (
+        <details className="wb-disclosure" open>
+          <summary>{t('问题来源与结果账本', 'Question source and result ledger')}</summary>
+          <QuestionRunFacts
+            detail={detail} t={t}
+            onCall={(id) => { setCallId(id); setTab('calls') }}
+            onArtifact={(id) => { setArtifactId(id); setTab('artifacts') }}
+          />
+        </details>
+      )}
       {piTools && (
         <details className="wb-disclosure">
           <summary>
@@ -860,7 +875,7 @@ export function RunWorkspace({
           )}
         </p>
       )}
-      {(run.source_run_id || detail.retry_runs.length > 0) && (
+      {!questionWorker && (run.source_run_id || detail.retry_runs.length > 0) && (
         <div className="wb-lineage">
           <GitBranch size={15} />
           {run.source_run_id && (
@@ -876,7 +891,7 @@ export function RunWorkspace({
           ))}
         </div>
       )}
-      {!workerDispatch && (
+      {!workerDispatch && !questionWorker && (
         <section
           className="wb-workflow"
           aria-label={t('Agent 工作阶段', 'Agent work stages')}

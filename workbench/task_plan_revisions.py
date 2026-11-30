@@ -308,6 +308,8 @@ class TaskPlanRevisionService(TaskPlanService):
             require_no_lock(db, task_id)
             from .bounded_workers import require_no_lock as require_worker_no_lock
             require_worker_no_lock(db, task_id)
+            from .worker_questions import require_no_lock as require_question_no_lock
+            require_question_no_lock(db, task_id)
             candidate = self.candidate(db, task_id, body)
             if candidate["impact"]["blockers"]:
                 raise TaskPlanError(

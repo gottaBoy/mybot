@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-11-30T17:11:09.473Z",
+  "status": "passed",
+  "checks": 18,
+  "geometry": 48,
+  "pngs": 54,
+  "modelRequests": 10,
+  "runs": 10,
+  "calls": 10,
+  "reports": 5,
+  "originalSourceLedgerUnchanged": true,
+  "productSourcesVerified": 160,
+  "verifierSourcesVerified": 2,
+  "buildFilesVerified": 561,
+  "buildIndexHash": "8cadd9399f60986b8479bf50d724bf2f5baa6768b42898961e940185c0851d6b",
+  "allPngHashesAndViewportDimensionsVerified": true,
+  "externalHttp": 0,
+  "unexpectedBrowserErrors": 0,
+  "ownedChildGroupsExited": true,
+  "occupiedPortGuardPassed": true
+}

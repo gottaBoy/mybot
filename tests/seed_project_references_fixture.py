@@ -52,6 +52,7 @@ def seed(directory: str):
                 "task_plan_versions", "task_plan_memberships", "task_plan_revision_operations",
                 "task_plan_nested_roots", "plan_suggestion_jobs", "pi_tool_jobs",
                 "worker_dispatch_jobs", "worker_dispatch_attempts",
+                "question_run_jobs", "worker_questions", "worker_question_dismissals",
             }
             if tables != required:
                 raise ValueError("The fixture schema does not match the expected workbench")

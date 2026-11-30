@@ -39,7 +39,7 @@ export type Run = {
   created_at: string
   run_kind?: 'execution' | 'plan_suggestion'
   error?: string
-  source_run_id?: string
+  source_run_id?: string | null
 }
 export type Backend = {
   id: string
@@ -95,6 +95,7 @@ export type Bootstrap = {
     task_plan_suggestions?: boolean
     execution_contract_v1?: boolean
     worker_dispatch_v1?: boolean
+    worker_questions_v1?: boolean
   }
 }
 export type Snapshot = {
@@ -149,6 +150,7 @@ export type RunDetail = {
       models?: Record<string, unknown>
       plan_suggestion?: unknown
       worker_dispatch?: unknown
+      question_run?: unknown
     }
   }
   task: Task
@@ -177,6 +179,7 @@ export type RunDetail = {
   retry_runs: Run[]
   execution?: unknown
   worker_dispatch?: unknown
+  question_run?: unknown
   harness: {
     stages: Array<{
       key: string

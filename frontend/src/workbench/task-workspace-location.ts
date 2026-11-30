@@ -10,6 +10,8 @@ export type TaskWorkspaceLocation = {
   suggestionRequestId?: string
   piToolRequestId?: string
   workerDispatchRequestId?: string
+  questionRequestId?: string
+  questionDismissRequestId?: string
   error?:
     | 'tab_invalid'
     | 'run_invalid'
@@ -18,6 +20,7 @@ export type TaskWorkspaceLocation = {
     | 'plan_invalid'
     | 'pi_tool_invalid'
     | 'worker_dispatch_invalid'
+    | 'question_invalid'
 }
 export type TaskWorkspaceDestination = {
   tab?: TaskWorkspaceTab
@@ -28,6 +31,8 @@ export type TaskWorkspaceDestination = {
   suggestionRequestId?: string
   piToolRequestId?: string
   workerDispatchRequestId?: string
+  questionRequestId?: string
+  questionDismissRequestId?: string
 }
 
 export function taskWorkspaceHref(
@@ -41,6 +46,8 @@ export function taskWorkspaceHref(
     destination.suggestionRequestId,
     destination.piToolRequestId,
     destination.workerDispatchRequestId,
+    destination.questionRequestId,
+    destination.questionDismissRequestId,
   ].filter((value) => value !== undefined)
   if (
     requests.length > 1 ||
@@ -98,6 +105,13 @@ export function taskWorkspaceHref(
     params.set('taskPiToolRequest', destination.piToolRequestId)
   if (destination.workerDispatchRequestId !== undefined)
     params.set('taskWorkerDispatchRequest', destination.workerDispatchRequestId)
+  if (destination.questionRequestId !== undefined)
+    params.set('taskQuestionRequest', destination.questionRequestId)
+  if (destination.questionDismissRequestId !== undefined)
+    params.set(
+      'taskQuestionDismissRequest',
+      destination.questionDismissRequestId,
+    )
   return `#task/${encodeURIComponent(taskId)}${params.size ? `?${params}` : ''}`
 }
 
@@ -237,6 +251,29 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
         piTools[0] !== undefined))
   )
     return { tab: selectedTab, error: 'worker_dispatch_invalid' }
+  let questionRequests: string[]
+  let dismissRequests: string[]
+  try {
+    questionRequests = values('taskQuestionRequest')
+    dismissRequests = values('taskQuestionDismissRequest')
+  } catch {
+    return { tab: selectedTab, error: 'question_invalid' }
+  }
+  const questionMarkers = [...questionRequests, ...dismissRequests]
+  if (
+    questionMarkers.length > 1 ||
+    questionMarkers.some((value) => !/^[A-Za-z0-9_-]{8,100}$/.test(value)) ||
+    (questionMarkers.length > 0 &&
+      [
+        pendingRequestId,
+        coding[0],
+        plans[0],
+        suggestions[0],
+        piTools[0],
+        workerDispatch[0],
+      ].some((value) => value !== undefined))
+  )
+    return { tab: selectedTab, error: 'question_invalid' }
   return {
     tab: selectedTab,
     ...(runId === undefined ? {} : { runId }),
@@ -250,5 +287,11 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
     ...(workerDispatch[0] === undefined
       ? {}
       : { workerDispatchRequestId: workerDispatch[0] }),
+    ...(questionRequests[0] === undefined
+      ? {}
+      : { questionRequestId: questionRequests[0] }),
+    ...(dismissRequests[0] === undefined
+      ? {}
+      : { questionDismissRequestId: dismissRequests[0] }),
   }
 }

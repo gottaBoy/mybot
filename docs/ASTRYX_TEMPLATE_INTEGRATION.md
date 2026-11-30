@@ -3,6 +3,16 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-11-30 C03采用增量：沿form-wizard/work-item-detail/ai-chat同一Task树新增lazy
+研究/回答/放弃Dialog、持久问题面板和Run来源/结果账本；复用AppDialog/Input/TextArea/
+Select/Number/Checkbox/Button/Badge/DraftGuard/语义Token，无新vendor组件/模板/主题分支。
+前端2978/103文件/tsc/build，最终18生产检查/48几何/54PNG，Neutral/Zira/Gothic
+双mode/英文1440/中文390，主8GET-only/原行不变见
+[最终证据](../frontend/evidence/worker-questions-2026-11-30/README.md)。
+app244.27/gzip75.83、初始CSS39.89/7.50、lazyQuestion16.50/6.42、Dismiss6.71/2.92kB，
+旧chunk提醒保留。新mode严格null/精确source来源，旧Run合同保留；
+技术验收不等于真机/付费模型效果/用户视觉接受，119项与模板计数不变。
+
 2026-11-30 C02采用增量：沿form-wizard/work-item-detail在同一Task增加lazy双worker
 确认与原ID恢复，Run展示真实Dispatch/Call/报告；复用AppDialog/Input/Select/Number/
 Checkbox/Button/Badge/DraftGuard和同一Token，不新增模板、vendor组件或主题分支。

@@ -13,6 +13,7 @@ import type { RunDetail } from './api'
 import { statusText, statusTone, type Copy } from './state'
 import { runStageTitle } from './run-stages'
 import { workerDispatchRunFacts } from './WorkerDispatchRunFacts'
+import { questionRunFacts } from './QuestionRunFacts'
 
 export function RunGraph({
   detail,
@@ -34,6 +35,65 @@ export function RunGraph({
         )?.key) ?? detail.harness.stages[0]?.key,
   )
   const [zoom, setZoom] = useState(100)
+  if (detail.run.context.mode === 'question-worker-v1') {
+    const { candidate, projection } = questionRunFacts(detail)!
+    return (
+      <section
+        className="wb-graph-editor"
+        aria-label={t('研究 Worker 记录', 'Research worker records')}
+        data-testid="question-worker-graph"
+      >
+        <header className="wb-graph-tools">
+          <div className="wb-inline">
+            <GitBranch size={16} />
+            <strong>{t('可提问研究', 'Research with clarification')}</strong>
+            <AppBadge>
+              {t('单次只读 Worker', 'Single read-only worker')}
+            </AppBadge>
+          </div>
+        </header>
+        <article className="wb-agent">
+          <div className="wb-agent-body">
+            <div className="wb-agent-meta">
+              <strong>{candidate.config.title}</strong>
+              <AppBadge tone={statusTone(detail.run.status)}>
+                {statusText(detail.run.status, t)}
+              </AppBadge>
+            </div>
+            <p>{candidate.config.objective}</p>
+            <small className="wb-muted">{candidate.snapshot.model.id}</small>
+            {projection.result?.type === 'question' && (
+              <p>
+                {t(
+                  '产生了问题；等待是持久记录，没有活进程。',
+                  'A question was recorded; waiting is persisted with no live process.',
+                )}
+              </p>
+            )}
+            <div className="wb-inline">
+              {projection.call_id && (
+                <AppButton
+                  label={t('查看调用', 'View call')}
+                  tone="ghost"
+                  onClick={onCalls}
+                />
+              )}
+              {projection.result?.type === 'report' && (
+                <AppButton
+                  label={t('查看报告', 'View report')}
+                  tone="ghost"
+                  onClick={() => {
+                    if (projection.result?.type === 'report')
+                      onArtifact(projection.result.artifact_id)
+                  }}
+                />
+              )}
+            </div>
+          </div>
+        </article>
+      </section>
+    )
+  }
   if (detail.run.context.mode === 'bounded-workers-v1') {
     const { candidate, dispatch } = workerDispatchRunFacts(detail)
     return (
@@ -47,7 +107,10 @@ export function RunGraph({
             <GitBranch size={16} />
             <strong>{t('Worker 派发', 'Worker dispatch')}</strong>
             <AppBadge>
-              {t('两个独立 Worker · 只读', 'Two independent workers · Read only')}
+              {t(
+                '两个独立 Worker · 只读',
+                'Two independent workers · Read only',
+              )}
             </AppBadge>
           </div>
         </header>

@@ -79,6 +79,71 @@ def rows(store, table):
         return [dict(row) for row in db.execute(f'SELECT * FROM "{table}" ORDER BY rowid')]
 
 
+def insert_pending_question_lock(store, task_id):
+    source_request = "question-source-lock"
+    source_run = uid()
+    source_agent = uid()
+    source_call = uid()
+    question_id = uid()
+    with store.transaction() as db:
+        at = now()
+        db.execute(
+            "INSERT INTO runs(id,task_id,request_id,status,config,context,run_kind,created_at)"
+            " VALUES(?,?,?,'succeeded',?,?, 'execution',?)",
+            (source_run, task_id, source_request, dump({}), dump({}), at),
+        )
+        db.execute(
+            "INSERT INTO agents(id,run_id,step_key,role,title,objective,model_id,status)"
+            " VALUES(?,?,?,'researcher','Question','Question','model','succeeded')",
+            (source_agent, source_run, "question-worker"),
+        )
+        db.execute(
+            "INSERT INTO calls(id,run_id,agent_id,model_id,attempt,status,requested_model,started_at,ended_at)"
+            " VALUES(?,?,?,?,1,'succeeded','model',?,?)",
+            (source_call, source_run, source_agent, "model", at, at),
+        )
+        db.execute(
+            "INSERT INTO question_run_jobs(request_id,task_id,stage,candidate_hash,input_hash,candidate,"
+            "state,run_id,created_at,agent_id,call_id,result)"
+            " VALUES(?,?,?,?,?,'{}','applied',?,?,?,?,?)",
+            (source_request, task_id, "initial", "0" * 64, "1" * 64, source_run,
+             at, source_agent, source_call, json.dumps({"type": "question", "question_id": question_id})),
+        )
+        db.execute(
+            "INSERT INTO worker_questions(id,task_id,question_hash,source_request_id,source_run_id,"
+            "source_agent_id,source_call_id,input_hash,model_id,question,reason,state,created_at)"
+            " VALUES(?,?,?,?,?,?,?,?,?,?,?,'pending',?)",
+            (question_id, task_id, "2" * 64, source_request, source_run, source_agent,
+             source_call, "1" * 64, "model", "Question", "Reason", at),
+        )
+    return question_id
+
+
+def test_pair_and_claim_only_block_c03_question_lock(device_case):
+    owner, companion, app, _, _, _, _, task = device_case
+    insert_pending_question_lock(app.state.store, task["id"])
+    blocked_pair = post(owner, "/api/devices/pairings", pair_body(task))
+    assert blocked_pair.status_code == 409
+    assert blocked_pair.json()["detail"]["code"] == "worker_question_pending"
+
+    # Pairing itself is allowed before a question appears; claim then observes the lock.
+    with app.state.store.transaction() as db:
+        db.execute("DELETE FROM worker_question_dismissals")
+        db.execute("DELETE FROM worker_questions")
+        db.execute("DELETE FROM question_run_jobs")
+        db.execute("DELETE FROM calls")
+        db.execute("DELETE FROM agents")
+        db.execute("DELETE FROM runs")
+    create_pair(owner, task, request_id="claim-question-pair")
+    insert_pending_question_lock(app.state.store, task["id"])
+    blocked_claim = post(
+        companion, "/api/device/claim",
+        claim_body(pairing_id="claim-question-pair", request_id="claim-question-request"),
+    )
+    assert blocked_claim.status_code == 409
+    assert blocked_claim.json()["detail"]["code"] == "worker_question_pending"
+
+
 def test_pair_receipt_exact_hash_no_secrets_and_default_migration_preserves_records(device_case):
     owner, companion, app, provider, settings, _, _, task = device_case
     store = app.state.store

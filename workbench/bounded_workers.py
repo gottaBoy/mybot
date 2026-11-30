@@ -370,7 +370,20 @@ def locked_job(db, task_id, own_request_id=None):
     return None
 
 
-def require_no_lock(db, task_id, own_request_id=None):
+def require_no_lock(db, task_id, own_request_id=None, own_question_request_id=None, own_question_id=None):
+    from .worker_questions import require_no_lock as require_question_no_lock
+    question_request = own_question_request_id or own_request_id
+    if question_request:
+        row = db.execute(
+            "SELECT stage,candidate FROM question_run_jobs WHERE request_id=?",
+            (question_request,),
+        ).fetchone()
+        if row is not None and row["stage"] == "answer":
+            try:
+                own_question_id = json.loads(row["candidate"])["snapshot"]["reply"]["question_id"]
+            except (TypeError, ValueError, KeyError):
+                raise WorkerDispatchError("worker_question_receipt_inconsistent")
+    require_question_no_lock(db, task_id, question_request, own_question_id)
     row = locked_job(db, task_id, own_request_id)
     if row is not None:
         raise WorkerDispatchError("worker_dispatch_prepared_or_unknown_pending")
@@ -679,6 +692,11 @@ class WorkerDispatchService:
 
     def build(self, db, task_id, config: WorkerDispatchConfig):
         task = self.task(db, task_id)
+        try:
+            from .worker_questions import WorkerQuestionError, require_no_lock as require_question_no_lock
+            require_question_no_lock(db, task_id)
+        except WorkerQuestionError as exc:
+            raise WorkerDispatchError(exc.code, exc.status) from exc
         try:
             require_dependencies(db, task_id)
         except TaskPlanError as exc:

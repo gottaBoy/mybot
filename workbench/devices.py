@@ -206,6 +206,11 @@ class DeviceService:
                 return prior
             if db.execute("SELECT 1 FROM tasks WHERE id=?", (body.task_id,)).fetchone() is None:
                 raise DeviceError("device_task_unavailable", 404)
+            from .worker_questions import WorkerQuestionError, require_no_lock as require_question_no_lock
+            try:
+                require_question_no_lock(db, body.task_id)
+            except WorkerQuestionError as exc:
+                raise DeviceError(getattr(exc, "code", str(exc))) from exc
             created = datetime.now(timezone.utc)
             db.execute(
                 "INSERT INTO device_pairings(id,task_id,label,secret_hash,created_at,expires_at)"
@@ -254,6 +259,11 @@ class DeviceService:
                 raise DeviceError("device_pairing_used")
             if pairing["expires_at"] <= now():
                 raise DeviceError("device_pairing_expired")
+            from .worker_questions import WorkerQuestionError, require_no_lock as require_question_no_lock
+            try:
+                require_question_no_lock(db, pairing["task_id"])
+            except WorkerQuestionError as exc:
+                raise DeviceError(getattr(exc, "code", str(exc))) from exc
             if db.execute("SELECT 1 FROM devices WHERE token_hash=?", (secret_hash(body.device_secret),)).fetchone():
                 raise DeviceError("device_claim_conflict")
             identifier, created = uid(), datetime.now(timezone.utc)
