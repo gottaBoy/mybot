@@ -68,6 +68,11 @@ commit: 67e7d0eba6427da4253c5d2339326317786c2b56
 
 ## 建议落地顺序
 
+2026-11-30（Asia/Singapore）采用结果：C01按
+[ADR-0040](decisions/ADR-0040-execution-ports-and-capabilities.md)完成现有执行模式的
+真实Port与有限能力准入，已本机启用；不是新增Orca Adapter或独立worker。
+后续从C02派发账本继续。20包目录当前剩19包，见当前审计。
+
 2026-11-29（America/Los_Angeles）复核：ADR-0039已交付并本机启用；
 原P0现列为已完成基础，不再重复排期。[当前待办审计](REMAINING_WORK_CURRENT.md)
 把后续建议对应到C01–C03等交付包，保留“研究建议”与“实际实现”的区别。
@@ -76,7 +81,7 @@ commit: 67e7d0eba6427da4253c5d2339326317786c2b56
 | 优先级 | 切片 | 可见验收 |
 | --- | --- | --- |
 | 已交付基础 | ADR-0039 Pi工具Run | 每POST独立Call；工具事件；unknown核对；人工审查报告 |
-| P1 | Harness/ModelPort合同 | 相同Task显式选适配器，控制和tool权限按实际支持准入 |
+| 已交付C01 | 现有Harness/ModelPort合同 | 真实执行走Port，控制和tool权限按实际支持准入；更多适配器另列 |
 | P1 | worker attempt与派发账本 | Run下可查看并行worker、输入快照、状态/错误、成果和回执 |
 | P1 | Agent提问/人工决定 | 跨刷新保留，回答绑定原question与候选，一次生效 |
 | P2 | 会话与执行主机所有权 | 断线不丢事实，游标补事件，同一会话无双写者 |

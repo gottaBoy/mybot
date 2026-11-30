@@ -37,6 +37,13 @@ and accept complete human choices only for current writable paths. Tests and
 read-only dependencies always use current records. Comparison is read-only;
 execution still needs a frozen candidate and new consent. No automatic merge,
 patch application or original-project write is implied.
+ADR-0040 centralizes existing execution through real Harness/Model ports and a
+pure finite capability contract. Only absent legacy mode/kind defaults; present
+unknown/malformed values fail closed. Preserve frozen Run/candidate/hash/receipts,
+including Pi's public snapshot/private durable-job model identity split. Controls
+need both supported capability and legal state; local cancel does not prove
+upstream termination or cost settlement. This is not independent worker dispatch,
+long-lived sessions, new tools or arbitrary DAG execution.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and

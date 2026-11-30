@@ -271,8 +271,11 @@ class ProviderRouter:
         self.pi = PiSdkProvider()
 
     async def complete(self, model: dict, messages: list[dict], max_tokens: int) -> dict:
-        if model.get("kind") == "codex_cli":
+        kind = model.get("kind", "chat_completions")
+        if kind == "codex_cli":
             return await self.codex.complete(model, messages, max_tokens)
-        if model.get("kind") == "pi_sdk":
+        if kind == "pi_sdk":
             return await self.pi.complete(model, messages, max_tokens)
-        return await self.chat.complete(model, messages, max_tokens)
+        if kind == "chat_completions":
+            return await self.chat.complete(model, messages, max_tokens)
+        raise ProviderError("unsupported_provider_kind")

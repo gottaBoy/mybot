@@ -230,7 +230,14 @@ def test_restart_marks_interrupted_requires_acknowledgement(fixture):
     config.pop("request_id")
     config.pop("context_hash")
     config.update(max_calls=4, parallel=2, minutes=10, max_output_tokens=1800)
-    run = store.create_run(task["id"], "restart-request", config, {"evidence": []})
+    project = store.get("projects", task["project_id"])
+    recorded_model = store.get("models", model["id"])
+    context = {
+        "text": "", "evidence": [], "notes": project["notes"],
+        "goal": task["goal"], "acceptance": task["acceptance"],
+        "models": {recorded_model["id"]: recorded_model}, "hash": model["context_hash"],
+    }
+    run = store.create_run(task["id"], "restart-request", config, context)
     store.claim()
     store.recover()
     assert store.get("runs", run["id"])["status"] == "interrupted"

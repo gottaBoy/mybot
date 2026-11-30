@@ -1,5 +1,30 @@
 # 下次从这里继续
 
+更新：2026-11-30（Asia/Singapore），用户“继续”后按ADR-0040交付C01。
+起点63cd7ad干净，三Orca worker分backend/frontend/verification，root整合与本机启用；
+[计划与结果](docs/CORE_EXECUTION_PORTS_PLAN_2026-11-30.md)、
+[最新ADR](docs/decisions/ADR-0040-execution-ports-and-capabilities.md)、
+[证据](frontend/evidence/execution-contracts-2026-11-30/README.md)。
+四现有Harness/三Provider走真实Port，冻结binding，能力/状态/unknown共同准入，
+新execution投影和bootstrap capability，保留旧候选/hash/回执及Pi公开snapshot/私有job分工。
+不代表独立worker、长期会话、额外工具或Orca产品后端接入。
+root审查补超时参数传递、非法mode类型、Provider兜底、actions权威和冻结模型校验；
+旧重启fixture补实际模型，Pi原错误码保持。后端214、root全量1770，app最后仅清unused
+import后最终61通过；前端全量2775、最后123定向/tsc、root最终build通过。
+生产8check/12geometry/2最终PNG，3style各双mode/1440与中文390；模型为fixture，
+HTTP/SQLite/Worker/实际测试真实，无付费效果认证。首次误标390桌面图/报告保留superseded，
+fixture补strictPort/启动失败与进程组清理，root确认4199/5179/5180关闭。
+
+主4180空闲988307经一致backup/Store副本/原行比对/优雅停止锁释放，同command/cwd/env
+启动3168126；5173原进程保持。原6Run合同和8GET-only桌面/390通过，浏览器后再逐原列
+原行一致：1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，原Workflow保留；
+prepared/模型测试表仍空，没有正式candidate/模型/测试/Run新增。私有备份
+`.runtime/backups/before-execution-contracts-20261130T030537Z/`700/文件600，不进Git；
+不导出原正文/截图/环境/摘要，旧PID操作脚本不可重跑，不热覆盖回退。
+20包目录C01已关闭，当前剩19包（7核心/8扩展/2真实验收/2暂缓），排除暂缓17；
+119/9/110仍为历史基线，不折算完成率。下一包C02持久worker派发需独立合同。
+本批提交push以实际Git回执为准。
+
 更新：2026-11-29（America/Los_Angeles），用户要求借鉴Orca并核对剩余待办。
 当前代码审计基线`3027da7`，见[当前剩余工作](docs/REMAINING_WORK_CURRENT.md)。
 保留119项历史编号/状态；只读逐行核对119唯一行与110索引完全一致，

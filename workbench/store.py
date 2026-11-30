@@ -20,6 +20,7 @@ from .saved_views import (
 )
 from .task_plans import dependency_state, require_dependencies, TaskPlanError
 from .task_plan_scope import current_scope, require_scope as require_task_plan_scope, require_run_scope
+from .execution_contracts import ExecutionContractError, recorded_mode, resolve_execution
 
 
 def now() -> str:
@@ -891,10 +892,13 @@ class Store:
         run = decode(db.execute("SELECT * FROM runs WHERE id=?", (identifier,)).fetchone())
         if run is None:
             raise KeyError(identifier)
-        if run["context"].get("mode") == "coding-v1":
+        execution = resolve_execution(run)
+        if execution.actions["resume"] == "unsupported" and execution.mode == "coding-v1":
             raise ValueError("coding_recovery_requires_new_attempt")
-        if run["context"].get("mode") == "pi-tools-v1":
+        if execution.actions["resume"] == "unsupported" and execution.mode == "pi-tools-v1":
             raise ValueError("pi_tools_recovery_unsupported")
+        if execution.actions["resume"] == "unsupported" and execution.mode == "plan-suggestion-v1":
+            raise ValueError("plan_suggestion_recovery_unsupported")
         facts = [
             [decode(row) for row in db.execute(f"SELECT * FROM {table} WHERE run_id=?", (identifier,))]
             for table in ("agents", "calls", "artifacts")
@@ -1237,13 +1241,16 @@ class Store:
                 return None
             try:
                 context = json.loads(row["context"])
-                if context.get("mode") == "pi-tools-v1":
+                run = decode(row)
+                mode = recorded_mode(context)
+                if mode == "pi-tools-v1":
                     from .pi_tool_runs import verify_current, require_no_lock, run_candidate
                     if db.execute("SELECT 1 FROM calls WHERE run_id=?", (row["id"],)).fetchone():
                         raise ValueError("pi_tools_restart_replay_forbidden")
                     require_no_lock(db, row["task_id"], row["request_id"])
-                    verify_current(db, row["task_id"], run_candidate(db, decode(row)))
-                if context.get("mode") == "plan-suggestion-v1":
+                    verify_current(db, row["task_id"], run_candidate(db, run))
+                execution = resolve_execution(run)
+                if execution.mode == "plan-suggestion-v1":
                     from .plan_suggestions import PlanSuggestionService
                     from .task_turns import TaskTurnService
                     TaskTurnService.require_mutexes(
@@ -1257,7 +1264,7 @@ class Store:
                 else:
                     dependencies = require_dependencies(db, row["task_id"])
                     require_run_scope(context, dependencies)
-            except (TaskPlanError, ValueError, TaskTurnError, PlanSuggestionError) as error:
+            except (TaskPlanError, ValueError, TaskTurnError, PlanSuggestionError, ExecutionContractError) as error:
                 code = error.code if hasattr(error, "code") else str(error)
                 db.execute("UPDATE runs SET status='failed',error=?,ended_at=? WHERE id=?",
                            (code, now(), row["id"]))
@@ -1307,13 +1314,17 @@ class Store:
     def start_call(self, run_id: str, agent: dict, model: dict) -> str:
         with self.transaction() as db:
             run = decode(db.execute("SELECT * FROM runs WHERE id=?", (run_id,)).fetchone())
-            if run["context"].get("mode") == "pi-tools-v1":
+            binding = resolve_execution(run).model(agent["model_id"])
+            supplied = {key: value for key, value in model.items() if key != "_timeout_seconds"}
+            if any(supplied.get(key) != binding.model.get(key) for key in (
+                "id", "kind", "endpoint", "model", "key_env", "workspace",
+            )):
+                raise ExecutionContractError("execution_model_invalid")
+            if binding.invocation == "native_tools":
                 from .pi_tool_runs import run_candidate, verify_current
                 candidate = run_candidate(db, run)
                 verify_current(db, run["task_id"], candidate)
-                if run["status"] != "running" or {
-                    key: value for key, value in model.items() if key != "_timeout_seconds"
-                } != candidate["model"]:
+                if run["status"] != "running" or supplied != candidate["model"]:
                     raise ValueError("pi_tools_call_identity_changed")
             if run["status"] == "cancel_requested":
                 raise ValueError("Cancellation requested")
@@ -1396,11 +1407,17 @@ class Store:
         row = db.execute("SELECT * FROM runs WHERE id=?", (identifier,)).fetchone()
         if not row:
             raise KeyError(identifier)
-        if json.loads(row["context"]).get("mode") == "coding-v1" and action != "cancel":
-            raise ValueError("coding_control_not_supported")
-        if json.loads(row["context"]).get("mode") == "pi-tools-v1" and action != "cancel":
-            raise ValueError("pi_tools_control_unsupported")
-        if json.loads(row["context"]).get("mode") == "pi-tools-v1":
+        execution = resolve_execution(decode(row))
+        capability = execution.actions.get(action)
+        if capability is None or capability == "unsupported":
+            if execution.mode == "coding-v1":
+                raise ValueError("coding_control_not_supported")
+            if execution.mode == "plan-suggestion-v1":
+                raise ValueError("plan_suggestion_control_unsupported")
+            if execution.mode == "pi-tools-v1":
+                raise ValueError("pi_tools_control_unsupported")
+            raise ValueError("execution_control_unsupported")
+        if execution.mode == "pi-tools-v1":
             from .pi_tool_runs import job_unknown
             job = db.execute("SELECT * FROM pi_tool_jobs WHERE run_id=?", (identifier,)).fetchone()
             if job is None or job_unknown(db, job):
@@ -1408,7 +1425,7 @@ class Store:
         if action == "resume":
             self._require_no_recovery_intent(db, identifier, own_intent_id)
             dependencies = self._require_no_task_turn(db, row["task_id"])
-            require_run_scope(json.loads(row["context"]), dependencies)
+            require_run_scope(decode(row)["context"], dependencies)
         src = row["status"]
         if action == "pause" and src in {"queued", "running"}:
             dst = "paused" if src == "queued" else "pause_requested"

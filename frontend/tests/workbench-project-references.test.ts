@@ -544,9 +544,9 @@ describe('project reference HTTP client', () => {
       }),
     )
     vi.stubGlobal('fetch', fetch)
-    await expect(fetchProjectReferences(request())).rejects.toBeInstanceOf(
-      SyntaxError,
-    )
+    await expect(fetchProjectReferences(request())).rejects.toMatchObject({
+      status: 401,
+    })
     expect(dispatchEvent).toHaveBeenCalledTimes(1)
     expect(dispatchEvent.mock.calls[0][0].type).toBe('mybot:unauthorized')
     expect(fetch).toHaveBeenCalledTimes(1)

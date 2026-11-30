@@ -31,6 +31,12 @@ import { ApiError, api, post, type Artifact, type RunDetail } from './api'
 import { resolveCallSelection } from './call-selection'
 import { recordedRunWorkflow } from './run-workflow'
 import {
+  recordedRunExecution,
+  runControlAllowed,
+  type RunControl,
+  type ExecutionProjection,
+} from './run-execution'
+import {
   parseCodingTest,
   recordedCodingCandidate,
   parseCodeCheckpoint,
@@ -76,6 +82,7 @@ export function RunWorkspace({
   embedded = false,
   expectedTaskId,
   initialTab = 'work',
+  executionContractRequired = false,
 }: {
   runId?: string
   t: Copy
@@ -84,6 +91,7 @@ export function RunWorkspace({
   embedded?: boolean
   expectedTaskId?: string
   initialTab?: 'work' | 'artifacts'
+  executionContractRequired?: boolean
 }) {
   const [detail, setDetail] = useState<RunDetail | null>(null)
   const [error, setError] = useState('')
@@ -100,11 +108,58 @@ export function RunWorkspace({
   const [recoveryOpen, setRecoveryOpen] = useState(false)
   const [recoveryUncertain, setRecoveryUncertain] = useState(false)
   const request = useRef<AbortController | null>(null)
+  const admission = useRef({
+    detail,
+    runId,
+    expectedTaskId,
+    blocked: true,
+    executionContractRequired,
+  })
+  admission.current = {
+    detail,
+    runId,
+    expectedTaskId,
+    blocked:
+      refreshing ||
+      !!busy ||
+      !!error ||
+      !detail ||
+      detail.run.id !== runId ||
+      (expectedTaskId !== undefined && detail.task.id !== expectedTaskId),
+    executionContractRequired,
+  }
+  let execution: ExecutionProjection | undefined
+  let executionError = ''
+  if (detail) {
+    try {
+      execution = recordedRunExecution(detail, executionContractRequired)
+    } catch (reason) {
+      executionError = reason instanceof Error ? reason.message : String(reason)
+      admission.current.blocked = true
+    }
+  }
+  const canControl = (control: RunControl, sourceId = runId) => {
+    const current = admission.current
+    return (
+      !!current.detail &&
+      !current.blocked &&
+      current.runId === sourceId &&
+      current.detail.run.id === sourceId &&
+      (current.expectedTaskId === undefined ||
+        current.detail.task.id === current.expectedTaskId) &&
+      runControlAllowed(
+        current.detail,
+        control,
+        current.executionContractRequired,
+      )
+    )
+  }
   const refresh = useCallback(async () => {
     if (!runId) return
     request.current?.abort()
     const controller = new AbortController()
     request.current = controller
+    admission.current.blocked = true
     setRefreshing(true)
     try {
       const next = await api<RunDetail>(`/runs/${encodeURIComponent(runId)}`, {
@@ -128,6 +183,7 @@ export function RunWorkspace({
         )
       }
       try {
+        recordedRunExecution(next, executionContractRequired)
         recordedRunWorkflow(next.run.context)
         if (next.run.context.artifacts !== undefined)
           parseArtifactSources(next.run.context.artifacts, next.task.id)
@@ -150,6 +206,8 @@ export function RunWorkspace({
       }
     } catch (reason) {
       if (!controller.signal.aborted) {
+        setConfirmCancel(false)
+        setConsent(false)
         if (
           reason instanceof ApiError &&
           [401, 403, 404].includes(reason.status)
@@ -160,7 +218,7 @@ export function RunWorkspace({
     } finally {
       if (!controller.signal.aborted) setRefreshing(false)
     }
-  }, [runId, expectedTaskId, locale])
+  }, [runId, expectedTaskId, locale, executionContractRequired])
   useEffect(() => {
     void refresh()
     return () => request.current?.abort()
@@ -172,18 +230,35 @@ export function RunWorkspace({
     }, 2500)
     return () => clearInterval(timer)
   }, [detail, refresh, refreshing, busy])
-  async function mutate(key: string, path: string, body: unknown) {
-    if (busy) return
+  async function mutate(
+    key: string,
+    path: string,
+    body: unknown,
+    sourceId: string,
+  ) {
+    if (
+      admission.current.blocked ||
+      admission.current.detail?.run.id !== sourceId ||
+      admission.current.runId !== sourceId ||
+      (['pause', 'cancel'].includes(key) &&
+        !canControl(key as RunControl, sourceId))
+    )
+      return
+    admission.current.blocked = true
     setBusy(key)
     setError('')
     try {
       await post(path, body)
+      if (admission.current.runId !== sourceId) return
       setConfirmCancel(false)
       await refresh()
     } catch (reason) {
+      if (admission.current.runId !== sourceId) return
+      if (reason instanceof ApiError && [401, 403, 404].includes(reason.status))
+        setDetail(null)
       setError(reason instanceof Error ? reason.message : String(reason))
     } finally {
-      setBusy('')
+      if (admission.current.runId === sourceId) setBusy('')
     }
   }
   const when = (value: string) =>
@@ -200,6 +275,7 @@ export function RunWorkspace({
   if (
     !runId ||
     !detail ||
+    !!executionError ||
     detail.run.id !== runId ||
     (expectedTaskId !== undefined && detail.task.id !== expectedTaskId)
   )
@@ -209,14 +285,14 @@ export function RunWorkspace({
         <h1>
           {!runId
             ? t('尚无运行可查看', 'No run to view')
-            : error || t('正在读取运行记录', 'Loading run')}
+            : error || executionError || t('正在读取运行记录', 'Loading run')}
         </h1>
         <div className="wb-inline">
           <AppButton
             label={t('返回工作台', 'Back to workbench')}
             href="#workbench"
           />
-          {runId && error && (
+          {runId && (error || executionError) && (
             <AppButton
               label={t('重新读取', 'Retry loading')}
               onClick={() => void refresh()}
@@ -229,6 +305,13 @@ export function RunWorkspace({
     detail
   const coding = run.context.mode === 'coding-v1'
   const piTools = run.context.mode === 'pi-tools-v1'
+  const controls = {
+    pause: canControl('pause'),
+    cancel: canControl('cancel'),
+    retry: canControl('retry'),
+    resume: canControl('resume') && !recoveryUncertain,
+    history: canControl('history'),
+  }
   const codingCandidate = recordedCodingCandidate(run.context, task.id)
   let codeCheckpoint: ReturnType<typeof parseCodeCheckpoint> | undefined
   let checkpointError = false
@@ -405,24 +488,39 @@ export function RunWorkspace({
           label={t('接受方案', 'Accept')}
           icon={<Check size={15} />}
           size="sm"
-          disabled={!!busy || artifact.decision === 'accepted'}
+          disabled={
+            admission.current.blocked || artifact.decision === 'accepted'
+          }
           busy={busy === 'accept'}
           onClick={() =>
-            void mutate('accept', `/artifacts/${artifact.id}/decision`, {
-              decision: 'accepted',
-            })
+            void mutate(
+              'accept',
+              `/artifacts/${artifact.id}/decision`,
+              {
+                decision: 'accepted',
+              },
+              run.id,
+            )
           }
         />
         <AppButton
           label={t('要求修改', 'Request changes')}
           icon={<Pencil size={15} />}
           size="sm"
-          disabled={!!busy || artifact.decision === 'changes_requested'}
+          disabled={
+            admission.current.blocked ||
+            artifact.decision === 'changes_requested'
+          }
           busy={busy === 'changes'}
           onClick={() =>
-            void mutate('changes', `/artifacts/${artifact.id}/decision`, {
-              decision: 'changes_requested',
-            })
+            void mutate(
+              'changes',
+              `/artifacts/${artifact.id}/decision`,
+              {
+                decision: 'changes_requested',
+              },
+              run.id,
+            )
           }
         />
         <AppButton
@@ -487,95 +585,120 @@ export function RunWorkspace({
             busy={refreshing}
             onClick={() => void refresh()}
           />
-          {!coding &&
-            !piTools &&
-            ['queued', 'running'].includes(run.status) && (
-              <AppButton
-                label={t('暂停', 'Pause')}
-                icon={<Pause size={16} />}
-                busy={busy === 'pause'}
-                disabled={!!busy}
-                onClick={() =>
-                  void mutate('pause', `/runs/${run.id}/pause`, {})
-                }
-              />
-            )}
-          {[
-            'queued',
-            'running',
-            'paused',
-            'interrupted',
-            'pause_requested',
-          ].includes(run.status) && (
+          {runControlAllowed(detail, 'pause', executionContractRequired) && (
+            <AppButton
+              label={t('暂停', 'Pause')}
+              icon={<Pause size={16} />}
+              busy={busy === 'pause'}
+              disabled={!controls.pause}
+              onClick={() =>
+                void mutate('pause', `/runs/${run.id}/pause`, {}, run.id)
+              }
+            />
+          )}
+          {runControlAllowed(detail, 'cancel', executionContractRequired) && (
             <AppButton
               label={t('取消', 'Cancel')}
               icon={<Square size={14} />}
-              disabled={!!busy}
+              disabled={!controls.cancel}
               onClick={() => {
+                if (!canControl('cancel', run.id)) return
                 setConsent(false)
                 setConfirmCancel(true)
               }}
             />
           )}
-          {!coding &&
-            !piTools &&
-            !['failed', 'paused', 'interrupted', 'canceled'].includes(
-              run.status,
-            ) && (
+          {runControlAllowed(detail, 'history', executionContractRequired) && (
+            <AppButton
+              label={t('恢复请求记录', 'Recovery request history')}
+              icon={<RotateCcw size={15} />}
+              disabled={!controls.history}
+              onClick={() => {
+                if (!canControl('history', run.id)) return
+                setRecoveryMode('retry')
+                setRecoveryOpen(true)
+              }}
+            />
+          )}
+          {runControlAllowed(detail, 'retry', executionContractRequired) && (
+            <>
               <AppButton
-                label={t('恢复请求记录', 'Recovery request history')}
+                label={
+                  recoveryUncertain
+                    ? t('核对恢复请求', 'Check recovery request')
+                    : t('重试与资源', 'Retry & resources')
+                }
                 icon={<RotateCcw size={15} />}
-                disabled={!!busy}
+                disabled={!controls.retry}
                 onClick={() => {
-                  setRecoveryMode('retry')
+                  if (!canControl('retry', run.id)) return
+                  if (!recoveryUncertain) setRecoveryMode('retry')
                   setRecoveryOpen(true)
                 }}
               />
-            )}
-          {!coding &&
-            !piTools &&
-            ['failed', 'paused', 'interrupted', 'canceled'].includes(
-              run.status,
-            ) && (
-              <>
-                <AppButton
-                  label={
-                    recoveryUncertain
-                      ? t('核对恢复请求', 'Check recovery request')
-                      : t('重试与资源', 'Retry & resources')
-                  }
-                  icon={<RotateCcw size={15} />}
-                  disabled={!!busy}
-                  onClick={() => {
-                    if (!recoveryUncertain) setRecoveryMode('retry')
-                    setRecoveryOpen(true)
-                  }}
-                />
-                {run.status === 'paused' &&
-                  !detail.retry_runs.length &&
-                  !recoveryUncertain && (
-                    <AppButton
-                      label={t('继续运行', 'Resume')}
-                      icon={<ArrowRight size={15} />}
-                      disabled={!!busy}
-                      onClick={() => {
-                        setRecoveryMode('resume')
-                        setRecoveryOpen(true)
-                      }}
-                    />
-                  )}
-                <AppButton
-                  label={t('旧版：重试与资源', 'Classic: retry & resources')}
-                  icon={<ExternalLink size={15} />}
-                  tone="ghost"
-                  href={`${legacyUrl}/#run/${run.id}`}
-                  target="_blank"
-                  rel="noreferrer"
-                />
-              </>
-            )}
+              {runControlAllowed(detail, 'resume', executionContractRequired) &&
+                !recoveryUncertain && (
+                  <AppButton
+                    label={t('继续运行', 'Resume')}
+                    icon={<ArrowRight size={15} />}
+                    disabled={!controls.resume}
+                    onClick={() => {
+                      if (!canControl('resume', run.id) || recoveryUncertain)
+                        return
+                      setRecoveryMode('resume')
+                      setRecoveryOpen(true)
+                    }}
+                  />
+                )}
+              <AppButton
+                label={t('旧版：重试与资源', 'Classic: retry & resources')}
+                icon={<ExternalLink size={15} />}
+                tone="ghost"
+                href={`${legacyUrl}/#run/${run.id}`}
+                target="_blank"
+                rel="noreferrer"
+                disabled={!controls.retry}
+              />
+            </>
+          )}
         </div>
       </div>
+      {execution && (
+        <details className="wb-disclosure" data-testid="run-execution">
+          <summary className="wb-wrap">
+            <code>
+              {execution.harness.id} v{execution.harness.version}
+            </code>
+            {' · '}
+            {execution.tool_scope === 'isolated_tests'
+              ? t('隔离测试', 'Isolated tests')
+              : execution.tool_scope === 'frozen_read_search'
+                ? t('冻结文件读取与搜索', 'Frozen file read & search')
+                : t('无工具', 'No tools')}
+          </summary>
+          <dl className="wb-details">
+            <dt>{t('已绑定模型', 'Recorded models')}</dt>
+            <dd>
+              {execution.models.map((model) => (
+                <div key={model.model_id}>
+                  <code className="wb-wrap">{model.model_id}</code>
+                  {' · '}
+                  {model.provider}
+                  {' · '}
+                  {model.invocation}
+                </div>
+              ))}
+            </dd>
+            <dt>{t('取消范围', 'Cancellation scope')}</dt>
+            <dd>
+              {t(
+                '仅请求本地停止；上游处理及费用可能仍未知。',
+                'Local stop request only; upstream processing and costs may remain unknown.',
+              )}
+            </dd>
+          </dl>
+        </details>
+      )}
       <div
         className="wb-run-workflow-binding"
         data-testid="run-workflow-binding"
@@ -1128,66 +1251,73 @@ export function RunWorkspace({
           )}
         </AppDialog>
       )}
-      {!coding && !piTools && recoveryMode && (
-        <Suspense fallback={null}>
-          <RunRecovery
-            key={`${run.id}-${recoveryMode}`}
-            source={detail}
-            mode={recoveryMode}
-            open={recoveryOpen}
-            t={t}
-            legacyUrl={legacyUrl}
-            onUncertain={() => setRecoveryUncertain(true)}
-            onClose={() => {
-              setRecoveryOpen(false)
-              if (!recoveryUncertain) setRecoveryMode(null)
-            }}
-            onComplete={async (id) => {
-              setRecoveryOpen(false)
-              setRecoveryMode(null)
-              setRecoveryUncertain(false)
-              if (id === run.id) await refresh()
-              else pushWorkbenchNavigation(`#run/${id}`)
-            }}
-          />
-        </Suspense>
-      )}
-      {confirmCancel && (
-        <AppDialog
-          title={t('取消当前运行', 'Cancel current run')}
-          closeLabel={t('关闭', 'Close')}
-          onClose={() => setConfirmCancel(false)}
-          busy={!!busy}
-        >
-          <div className="wb-form">
-            <p>
-              {t(
-                '将请求停止后续工作。已经完成的调用和成果保留；取消不能撤销 Provider 已处理的请求或费用。',
-                'Requests stopping further work. Completed calls and artifacts are retained. Cancellation cannot undo provider processing or charges.',
-              )}
-            </p>
-            <AppCheckbox
-              label={t('确认取消此运行', 'Confirm cancellation')}
-              value={consent}
-              onChange={setConsent}
+      {recoveryMode &&
+        (runControlAllowed(detail, 'history', executionContractRequired) ||
+          runControlAllowed(detail, 'retry', executionContractRequired)) &&
+        !error && (
+          <Suspense fallback={null}>
+            <RunRecovery
+              key={`${run.id}-${recoveryMode}`}
+              source={detail}
+              mode={recoveryMode}
+              open={recoveryOpen}
+              t={t}
+              legacyUrl={legacyUrl}
+              executionContractRequired={executionContractRequired}
+              controlsEnabled={!refreshing && !busy && !error}
+              onUncertain={() => setRecoveryUncertain(true)}
+              onClose={() => {
+                setRecoveryOpen(false)
+                if (!recoveryUncertain) setRecoveryMode(null)
+              }}
+              onComplete={async (id) => {
+                setRecoveryOpen(false)
+                setRecoveryMode(null)
+                setRecoveryUncertain(false)
+                if (id === run.id) await refresh()
+                else pushWorkbenchNavigation(`#run/${id}`)
+              }}
             />
-            {error && (
-              <p className="wb-error" role="alert">
-                {error}
+          </Suspense>
+        )}
+      {confirmCancel &&
+        runControlAllowed(detail, 'cancel', executionContractRequired) && (
+          <AppDialog
+            title={t('取消当前运行', 'Cancel current run')}
+            closeLabel={t('关闭', 'Close')}
+            onClose={() => setConfirmCancel(false)}
+            busy={!!busy}
+          >
+            <div className="wb-form">
+              <p>
+                {t(
+                  '将请求停止后续工作。已经完成的调用和成果保留；取消不能撤销 Provider 已处理的请求或费用。',
+                  'Requests stopping further work. Completed calls and artifacts are retained. Cancellation cannot undo provider processing or charges.',
+                )}
               </p>
-            )}
-            <AppButton
-              label={t('确认取消', 'Confirm cancellation')}
-              tone="destructive"
-              disabled={!consent}
-              busy={busy === 'cancel'}
-              onClick={() =>
-                void mutate('cancel', `/runs/${run.id}/cancel`, {})
-              }
-            />
-          </div>
-        </AppDialog>
-      )}
+              <AppCheckbox
+                label={t('确认取消此运行', 'Confirm cancellation')}
+                value={consent}
+                onChange={setConsent}
+              />
+              {error && (
+                <p className="wb-error" role="alert">
+                  {error}
+                </p>
+              )}
+              <AppButton
+                label={t('确认取消', 'Confirm cancellation')}
+                tone="destructive"
+                disabled={!consent || !controls.cancel}
+                busy={busy === 'cancel'}
+                onClick={() =>
+                  consent &&
+                  void mutate('cancel', `/runs/${run.id}/cancel`, {}, run.id)
+                }
+              />
+            </div>
+          </AppDialog>
+        )}
     </>
   )
 }

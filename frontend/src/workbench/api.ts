@@ -93,6 +93,7 @@ export type Bootstrap = {
     task_plan_revisions?: boolean
     nested_task_plans?: boolean
     task_plan_suggestions?: boolean
+    execution_contract_v1?: boolean
   }
 }
 export type Snapshot = {
@@ -130,7 +131,7 @@ export type Artifact = {
 }
 export type RunDetail = {
   run: Run & {
-    config: { max_calls: number }
+    config: { max_calls: number; [key: string]: unknown }
     context: {
       mode?: string
       coding?: unknown
@@ -141,6 +142,8 @@ export type RunDetail = {
       evidence: Array<{ path: string; bytes: number }>
       workflow?: WorkflowSnapshot
       artifacts?: ArtifactSource[]
+      models?: Record<string, unknown>
+      plan_suggestion?: unknown
     }
   }
   task: Task
@@ -166,6 +169,7 @@ export type RunDetail = {
     payload: Record<string, unknown>
   }>
   retry_runs: Run[]
+  execution?: unknown
   harness: {
     stages: Array<{
       key: string
@@ -231,20 +235,28 @@ export async function api<T>(
   // Authentication cleanup must not depend on a proxy returning valid JSON.
   if (response.status === 401)
     window.dispatchEvent(new Event('mybot:unauthorized'))
-  const body = await response.json()
+  let body
+  try {
+    body = await response.json()
+  } catch (reason) {
+    if (!response.ok)
+      throw new ApiError(response.status, `HTTP ${response.status}`)
+    throw reason
+  }
   if (!response.ok) {
-    const detail = Array.isArray(body.detail)
-      ? body.detail
+    const errorBody = body && typeof body === 'object' ? body : {}
+    const detail = Array.isArray(errorBody.detail)
+      ? errorBody.detail
           .map(
             (item: { loc?: string[]; msg: string }) =>
               `${item.loc?.slice(1).join('.')}: ${item.msg}`,
           )
           .join('; ')
-      : body.detail
+      : errorBody.detail
     throw new ApiError(
       response.status,
       String(detail || `HTTP ${response.status}`),
-      body.detail,
+      errorBody.detail,
     )
   }
   return body as T

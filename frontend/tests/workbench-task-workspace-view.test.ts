@@ -719,6 +719,21 @@ describe('Task workspace composition', () => {
     },
   )
 
+  it.each([undefined, false, true])(
+    'passes only explicit execution contract capability to the shared Run workspace: %j',
+    (execution_contract_v1) => {
+      mocks.location = { tab: 'work' }
+      render({
+        data: {
+          ...data,
+          capabilities: { ...data.capabilities, execution_contract_v1 },
+        },
+      })
+      expect(mocks.runs[0].executionContractRequired).toBe(
+        execution_contract_v1 === true,
+      )
+    },
+  )
   it('keeps the retained embedded execution inert during task refresh', () => {
     mocks.location = { tab: 'work' }
     mocks.read = { ...mocks.read, busy: true }

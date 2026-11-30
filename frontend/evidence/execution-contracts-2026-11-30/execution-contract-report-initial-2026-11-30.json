@@ -1,0 +1,114 @@
+{
+  "fixture": true,
+  "generatedAt": "2026-11-30T02:16:37.586Z",
+  "superseded": true,
+  "supersededReason": "Initial browser pass before strict process-group cleanup and the complete 12-sample geometry matrix; desktop filename contained a 390px capture.",
+  "runtime": "Application HTTP, SQLite, worker, coding test runner and browser are real; provider text/native responses are deterministic model fixtures.",
+  "checks": [
+    "research run and exact local-superagent projection",
+    "coding run proves fail-fix-pass and isolated_tests scope",
+    "suggestion run is cancel-only in the same Task-independent tree",
+    "Pi run uses native_tools projection and frozen_read_search scope",
+    "research pause is exposed as a boundary control",
+    "malformed required projection clears execution details and controls",
+    "three styles, both modes, reduced motion and no overlap",
+    "fixture protocol and source hash report collected"
+  ],
+  "modes": [
+    {
+      "id": "21e606188cf24c4bbb46f832909f6eaf",
+      "harness": "local-superagent",
+      "scope": "No tools",
+      "taskId": "ec002d1ab5404bba9868f134f0ce1b8b"
+    },
+    {
+      "id": "183d5db008614427995f08ca04185866",
+      "harness": "isolated-coding",
+      "scope": "Isolated tests",
+      "taskId": "7d129a4b73ba43979147d14a284f738b"
+    },
+    {
+      "id": "4bfab7362d1d4d77afb5b9765e9d95c5",
+      "harness": "plan-suggestion-v1",
+      "scope": "No tools",
+      "taskId": "cc8a710b6c3e402c94102531217c5c05"
+    },
+    {
+      "id": "16dd75b14be944b1b20d0a86a0157f29",
+      "harness": "pi-tools-v1",
+      "scope": "Frozen file read & search",
+      "taskId": "c68b3c44c5684437be211f0625eedc65"
+    }
+  ],
+  "geometry": [
+    {
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "4px"
+    }
+  ],
+  "screenshots": [
+    "execution-contract-desktop.png",
+    "execution-contract-zh390.png"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "services": {
+    "backendPort": 4199,
+    "frontendPort": 5179,
+    "stopped": true
+  },
+  "fixtureStatus": {
+    "fixture": true,
+    "provider": "deterministic model fixture; no paid provider",
+    "complete_requests": 7,
+    "native_step_requests": 1,
+    "counts": {
+      "projects": 1,
+      "tasks": 5,
+      "models": 2,
+      "runs": 5,
+      "calls": 8,
+      "artifacts": 10,
+      "events": 87
+    },
+    "initial_hashes": {
+      "README.md": "187cd1c862efc270f497641526fc96c5aa430c25a9996f380139292206eddb24",
+      "calculator.py": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+      "test_calculator.py": "002dd854d7fec330638b607822f49aa49afc98393305f6160335f2cef10ed3fd"
+    },
+    "source_hashes": {
+      "README.md": "187cd1c862efc270f497641526fc96c5aa430c25a9996f380139292206eddb24",
+      "calculator.py": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+      "test_calculator.py": "002dd854d7fec330638b607822f49aa49afc98393305f6160335f2cef10ed3fd"
+    }
+  }
+}

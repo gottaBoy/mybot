@@ -47,10 +47,36 @@ describe('workbench API boundary', () => {
         .mockResolvedValue(new Response(body, { status: 401 }))
       vi.stubGlobal('window', { dispatchEvent })
       vi.stubGlobal('fetch', fetch)
-      await expect(api('/saved-views')).rejects.toBeInstanceOf(SyntaxError)
+      await expect(api('/saved-views')).rejects.toMatchObject({ status: 401 })
       expect(dispatchEvent).toHaveBeenCalledTimes(1)
       expect(dispatchEvent.mock.calls[0][0].type).toBe('mybot:unauthorized')
       expect(fetch).toHaveBeenCalledTimes(1)
+    },
+  )
+  it.each([401, 403, 404])(
+    'retains hard %s identity when the error body is not JSON',
+    async (status) => {
+      vi.stubGlobal('window', { dispatchEvent: vi.fn() })
+      vi.stubGlobal(
+        'fetch',
+        vi
+          .fn()
+          .mockResolvedValue(
+            new Response('<html>Unavailable</html>', { status }),
+          ),
+      )
+      await expect(api('/runs/exact-run')).rejects.toMatchObject({ status })
+    },
+  )
+  it.each([401, 403, 404])(
+    'retains hard %s for a null error envelope',
+    async (status) => {
+      vi.stubGlobal('window', { dispatchEvent: vi.fn() })
+      vi.stubGlobal(
+        'fetch',
+        vi.fn().mockResolvedValue(new Response('null', { status })),
+      )
+      await expect(api('/runs/exact-run')).rejects.toMatchObject({ status })
     },
   )
   it('exposes structured validation errors without treating the write as successful', async () => {

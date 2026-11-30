@@ -25,6 +25,7 @@ import {
   type RecoveryPreview,
 } from './recovery'
 import { admitTaskPlanScope } from './task-plan-scope'
+import { recordedRunExecution, runControlAllowed } from './run-execution'
 import {
   abandonRecoveryIntent,
   executeRecoveryIntent,
@@ -49,6 +50,7 @@ type RecoveryState = {
   preview: RecoveryPreview
   models: Bootstrap['models']
   ledger: RecoveryIntentLedger
+  executionRequired: boolean
 }
 type Props = {
   source: RunDetail
@@ -59,6 +61,8 @@ type Props = {
   onClose: () => void
   onUncertain: () => void
   onComplete: (id: string) => Promise<void>
+  executionContractRequired?: boolean
+  controlsEnabled?: boolean
 }
 
 export function RunRecovery({
@@ -70,6 +74,8 @@ export function RunRecovery({
   onClose,
   onUncertain,
   onComplete,
+  executionContractRequired = false,
+  controlsEnabled = true,
 }: Props) {
   const [state, setState] = useState<RecoveryState | null>(null)
   const [config, setConfig] = useState<RecoveryConfig | null>(null)
@@ -94,6 +100,43 @@ export function RunRecovery({
   const sourceId = source.run.id
   const operationMode = intent?.mode ?? mode
   const isResume = operationMode === 'resume'
+  const admission = useRef({
+    source,
+    controlsEnabled,
+    required: executionContractRequired,
+    state,
+  })
+  admission.current = {
+    source,
+    controlsEnabled,
+    required: executionContractRequired,
+    state,
+  }
+  function admitted(
+    control: 'retry' | 'resume' = operationMode,
+    next = admission.current.state,
+  ) {
+    const current = admission.current
+    return (
+      current.controlsEnabled &&
+      current.source.run.id === sourceId &&
+      !!next &&
+      next.detail.run.id === sourceId &&
+      next.detail.task.id === current.source.task.id &&
+      next.detail.project.id === current.source.project.id &&
+      runControlAllowed(current.source, control, current.required) &&
+      runControlAllowed(
+        next.detail,
+        control,
+        current.required || next.executionRequired,
+      )
+    )
+  }
+  function invalidate() {
+    admission.current.state = null
+    setState(null)
+    revokeReview()
+  }
 
   async function read(signal: AbortSignal): Promise<RecoveryState> {
     const [detail, preview, bootstrap, ledger] = await Promise.all([
@@ -102,10 +145,25 @@ export function RunRecovery({
       api<Bootstrap>('/bootstrap', { signal }),
       readRecoveryIntents(sourceId, signal),
     ])
-    if (detail.run.id !== sourceId || preview.source_run_id !== sourceId)
+    if (
+      detail?.run?.id !== sourceId ||
+      preview.source_run_id !== sourceId ||
+      detail.task?.id !== source.task.id ||
+      detail.project?.id !== source.project.id
+    )
       throw new Error(t('恢复来源不匹配', 'Recovery source does not match'))
+    const executionRequired =
+      executionContractRequired ||
+      bootstrap.capabilities.execution_contract_v1 === true
+    recordedRunExecution(detail, executionRequired)
     admitTaskPlanScope(preview, detail.task.id)
-    return { detail, preview, models: bootstrap.models, ledger }
+    return {
+      detail,
+      preview,
+      models: bootstrap.models,
+      ledger,
+      executionRequired,
+    }
   }
   function adopt(next: RecoveryState, receipt: RecoveryIntent | null) {
     const resume = (receipt?.mode ?? mode) === 'resume'
@@ -134,7 +192,8 @@ export function RunRecovery({
         adopt(next, next.ledger.unresolved ?? next.ledger.latest)
       })
       .catch((reason) => {
-        if (!controller.signal.aborted)
+        if (!controller.signal.aborted) {
+          invalidate()
           setError(
             reason instanceof ApiError && reason.status === 404
               ? t(
@@ -143,6 +202,7 @@ export function RunRecovery({
                 )
               : String(reason.message ?? reason),
           )
+        }
       })
       .finally(() => {
         if (!controller.signal.aborted) setBusy('')
@@ -226,7 +286,7 @@ export function RunRecovery({
     intent?.state === 'prepared' &&
     intent.snapshot_hash === state.preview.snapshot_hash &&
     recoveryReviewIsCurrent(reviewed, state.preview, config)
-  const blocked = !!busy || ambiguous || intentIsLocked(intent)
+  const blocked = !!busy || ambiguous || intentIsLocked(intent) || !admitted()
   const dirty = !!config && !!baseline && JSON.stringify(config) !== baseline
   navigationState.current = {
     dirty: open && dirty && !ambiguous,
@@ -294,6 +354,11 @@ export function RunRecovery({
     let mutationAttempted = false
     try {
       const next = await read(controller.signal)
+      if (controller.signal.aborted) return
+      if (!admitted(operationMode, next)) {
+        invalidate()
+        throw new Error('run_execution_recovery_unsupported')
+      }
       const pending = next.ledger.unresolved
       if (pending && pending.request_id !== intent?.request_id) {
         adopt(next, pending)
@@ -387,6 +452,8 @@ export function RunRecovery({
       setBaseline(JSON.stringify(confirmed))
       setReviewed(recoveryCandidateKey(next.preview, candidate))
     } catch (reason) {
+      if (controller.signal.aborted) return
+      if (!mutationAttempted) invalidate()
       setError(reason instanceof Error ? reason.message : String(reason))
       const rejected =
         reason instanceof ApiError &&
@@ -403,6 +470,7 @@ export function RunRecovery({
   async function submit() {
     if (
       !state ||
+      !admitted() ||
       !config ||
       blocked ||
       submitting.current ||
@@ -426,6 +494,7 @@ export function RunRecovery({
         acknowledged,
         controller.signal,
       )
+      if (controller.signal.aborted) return
       setIntent(receipt)
       revokeReview()
       if (receipt.state === 'applied' && receipt.target_run_id) {
@@ -464,6 +533,9 @@ export function RunRecovery({
         onUncertain()
       }
     } catch (reason) {
+      if (controller.signal.aborted) return
+      if (reason instanceof ApiError && [401, 403, 404].includes(reason.status))
+        invalidate()
       setConsent(false)
       setAcknowledged(false)
       const rejected =
@@ -491,6 +563,7 @@ export function RunRecovery({
     request.current = controller
     try {
       const next = await read(controller.signal)
+      if (controller.signal.aborted) return
       setState(next)
       const id = requestId
       let receipt: RecoveryIntent | null = null
@@ -499,6 +572,7 @@ export function RunRecovery({
       } catch (reason) {
         if (!(reason instanceof ApiError && reason.status === 404)) throw reason
       }
+      if (controller.signal.aborted) return
       if (!receipt) {
         setError(
           t(
@@ -516,13 +590,22 @@ export function RunRecovery({
         revokeReview()
       }
     } catch (reason) {
+      if (controller.signal.aborted) return
+      invalidate()
       setError(reason instanceof Error ? reason.message : String(reason))
     } finally {
       setBusy('')
     }
   }
   async function abandon() {
-    if (!intent || intent.state !== 'prepared' || busy || ambiguous) return
+    if (
+      !intent ||
+      intent.state !== 'prepared' ||
+      busy ||
+      ambiguous ||
+      !admitted()
+    )
+      return
     setBusy('abandon')
     setUncertainAction('abandon')
     revokeReview()
@@ -534,6 +617,7 @@ export function RunRecovery({
         intent.request_id,
         controller.signal,
       )
+      if (controller.signal.aborted) return
       setIntent(receipt)
       setUncertainAction(null)
       if (receipt.state !== 'abandoned') {
@@ -551,6 +635,7 @@ export function RunRecovery({
   function newCandidate() {
     if (
       !state ||
+      !admitted(mode) ||
       busy ||
       !intent ||
       !['applied', 'rejected', 'abandoned'].includes(intent.state) ||
@@ -711,7 +796,7 @@ export function RunRecovery({
                         '放弃已登记候选',
                         'Abandon registered candidate',
                       )}
-                      disabled={!!busy}
+                      disabled={!!busy || !admitted()}
                       busy={busy === 'abandon'}
                       onClick={() => void abandon()}
                     />
@@ -726,7 +811,7 @@ export function RunRecovery({
                           '准备新的恢复候选',
                           'Prepare a new recovery candidate',
                         )}
-                        disabled={!!busy}
+                        disabled={!!busy || !admitted(mode)}
                         onClick={newCandidate}
                       />
                     )}
@@ -930,7 +1015,7 @@ export function RunRecovery({
                     }
                     icon={<RefreshCw size={15} />}
                     busy={busy === 'review'}
-                    disabled={!!busy || !!problems.length}
+                    disabled={!!busy || !!problems.length || !admitted()}
                     onClick={() => void review()}
                   />
                   {currentReview && (
@@ -979,6 +1064,7 @@ export function RunRecovery({
                     busy={busy === 'submit'}
                     disabled={
                       !!busy ||
+                      !admitted() ||
                       !currentReview ||
                       !!problems.length ||
                       !consent ||

@@ -2,6 +2,32 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-11-30：C01统一执行合同与能力准入
+
+用户继续Orca借鉴核心路线，起点63cd7ad干净，三worker分别交backend/frontend/
+verification；root冻结ADR-0040、整合review、全量、生产证据核对和本机启用。
+四现有Harness/三Provider走真实Port；冻结model binding、有限actions/tool_scope、
+Store/API/同Run界面共同准入，unknown不绕旧锁。无候选/Run/receipt回填或新权限。
+review修复超时未传、非法mode TypeError、未知Provider兜底、动作与图标志不同源；
+保留Pi旧snapshot/privatejob分工及原错误码，旧重启测试补合法冻结模型资料。
+
+后端定向214，root全量1770，最后app只清unused import后相关61通过；
+前端全量2775，最后模型校验收紧123定向/tsc及root最终build通过。
+最终生产8check/12geometry/2PNG，三style各双mode和1440/中文390，原sourcehash保持，
+无pageerror/外部HTTP；本机8GET-only通过。首次390误标桌面图/报告保留superseded；
+fixture补启动失败清理/strictPort/进程组退出与端口关闭，root核实无测试服务残留。
+模型fixture，实际HTTP/SQLite/Worker/隔离测试/浏览器真实，不做付费质量认证。
+
+主988307经空闲/一致backup/Store副本/逐原行比对/优雅停止锁释放，同启动配置启用3168126；
+5173保持，原6Run投影和浏览器后再比原行一致，未新增正式Run/模型测试/候选或调用。
+私有备份before-execution-contracts-20261130T030537Z不进Git，不导出主正文/截图/摘要。
+C01关闭；20包目录剩19（7/8/2/2），排除暂缓17。下一C02持久派发另定合同。
+[交付](CORE_EXECUTION_PORTS_PLAN_2026-11-30.md)、
+[ADR](decisions/ADR-0040-execution-ports-and-capabilities.md)、
+[证据](../frontend/evidence/execution-contracts-2026-11-30/README.md)。提交push以Git回执为准。
+文档检查14份/286本地链接通过；119原行与110索引逐字一致，
+20包目录1完成/19剩余/17非暂缓，110原编号主映射仍无重漏；diffcheck通过。
+
 ## 2026-11-29：Orca借鉴与当前待办审计
 
 用户要求学习Orca并核对mybot剩余工作；起点`3027da7`且工作树干净。

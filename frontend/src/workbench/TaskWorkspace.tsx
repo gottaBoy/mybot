@@ -1522,6 +1522,9 @@ export function TaskWorkspace({
                   embedded
                   expectedTaskId={taskId}
                   initialTab={tab === 'review' ? 'artifacts' : 'work'}
+                  executionContractRequired={
+                    data.capabilities.execution_contract_v1 === true
+                  }
                 />
               </Suspense>
             </div>

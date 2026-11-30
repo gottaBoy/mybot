@@ -67,7 +67,7 @@ describe('Pi Run controls and report evidence', () => {
       ),
     ).toBe(false)
     expect(m.buttons.some((button) => button.label === 'Cancel')).toBe(
-      ['queued', 'running', 'interrupted'].includes(status),
+      ['queued', 'running'].includes(status),
     )
     expect(html).toContain('Pi tool research facts')
     expect(html).toContain('No artifact')

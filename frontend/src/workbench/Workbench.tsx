@@ -1023,6 +1023,9 @@ export function Workbench() {
                   t={t}
                   locale={locale}
                   legacyUrl={legacyUrl}
+                  executionContractRequired={
+                    data.capabilities.execution_contract_v1 === true
+                  }
                 />
               </Suspense>
             ) : route.page === 'project' && projectDetail.remote && !project ? (

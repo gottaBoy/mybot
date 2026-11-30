@@ -10,6 +10,10 @@ from .coding import CodingHarness, CODING_SYSTEM
 from .coding_runner import PythonTestRunner, CodingError
 from .plan_suggestions import PlanSuggestionHarness
 from .pi_tool_runs import PiToolRunHarness
+from .execution_contracts import (
+    MODE_PI, ExecutionContractError, recorded_mode, resolve_execution,
+)
+from .execution_ports import ModelPortRegistry, mode_ports
 
 
 SYSTEM = """你是研发工作台中的受限 AI。仅分析提供的目标与资料。
@@ -32,6 +36,11 @@ class Engine:
         self.plan_suggestions = PlanSuggestionHarness(store)
         pi_provider = getattr(self.provider, "pi_tools", None)
         self.pi_tools = PiToolRunHarness(store, pi_provider)
+        self.model_ports = ModelPortRegistry(self.provider, pi_provider)
+        self.harness_ports = mode_ports(
+            self.harness, self.coding, self.plan_suggestions, self.pi_tools,
+        )
+        self.pi_tools.model_port = self.model_ports.pi_native
 
     def start(self):
         self.store.recover()
@@ -74,7 +83,11 @@ class Engine:
     async def invoke(self, run: dict, agent: dict, prompt: str, system=SYSTEM) -> str:
         if agent["status"] == "succeeded" and agent["output"] is not None:
             return agent["output"]
-        model = run["context"]["models"][agent["model_id"]]
+        binding = resolve_execution(run).model(agent["model_id"])
+        port = self.model_ports.resolve(binding)
+        if binding.invocation != "text":
+            raise ExecutionContractError("execution_invocation_invalid")
+        model = dict(binding.model)
         timeout_seconds = run["config"].get("call_timeout_seconds")
         if timeout_seconds is not None:
             model = {**model, "_timeout_seconds": timeout_seconds}
@@ -88,9 +101,9 @@ class Engine:
                     else timeout_seconds
                 )
                 async with asyncio.timeout(deadline):
-                    result = await self.provider.complete(model, [
+                    result = await port.complete(binding, [
                         {"role": "system", "content": system}, {"role": "user", "content": prompt},
-                    ], run["config"]["max_output_tokens"])
+                    ], run["config"]["max_output_tokens"], model=model)
             except TimeoutError as exc:
                 raise ProviderError("call_timeout_outcome_unknown", detail={
                     "timeout_seconds": timeout_seconds,
@@ -125,25 +138,26 @@ class Engine:
 
     async def execute(self, run: dict):
         try:
+            mode = recorded_mode(run.get("context"))
+            # Pi's durable run_candidate check owns its historic full identity
+            # error before the shared public projection is evaluated.
+            execution = None if mode == MODE_PI else resolve_execution(run)
+            self.model_ports.set_pi_provider(self.pi_tools.provider)
+            harness = self.harness_ports.resolve(mode)
             async with asyncio.timeout(run["config"]["minutes"] * 60):
-                if run["context"].get("mode") == "coding-v1":
-                    await self.coding.execute(
-                        run, lambda agent, prompt: self.invoke(run, agent, prompt, CODING_SYSTEM),
-                        self.checkpoint,
-                    )
-                elif run["context"].get("mode") == "plan-suggestion-v1":
-                    await self.plan_suggestions.execute(
-                        run, lambda agent, prompt: self.invoke(run, agent, prompt, self.plan_suggestions.system),
-                        self.checkpoint,
-                    )
-                elif run["context"].get("mode") == "pi-tools-v1":
-                    await self.pi_tools.execute(run, self.checkpoint)
-                else:
-                    await self.harness.execute(
-                        run,
-                        lambda agent, prompt: self.invoke(run, agent, prompt),
-                        self.checkpoint,
-                    )
+                system = (
+                    CODING_SYSTEM if mode == "coding-v1"
+                    else self.plan_suggestions.system
+                    if mode == "plan-suggestion-v1"
+                    else SYSTEM
+                )
+                await harness.execute(
+                    run,
+                    lambda agent, prompt, selected_system=system:
+                    self.invoke(run, agent, prompt, selected_system),
+                    self.checkpoint,
+                    system=system,
+                )
                 self.store.finish_run(run["id"], "succeeded")
         except Paused:
             self.store.finish_run(run["id"], "paused")
@@ -156,7 +170,11 @@ class Engine:
         except Exception as exc:
             if isinstance(exc, BaseExceptionGroup):
                 nested = exc.exceptions[0]
-                code = nested.code if isinstance(nested, (ProviderError, CodingError)) else "research_failed"
+                code = nested.code if isinstance(
+                    nested, (ProviderError, CodingError, ExecutionContractError),
+                ) else "research_failed"
             else:
-                code = exc.code if isinstance(exc, (ProviderError, CodingError)) else str(exc) if isinstance(exc, ValueError) else "run_execution_error"
+                code = exc.code if isinstance(
+                    exc, (ProviderError, CodingError, ExecutionContractError),
+                ) else str(exc) if isinstance(exc, ValueError) else "run_execution_error"
             self.store.finish_run(run["id"], "failed", code)

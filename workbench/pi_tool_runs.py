@@ -21,6 +21,7 @@ from .store import decode, dump, now, uid
 from .task_plan_scope import current_scope, require_scope
 from .task_plans import require_dependencies
 from .task_turns import EXECUTION_MODEL_FIELDS, TaskTurnService
+from .execution_contracts import resolve_execution
 
 
 MODE = "pi-tools-v1"
@@ -446,6 +447,7 @@ class PiToolRunHarness:
 
     def __init__(self, store, provider):
         self.store, self.provider = store, provider
+        self.model_port = None
 
     @staticmethod
     def describe(run, agents, calls, artifacts, events):
@@ -477,11 +479,19 @@ class PiToolRunHarness:
         started = time.monotonic()
         try:
             provider = self.provider
-            if provider is None:
-                from .pi_tool_provider import PiToolStepProvider
-                provider = PiToolStepProvider()
             async with asyncio.timeout(run["config"]["call_timeout_seconds"]):
-                result = await provider.step(model, messages, run["config"]["max_output_tokens"])
+                if self.model_port is not None:
+                    binding = resolve_execution(run).model(approved_model["id"])
+                    result = await self.model_port.step(
+                        binding, messages, run["config"]["max_output_tokens"], model=model,
+                    )
+                else:
+                    if provider is None:
+                        from .pi_tool_provider import PiToolStepProvider
+                        provider = PiToolStepProvider()
+                    result = await provider.step(model, messages, run["config"]["max_output_tokens"])
+            # The native Pi step is a distinct invocation; it never falls back
+            # to the text completion adapter.
             validate_step(result, model)
             self.store.finish_call(
                 call_id, "failed" if result["truncated"] else "succeeded", result=result,

@@ -1,0 +1,215 @@
+{
+  "fixture": true,
+  "generatedAt": "2026-11-30T02:50:12.982Z",
+  "runtime": "Application HTTP, SQLite, worker, coding test runner and browser are real; provider text/native responses are deterministic model fixtures.",
+  "checks": [
+    "research run and exact local-superagent projection",
+    "coding run proves fail-fix-pass and isolated_tests scope",
+    "suggestion run is cancel-only in the same Task-independent tree",
+    "Pi run uses native_tools projection and frozen_read_search scope",
+    "research pause is exposed as a boundary control",
+    "malformed required projection clears execution details and controls",
+    "three styles, both modes, all viewports, reduced motion and no overlap",
+    "fixture protocol and source hash report collected"
+  ],
+  "modes": [
+    {
+      "id": "ddbfef4fe5ed4f46bc797e5c63d15d84",
+      "harness": "local-superagent",
+      "scope": "No tools",
+      "taskId": "92283eef32d5408e8f6bb218653d0f26"
+    },
+    {
+      "id": "41d5a3f1e0d642b3b4ee4e9888f4bfeb",
+      "harness": "isolated-coding",
+      "scope": "Isolated tests",
+      "taskId": "56e8ccdf4cef4c1eae1b02046c786b42"
+    },
+    {
+      "id": "3176fb32cc464a5a8ffc53deb7ab3ddc",
+      "harness": "plan-suggestion-v1",
+      "scope": "No tools",
+      "taskId": "4bae25ff332c4736859549102b031b11"
+    },
+    {
+      "id": "3683ff55ea174462b9fad4cd76e13255",
+      "harness": "pi-tools-v1",
+      "scope": "Frozen file read & search",
+      "taskId": "96b12824fa8e4e319956263ce7eba8e4"
+    }
+  ],
+  "geometry": [
+    {
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "neutral",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "outOfBounds": [],
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "neutral",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "neutral",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "outOfBounds": [],
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "zira",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "outOfBounds": [],
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "zira",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "zira",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "outOfBounds": [],
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "radius": "8px"
+    },
+    {
+      "style": "gothic",
+      "mode": "light",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "4px"
+    },
+    {
+      "style": "gothic",
+      "mode": "light",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "4px"
+    },
+    {
+      "style": "gothic",
+      "mode": "dark",
+      "width": 1440,
+      "viewport": 1440,
+      "document": 1440,
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "4px"
+    },
+    {
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "viewport": 390,
+      "document": 390,
+      "outOfBounds": [],
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "radius": "4px"
+    }
+  ],
+  "screenshots": [
+    "execution-contract-desktop.png",
+    "execution-contract-zh390.png"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "services": {
+    "backendPort": 4199,
+    "frontendPort": 5179,
+    "frontendMode": "production",
+    "stopped": true,
+    "backendClosed": true,
+    "frontendClosed": true,
+    "output": "/home/my/workspace/ainfra/mywork/mybot/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\n"
+  },
+  "fixtureStatus": {
+    "fixture": true,
+    "provider": "deterministic model fixture; no paid provider",
+    "complete_requests": 7,
+    "native_step_requests": 1,
+    "counts": {
+      "projects": 1,
+      "tasks": 5,
+      "models": 2,
+      "runs": 5,
+      "calls": 8,
+      "artifacts": 10,
+      "events": 87
+    },
+    "initial_hashes": {
+      "README.md": "187cd1c862efc270f497641526fc96c5aa430c25a9996f380139292206eddb24",
+      "calculator.py": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+      "test_calculator.py": "002dd854d7fec330638b607822f49aa49afc98393305f6160335f2cef10ed3fd"
+    },
+    "source_hashes": {
+      "README.md": "187cd1c862efc270f497641526fc96c5aa430c25a9996f380139292206eddb24",
+      "calculator.py": "e1a894022d1a082987b87adecb623438c9e386d86b2b621cff4a5fe7fdf7edc8",
+      "test_calculator.py": "002dd854d7fec330638b607822f49aa49afc98393305f6160335f2cef10ed3fd"
+    }
+  }
+}

@@ -20,7 +20,7 @@ from .config import Settings
 from .backend import BackendError
 from .backend_service import BackendService
 from .context import ContextError, snapshot, validate_directory
-from .coding import CodingConfig, CodingExecute, CodingPrepare, CodingService, CodingHarness
+from .coding import CodingConfig, CodingExecute, CodingPrepare, CodingService
 from .coding_runner import CodingError
 from .devices import (
     DEVICE_COOKIE, DEVICE_SECONDS, DeviceClaim, DeviceError, DeviceInput,
@@ -28,6 +28,7 @@ from .devices import (
 )
 from .device_execution import DeviceExecutionService, ExecutionGrantCreate, ExecutionGrantRevoke
 from .engine import Engine
+from .execution_contracts import ExecutionContractError, resolve_execution
 from .harness import LocalSuperagentHarness
 from .model_test_service import ModelTestService
 from .provider import ProviderRouter, key_available
@@ -253,6 +254,10 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     async def pi_tools_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
 
+    @app.exception_handler(ExecutionContractError)
+    async def execution_contract_error(request, exc):
+        return JSONResponse({"detail": {"code": exc.code}}, status_code=409)
+
     @app.exception_handler(TaskTurnError)
     async def task_turn_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
@@ -374,6 +379,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "task_plan_suggestions": True,
                                  "task_turn_discard": True,
                                  "task_artifact_references": True,
+                                 "execution_contract_v1": True,
                                  "workspace_counts": True,
                                  "workspace_search": True,
                                  "project_references": True,
@@ -1089,20 +1095,18 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     @app.get("/api/runs/{identifier}")
     async def run_detail(identifier: str):
         run = store.get("runs", identifier)
+        execution = resolve_execution(run)
         task = store.get("tasks", run["task_id"])
         agents = store.list("agents", identifier)
         calls = store.list("calls", identifier)
         artifacts = store.list("artifacts", identifier)
         events = store.events(identifier)
+        harness = engine.harness_ports.resolve(execution.mode)
         return {"run": run, "task": task, "project": store.get("projects", task["project_id"]),
                 "agents": agents, "calls": calls, "artifacts": artifacts, "events": events,
                 "retry_runs": store.retry_children(identifier),
-                "harness": (
-                    CodingHarness if run["context"].get("mode") == "coding-v1"
-                    else engine.pi_tools if run["context"].get("mode") == "pi-tools-v1"
-                    else engine.plan_suggestions if run["context"].get("mode") == "plan-suggestion-v1"
-                    else LocalSuperagentHarness
-                ).describe(run, agents, calls, artifacts, events)}
+                "execution": execution.projection(),
+                "harness": harness.describe(run, agents, calls, artifacts, events)}
 
     @app.get("/api/runs/{identifier}/events")
     async def run_events(identifier: str, after: int = 0):
