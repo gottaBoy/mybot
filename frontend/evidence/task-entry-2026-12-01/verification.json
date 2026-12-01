@@ -1,0 +1,202 @@
+{
+  "checks": [
+    "neutral/light/1440: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "neutral/light/390: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "neutral/dark/1440: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "neutral/dark/390: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "zira/light/1440: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "zira/light/390: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "zira/dark/1440: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "zira/dark/390: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "gothic/light/1440: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "gothic/light/390: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "gothic/dark/1440: visible list -> exact workspace -> pristine dialog -> keyboard focus",
+    "gothic/dark/390: visible list -> exact workspace -> pristine dialog -> keyboard focus"
+  ],
+  "samples": [
+    {
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "documentWidth": 1440,
+      "firstCommand": true,
+      "commandTop": 82,
+      "commandRight": 766.109375,
+      "background": "rgb(40, 91, 212)"
+    },
+    {
+      "style": "neutral",
+      "mode": "light",
+      "width": 390,
+      "documentWidth": 390,
+      "firstCommand": true,
+      "commandTop": 194.84375,
+      "commandRight": 260,
+      "background": "rgb(40, 91, 212)"
+    },
+    {
+      "style": "neutral",
+      "mode": "dark",
+      "width": 1440,
+      "documentWidth": 1440,
+      "firstCommand": true,
+      "commandTop": 82,
+      "commandRight": 766.109375,
+      "background": "rgb(154, 186, 255)"
+    },
+    {
+      "style": "neutral",
+      "mode": "dark",
+      "width": 390,
+      "documentWidth": 390,
+      "firstCommand": true,
+      "commandTop": 194.84375,
+      "commandRight": 260,
+      "background": "rgb(154, 186, 255)"
+    },
+    {
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "documentWidth": 1440,
+      "firstCommand": true,
+      "commandTop": 82,
+      "commandRight": 802.546875,
+      "background": "rgb(53, 104, 232)"
+    },
+    {
+      "style": "zira",
+      "mode": "light",
+      "width": 390,
+      "documentWidth": 390,
+      "firstCommand": true,
+      "commandTop": 194.84375,
+      "commandRight": 260,
+      "background": "rgb(53, 104, 232)"
+    },
+    {
+      "style": "zira",
+      "mode": "dark",
+      "width": 1440,
+      "documentWidth": 1440,
+      "firstCommand": true,
+      "commandTop": 82,
+      "commandRight": 802.546875,
+      "background": "rgb(91, 135, 245)"
+    },
+    {
+      "style": "zira",
+      "mode": "dark",
+      "width": 390,
+      "documentWidth": 390,
+      "firstCommand": true,
+      "commandTop": 194.84375,
+      "commandRight": 260,
+      "background": "rgb(91, 135, 245)"
+    },
+    {
+      "style": "gothic",
+      "mode": "light",
+      "width": 1440,
+      "documentWidth": 1440,
+      "firstCommand": true,
+      "commandTop": 82,
+      "commandRight": 784.859375,
+      "background": "rgb(232, 241, 246)"
+    },
+    {
+      "style": "gothic",
+      "mode": "light",
+      "width": 390,
+      "documentWidth": 390,
+      "firstCommand": true,
+      "commandTop": 196.34375,
+      "commandRight": 251.984375,
+      "background": "rgb(232, 241, 246)"
+    },
+    {
+      "style": "gothic",
+      "mode": "dark",
+      "width": 1440,
+      "documentWidth": 1440,
+      "firstCommand": true,
+      "commandTop": 82,
+      "commandRight": 784.859375,
+      "background": "rgb(232, 241, 246)"
+    },
+    {
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "documentWidth": 390,
+      "firstCommand": true,
+      "commandTop": 196.34375,
+      "commandRight": 251.984375,
+      "background": "rgb(232, 241, 246)"
+    }
+  ],
+  "writes": [],
+  "errors": [],
+  "external": [],
+  "passed": true,
+  "before": {
+    "frontend/dist/index.html": "31e0b5a31966ff7d03d305b72db4bd0de1153fc61da64684e5e45b04a51ca9f7",
+    "frontend/src/workbench/FocusedWorkbench.tsx": "10c28598b3d73f47e61519a3f4c60c31e9ac5b9603766d7676db271e9f578602",
+    "frontend/src/workbench/TaskInspector.tsx": "c5ba12e780b2de8f0ba0be3f633c8691121e418a2326f2d79ad4bd0a87f934ea",
+    "frontend/src/workbench/TaskWorkspace.tsx": "fe8e96da9e598f30e2aec3a7607f0b03b2905c4536d80294567ab5c776a6bd39",
+    "frontend/src/workbench/focused-workbench.css": "ad342cb7cca8387e09a15a19d04d1815e4270bdd33b7fb67f55e8883fb2df6bc"
+  },
+  "fixture": {
+    "fixture": true,
+    "runtime": "real FastAPI/SQLite/Engine/Worker; deterministic local model text",
+    "mode": "report-question",
+    "request_count": 0,
+    "requests": [],
+    "counts": {
+      "projects": 1,
+      "tasks": 1,
+      "models": 1,
+      "runs": 0,
+      "agents": 0,
+      "calls": 0,
+      "artifacts": 0,
+      "events": 3,
+      "question_dispatch_jobs": 0,
+      "question_dispatch_attempts": 0,
+      "dispatch_questions": 0,
+      "dispatch_question_dismissals": 0
+    },
+    "jobs": [],
+    "attempts": [],
+    "questions": [],
+    "dismissals": [],
+    "artifacts": [],
+    "action_gate": {
+      "path": null,
+      "started": false,
+      "released": true
+    },
+    "original_hashes": {
+      "alpha.md": "fb2ae01e26042b14474cca8693e8245c58b6279e3db4f6155fd5ccff0451faf3",
+      "beta.md": "e638d0b6213f3354cf85fbd05971f48eb1a23c31215eb951f0d9caa54f7a24fa",
+      "excluded.md": "6f2997d5dba53f91f16530ab3ea5fae90e3da6bb9ea1cdbe507133d5801b275c"
+    },
+    "current_hashes": {
+      "alpha.md": "fb2ae01e26042b14474cca8693e8245c58b6279e3db4f6155fd5ccff0451faf3",
+      "beta.md": "e638d0b6213f3354cf85fbd05971f48eb1a23c31215eb951f0d9caa54f7a24fa",
+      "excluded.md": "6f2997d5dba53f91f16530ab3ea5fae90e3da6bb9ea1cdbe507133d5801b275c"
+    }
+  },
+  "after": {
+    "frontend/dist/index.html": "31e0b5a31966ff7d03d305b72db4bd0de1153fc61da64684e5e45b04a51ca9f7",
+    "frontend/src/workbench/FocusedWorkbench.tsx": "10c28598b3d73f47e61519a3f4c60c31e9ac5b9603766d7676db271e9f578602",
+    "frontend/src/workbench/TaskInspector.tsx": "c5ba12e780b2de8f0ba0be3f633c8691121e418a2326f2d79ad4bd0a87f934ea",
+    "frontend/src/workbench/TaskWorkspace.tsx": "fe8e96da9e598f30e2aec3a7607f0b03b2905c4536d80294567ab5c776a6bd39",
+    "frontend/src/workbench/focused-workbench.css": "ad342cb7cca8387e09a15a19d04d1815e4270bdd33b7fb67f55e8883fb2df6bc"
+  },
+  "cleanup": {
+    "processExited": true,
+    "backendClosed": true,
+    "frontendClosed": true
+  }
+}

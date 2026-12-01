@@ -1,5 +1,20 @@
 # 下次从这里继续
 
+最新用户反馈：2026-12-01，“没看到有什么变化”。不要用功能/测试计数代替用户可见价值。
+实际核对4180/5173新cap均true，但默认列表未改、正式6旧Run保持，没有新协作组，
+所以先前“能力已接通”不等于完整研发工作流已可见。本批仅作入口整改，不算总目标完成：
+桌面/手机列表增加具名工作区链接，Inspector以Task工作区为主而非旧Run，
+Task将双Worker问答入口提升为首个主操作；旧schema/门禁/执行/资料确认不变，
+未advertise新cap时旧Arrange仍为主操作。保留列表选中/详情检查和历史Run独立。
+前端全量3111/108文件与build通过；新入口fixture12主题/模式/尺寸路径、24PNG，
+0model/0写入/0外部HTTP/0browsererror、源文件/hash不变且owned进程/4195/5195退出。
+首轮漏手机入口/runner清理ESRCH失败单独保留，新矩阵完整重跑；见
+`frontend/evidence/task-entry-2026-12-01/`。主8GET-only再次通过、原列原行仍不变，
+backend2692557/frontend1305022保持，无主服务重启/迁移/正式模型或候选。
+当前distindexSHA`31e0b5a31966ff7d03d305b72db4bd0de1153fc61da64684e5e45b04a51ca9f7`。
+下面ADR-0043原16流程/48几何等证据对应其原构建，不冒称本次重新执行整条模型链。
+19包/119历史口径保持；核心研发工作流、C04与用户视觉评审仍待，不能以新增按钮关闭。
+
 最新交付：2026-11-30（America/Los_Angeles），**双Worker问答整合已验收并本机启用**。
 [ADR-0043](docs/decisions/ADR-0043-question-dispatch-groups.md)、
 [交付记录](docs/CORE_QUESTION_DISPATCH_PLAN_2026-11-30.md)、

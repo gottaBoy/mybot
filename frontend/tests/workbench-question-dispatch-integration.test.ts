@@ -243,6 +243,23 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 describe('Task schema4 opt-in and independently read group controls', () => {
+  it('makes the admitted collaboration entry the first primary Task command without starting work', async () => {
+    render()
+    await settle()
+    const entry = button('Dispatch two workers with clarification')
+    expect(entry.tone).toBe('primary')
+    expect(m.buttons[0]).toBe(entry)
+    expect(button('Arrange execution').tone).toBe('secondary')
+    expect(m.dialog).toBeUndefined()
+    expect(props.onPrepare).not.toHaveBeenCalled()
+  })
+  it('retains the legacy primary command when question dispatch is not advertised', async () => {
+    props.data.capabilities.question_dispatch_v1 = undefined
+    render()
+    await settle()
+    expect(button('Dispatch two workers with clarification')).toBeUndefined()
+    expect(button('Arrange execution').tone).toBe('primary')
+  })
   it('requires explicit capability and opens the same Task lazy business dialog', async () => {
     props.data.capabilities.question_dispatch_v1 = undefined
     render()

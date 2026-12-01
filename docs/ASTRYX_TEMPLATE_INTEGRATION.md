@@ -3,6 +3,12 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-12-01用户反馈入口看不到变化，沿table-filter/work-item-detail同一业务树提升
+具名Task导航和真实协作主操作，仍用现有AppButton/语义Token，无新共享组件/vendor来源。
+原Task选中/Inspector/历史Run分开，未advertise新cap保留旧主操作，模型确认不变。
+前端3111/108文件/build、新入口12主题尺寸路径/24PNG及主8GET-only通过；
+这只是入口可达性修正，不是完整Workflow/团队交付或用户视觉接受。
+
 2026-11-30 C03采用增量：沿form-wizard/work-item-detail/ai-chat同一Task树新增lazy
 研究/回答/放弃Dialog、持久问题面板和Run来源/结果账本；复用AppDialog/Input/TextArea/
 Select/Number/Checkbox/Button/Badge/DraftGuard/语义Token，无新vendor组件/模板/主题分支。

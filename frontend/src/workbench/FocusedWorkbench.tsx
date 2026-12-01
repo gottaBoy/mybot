@@ -771,12 +771,14 @@ export function FocusedWorkbench(props: Props) {
           <AppButton
             label={t('打开任务工作区', 'Open task workspace')}
             icon={<ArrowRight size={15} />}
-            iconOnly
+            className="wf-workspace-link"
             tone="ghost"
             size="sm"
             href={taskWorkspaceHref(row.id)}
             disabled={remoteBusy}
-          />
+          >
+            {t('工作区', 'Workspace')}
+          </AppButton>
         </div>
       ),
     },
@@ -1682,6 +1684,17 @@ export function FocusedWorkbench(props: Props) {
                               <code className="wf-task-id">
                                 {row.id.slice(0, 7)}
                               </code>
+                              <AppButton
+                                label={t('打开任务工作区', 'Open task workspace')}
+                                icon={<ArrowRight size={15} />}
+                                className="wf-workspace-link"
+                                tone="ghost"
+                                size="sm"
+                                href={taskWorkspaceHref(row.id)}
+                                disabled={remoteBusy}
+                              >
+                                {t('工作区', 'Workspace')}
+                              </AppButton>
                               <AppButton
                                 label={t('查看任务详情', 'Inspect task')}
                                 icon={<ChevronRight size={15} />}

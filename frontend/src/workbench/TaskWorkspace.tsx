@@ -796,6 +796,14 @@ export function TaskWorkspace({
           </div>
         </div>
         <div className="wb-task-heading-actions">
+          {dispatchEnabled && (
+            <AppButton label={t('派发两个可提问 Worker', 'Dispatch two workers with clarification')} icon={<MessageSquare size={16} />}
+              tone="primary"
+              disabled={!admission.current.prepare || !canOpenWorkbenchForm()}
+              onClick={() => {
+                if (admission.current.prepare && !composerLock.current && canOpenWorkbenchForm()) setDispatchOpen({})
+              }} />
+          )}
           {codingEnabled && (
             <AppButton
               label={t('研发实现', 'Implement & validate')}
@@ -906,13 +914,6 @@ export function TaskWorkspace({
               }}
             />
           )}
-          {dispatchEnabled && (
-            <AppButton label={t('派发两个可提问 Worker', 'Dispatch two workers with clarification')} icon={<MessageSquare size={16} />}
-              disabled={!admission.current.prepare || !canOpenWorkbenchForm()}
-              onClick={() => {
-                if (admission.current.prepare && !composerLock.current && canOpenWorkbenchForm()) setDispatchOpen({})
-              }} />
-          )}
           {data.capabilities.device_run_history === true && (
             <AppButton
               label={t('复制设备接续链接', 'Copy device continuation link')}
@@ -975,7 +976,7 @@ export function TaskWorkspace({
           <AppButton
             label={arrangeLabel}
             icon={<Play size={16} />}
-            tone="primary"
+            tone={dispatchEnabled ? 'secondary' : 'primary'}
             busy={preparing}
             disabled={!admission.current.prepare}
             onClick={prepare}

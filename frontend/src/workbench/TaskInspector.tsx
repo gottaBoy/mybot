@@ -232,6 +232,7 @@ export function TaskInspector({
             <AppButton
               label={t('打开任务工作区', 'Open task workspace')}
               icon={<ArrowRight size={15} />}
+              tone="primary"
               href={taskWorkspaceHref(display.id)}
               disabled={busy}
             />
@@ -245,7 +246,7 @@ export function TaskInspector({
             {display.run ? (
               <AppButton
                 label={t('打开最近运行', 'Open latest run')}
-                tone="primary"
+                tone="ghost"
                 icon={<ArrowRight size={15} />}
                 href={`#run/${display.run.id}`}
                 data-list-focus-key={`latest-run:${display.id}`}
@@ -253,7 +254,7 @@ export function TaskInspector({
             ) : (
               <AppButton
                 label={t('检查并运行', 'Review & run')}
-                tone="primary"
+                tone="secondary"
                 icon={<FileSearch size={15} />}
                 disabled={busy}
                 onClick={() => onPrepare(display.task)}
