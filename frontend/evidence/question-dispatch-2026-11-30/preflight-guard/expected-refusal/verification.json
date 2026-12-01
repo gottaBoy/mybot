@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-01T02:43:16.282Z",
+  "status": "failed",
+  "acceptanceComplete": false,
+  "checks": [],
+  "geometry": [],
+  "screenshots": [],
+  "requests": [],
+  "responses": [],
+  "browserErrors": [],
+  "expectedBrowserErrors": [],
+  "receipts": [],
+  "externalHttp": [],
+  "retainedFailures": [],
+  "services": {
+    "backendPort": 4195,
+    "frontendPort": 5195,
+    "preflight": {
+      "backendClosed": true,
+      "frontendClosed": false,
+      "backendIPv6Closed": true,
+      "frontendIPv6Closed": true
+    },
+    "backendClosed": true,
+    "frontendClosed": false,
+    "backendIPv6Closed": true,
+    "frontendIPv6Closed": true,
+    "stopped": false
+  },
+  "failure": {
+    "message": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-question-dispatch.mjs:485:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  },
+  "serviceOutput": ""
+}

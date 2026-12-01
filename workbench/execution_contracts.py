@@ -17,6 +17,7 @@ MODE_SUGGESTION = "plan-suggestion-v1"
 MODE_PI = "pi-tools-v1"
 MODE_WORKERS = "bounded-workers-v1"
 MODE_QUESTIONS = "question-worker-v1"
+MODE_QUESTION_DISPATCH = "question-workers-v1"
 
 PROVIDERS = frozenset({"chat_completions", "codex_cli", "pi_sdk"})
 IDENTITY_FIELDS = ("id", "kind", "endpoint", "model", "key_env", "workspace")
@@ -52,7 +53,7 @@ class ExecutionBinding:
 
     def projection(self) -> dict:
         return {
-            "schema_version": 3 if self.mode == MODE_QUESTIONS else 2 if self.mode == MODE_WORKERS else 1,
+            "schema_version": 4 if self.mode == MODE_QUESTION_DISPATCH else 3 if self.mode == MODE_QUESTIONS else 2 if self.mode == MODE_WORKERS else 1,
             "harness": {"id": self.harness_id, "version": 1},
             "actions": dict(self.actions),
             "tool_scope": self.tool_scope,
@@ -102,7 +103,7 @@ def recorded_mode(context: Any) -> str:
     value = context["mode"]
     if not isinstance(value, str):
         raise ExecutionContractError("execution_mode_invalid")
-    if value in {MODE_CODING, MODE_SUGGESTION, MODE_PI, MODE_WORKERS, MODE_QUESTIONS}:
+    if value in {MODE_CODING, MODE_SUGGESTION, MODE_PI, MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH}:
         return value
     raise ExecutionContractError("execution_mode_invalid")
 
@@ -132,7 +133,7 @@ def _candidate_model_consistent(candidate: dict, recorded: dict, mode: str) -> N
             snapshot = _object(candidate["snapshot"])
             if "model" in snapshot:
                 frozen.append(_object(snapshot["model"]))
-    elif mode in {MODE_WORKERS, MODE_QUESTIONS}:
+    elif mode in {MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH}:
         snapshot = _object(candidate.get("snapshot"))
         if mode == MODE_QUESTIONS:
             matches = [_object(snapshot.get("model"))] if snapshot.get("model", {}).get("id") == recorded.get("id") else []
@@ -210,18 +211,25 @@ def resolve_execution(run: Any) -> ExecutionBinding:
             MODE_PI: "pi_tools",
             MODE_WORKERS: "worker_dispatch",
             MODE_QUESTIONS: "question_run",
+            MODE_QUESTION_DISPATCH: "question_dispatch",
         }[mode]
         candidate = _object(context.get(candidate_key))
         candidate_config = _object(candidate.get("config"))
-        if mode == MODE_WORKERS:
+        if mode in {MODE_WORKERS, MODE_QUESTION_DISPATCH}:
+            worker_count = 2
+            if mode == MODE_QUESTION_DISPATCH:
+                stage = candidate.get("stage")
+                if stage not in {"initial", "answer"}:
+                    raise ExecutionContractError("execution_invalid")
+                worker_count = 1 if stage == "answer" else 2
             workers = candidate_config.get("workers")
-            if not isinstance(workers, list) or len(workers) != 2:
+            if not isinstance(workers, list) or len(workers) != worker_count:
                 raise ExecutionContractError("execution_model_invalid")
             workers = [_object(worker) for worker in workers]
             selected_ids = [_identifier(worker.get("model_id")) for worker in workers]
             snapshot = _object(candidate.get("snapshot"))
             public_workers = snapshot.get("workers")
-            if not isinstance(public_workers, list) or len(public_workers) != 2:
+            if not isinstance(public_workers, list) or len(public_workers) != worker_count:
                 raise ExecutionContractError("execution_model_invalid")
             for selected, public in zip(workers, public_workers):
                 public = _object(public)
@@ -229,13 +237,18 @@ def resolve_execution(run: Any) -> ExecutionBinding:
                 if public.get("key") != selected.get("key") or public_model.get("id") != selected["model_id"]:
                     raise ExecutionContractError("execution_model_invalid")
             worker_keys = [_identifier(worker.get("key"), "execution_invalid") for worker in workers]
-            if len(set(worker_keys)) != 2 or set(models) != set(selected_ids):
+            if len(set(worker_keys)) != worker_count or set(models) != set(selected_ids):
                 raise ExecutionContractError("execution_model_invalid")
             if any(role_id != selected_ids[0] for role_id in role_ids):
                 raise ExecutionContractError("execution_model_invalid")
-            if config.get("max_calls") != 2 or any(
+            if config.get("max_calls") != worker_count or any(
                 config.get(field) != candidate_config.get(field)
                 for field in ("parallel", "max_output_tokens", "call_timeout_seconds", "minutes")
+            ):
+                raise ExecutionContractError("execution_invalid")
+            if mode == MODE_QUESTION_DISPATCH and (
+                type(config.get("parallel")) is not int or config["parallel"] not in {1, 2}
+                or worker_count == 1 and config["parallel"] != 1
             ):
                 raise ExecutionContractError("execution_invalid")
             role_ids = selected_ids
@@ -298,8 +311,8 @@ def resolve_execution(run: Any) -> ExecutionBinding:
             "resume": "unsupported",
             "close": "unsupported",
         }
-    elif mode == MODE_QUESTIONS:
-        harness_id, tool_scope = MODE_QUESTIONS, "none"
+    elif mode in {MODE_QUESTIONS, MODE_QUESTION_DISPATCH}:
+        harness_id, tool_scope = mode, "none"
         actions = {
             "pause": "unsupported",
             "cancel": "local_request",

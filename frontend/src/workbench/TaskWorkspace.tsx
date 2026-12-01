@@ -71,6 +71,8 @@ import {
 import { fetchQuestionState, type QuestionJob, type WorkerQuestion } from './worker-questions'
 import { admitQuestionRequest, navigateQuestionResult } from './question-request-location'
 import { WorkerQuestionPanel } from './WorkerQuestionPanel'
+import { useQuestionDispatch } from './useQuestionDispatch'
+import { QuestionDispatchGroupPanel } from './QuestionDispatchFacts'
 
 const RunWorkspace = lazy(() =>
   import('./RunWorkspace').then((module) => ({
@@ -107,6 +109,9 @@ const QuestionRunDialog = lazy(() =>
 )
 const QuestionDismissDialog = lazy(() =>
   import('./QuestionDismissDialog').then((module) => ({ default: module.QuestionDismissDialog })),
+)
+const QuestionDispatchDialog = lazy(() =>
+  import('./QuestionDispatchDialog').then((module) => ({ default: module.QuestionDispatchDialog })),
 )
 
 export type TaskWorkspaceProps = {
@@ -279,6 +284,27 @@ export function TaskWorkspace({
   }>()
   const [questionRefreshError, setQuestionRefreshError] = useState(false)
   const questionRefreshRequest = useRef<AbortController | undefined>(undefined)
+  const dispatchEnabled = data.capabilities.question_dispatch_v1 === true
+  const [dispatchOpen, setDispatchOpen] = useState<{ questionId?: string } | undefined>(
+    location.questionDispatchRequestId || location.questionDispatchActionRequestId ? {} : undefined,
+  )
+  const [dispatchDismissOpen, setDispatchDismissOpen] = useState<{ questionId?: string } | undefined>(
+    location.questionDispatchDismissRequestId ? {} : undefined,
+  )
+  const dispatchRead = useQuestionDispatch(taskId, dispatchEnabled,
+    JSON.stringify([refreshRevision, questionVersion, item?.run?.id, item?.run?.status]))
+  const dispatchBlocked = Boolean(
+    dispatchRead.blocked || location.questionDispatchRequestId || location.questionDispatchActionRequestId || location.questionDispatchDismissRequestId ||
+    dispatchOpen || dispatchDismissOpen,
+  )
+  useEffect(() => {
+    setDispatchOpen(location.questionDispatchRequestId || location.questionDispatchActionRequestId ? {} : undefined)
+    setDispatchDismissOpen(location.questionDispatchDismissRequestId ? {} : undefined)
+  }, [taskId])
+  useEffect(() => {
+    if (location.questionDispatchRequestId || location.questionDispatchActionRequestId) setDispatchOpen((value) => value ?? {})
+    if (location.questionDispatchDismissRequestId) setDispatchDismissOpen((value) => value ?? {})
+  }, [location.questionDispatchRequestId, location.questionDispatchActionRequestId, location.questionDispatchDismissRequestId])
   useEffect(() => {
     if (!questionsEnabled) return
     const controller = new AbortController()
@@ -324,6 +350,7 @@ export function TaskWorkspace({
     (!questionRead || questionRead.taskId !== taskId)
   const currentRunActive = Boolean(item?.run && activeStatuses.has(item.run.status))
   const questionBlocked = Boolean(
+    dispatchBlocked ||
     location.questionRequestId || location.questionDismissRequestId ||
     questionOpen || dismissOpen || questionReadPending ||
     (questionObserved.current.advertised && currentRunActive) ||
@@ -583,6 +610,9 @@ export function TaskWorkspace({
           workerDispatchRequestId: location.workerDispatchRequestId,
           questionRequestId: location.questionRequestId,
           questionDismissRequestId: location.questionDismissRequestId,
+          questionDispatchRequestId: location.questionDispatchRequestId,
+          questionDispatchActionRequestId: location.questionDispatchActionRequestId,
+          questionDispatchDismissRequestId: location.questionDispatchDismissRequestId,
         }),
       )
     } finally {
@@ -672,6 +702,7 @@ export function TaskWorkspace({
     })
   }
   const questionActionsBlocked = Boolean(
+    dispatchBlocked ||
     !questionsEnabled || questionReadPending || questionRead?.error || questionRead?.prepared ||
     location.error || location.questionRequestId || location.questionDismissRequestId ||
     questionOpen || dismissOpen || !canNavigate() || !project || projectRead.busy || projectUnavailable ||
@@ -679,6 +710,18 @@ export function TaskWorkspace({
     composerLocked || preparing || codingOpen || suggestionOpen ||
     codingBlocked || suggestionBlocked || piToolBlocked || workerDispatchBlocked ||
     location.planRequestId || location.pendingRequestId ||
+    turns.busy || turns.error || turns.value?.prepared,
+  )
+  const dispatchActionsBlocked = Boolean(
+    !dispatchEnabled || dispatchRead.busy || dispatchRead.error || dispatchRead.prepared ||
+    !dispatchRead.facts || dispatchRead.group?.outcome_unknown || dispatchRead.group?.active_run_ids.length ||
+    location.error || location.questionDispatchRequestId || location.questionDispatchActionRequestId || location.questionDispatchDismissRequestId ||
+    dispatchOpen || dispatchDismissOpen || !canNavigate() || !project || projectRead.busy || projectUnavailable ||
+    currentRunActive || composerLocked || preparing || codingOpen || suggestionOpen ||
+    codingBlocked || suggestionBlocked || piToolBlocked || workerDispatchBlocked ||
+    location.planRequestId || location.pendingRequestId || location.questionRequestId || location.questionDismissRequestId ||
+    questionOpen || dismissOpen || questionReadPending ||
+    questionRead?.taskId === taskId && (questionRead.error || questionRead.prepared || questionRead.question) ||
     turns.busy || turns.error || turns.value?.prepared,
   )
   if (read.error || !item)
@@ -863,6 +906,13 @@ export function TaskWorkspace({
               }}
             />
           )}
+          {dispatchEnabled && (
+            <AppButton label={t('派发两个可提问 Worker', 'Dispatch two workers with clarification')} icon={<MessageSquare size={16} />}
+              disabled={!admission.current.prepare || !canOpenWorkbenchForm()}
+              onClick={() => {
+                if (admission.current.prepare && !composerLock.current && canOpenWorkbenchForm()) setDispatchOpen({})
+              }} />
+          )}
           {data.capabilities.device_run_history === true && (
             <AppButton
               label={t('复制设备接续链接', 'Copy device continuation link')}
@@ -932,6 +982,83 @@ export function TaskWorkspace({
           />
         </div>
       </header>
+      {(location.questionDispatchRequestId || location.questionDispatchActionRequestId || location.questionDispatchDismissRequestId || dispatchRead.busy ||
+        dispatchRead.error || dispatchRead.prepared || !dispatchEnabled && dispatchBlocked) && (
+        <div className="wb-task-prepared-state" data-testid="question-dispatch-lock">
+          <p role={dispatchRead.error || !dispatchEnabled ? 'alert' : 'status'}>
+            {dispatchRead.error ? t('问答组读取失败，相关执行和计划修改已阻止。', 'Clarification group could not be read. Dependent execution and plan changes are blocked.')
+              : dispatchRead.busy ? t('正在核对问答组与原请求。', 'Checking the clarification group and original request.')
+                : t('Worker 问答原请求待核对；保留原ID。', 'The original worker clarification request needs reconciliation. Retain its ID.')}
+          </p>
+          <AppButton label={t('核对 Worker 问答状态', 'Check worker clarification state')} icon={<RefreshCw size={16} />}
+            disabled={dispatchRead.busy && !location.questionDispatchRequestId && !location.questionDispatchActionRequestId && !location.questionDispatchDismissRequestId}
+            onClick={() => {
+              if (!canOpenWorkbenchForm()) return
+              if (location.questionDispatchDismissRequestId) setDispatchDismissOpen({})
+              else if (location.questionDispatchRequestId || location.questionDispatchActionRequestId || dispatchRead.prepared) setDispatchOpen({})
+              else dispatchRead.retry()
+            }} />
+        </div>
+      )}
+      {dispatchRead.facts && (
+        <QuestionDispatchGroupPanel facts={dispatchRead.facts} busy={dispatchRead.busy} error={dispatchRead.error}
+          blocked={dispatchActionsBlocked} answerBlocked={plans.blocked} t={t} onRetry={dispatchRead.retry}
+          onAnswer={(questionId) => {
+            if (!dispatchActionsBlocked && !plans.blocked && !composerLock.current && canOpenWorkbenchForm()) setDispatchOpen({ questionId })
+          }}
+          onDismiss={(questionId) => {
+            if (!dispatchActionsBlocked && !composerLock.current && canOpenWorkbenchForm()) setDispatchDismissOpen({ questionId })
+          }} />
+      )}
+      {dispatchOpen && (
+        <Suspense fallback={<AppLoading label={t('正在读取 Worker 问答设置', 'Loading worker clarification settings')} />}>
+          <QuestionDispatchDialog key={taskId} task={item.task} project={project} models={data.models} enabled={dispatchEnabled}
+            executionReady={!currentRunActive && !plans.blocked}
+            initial={location.questionDispatchActionRequestId ?? location.questionDispatchRequestId ?? dispatchRead.prepared?.request_id}
+            initialAction={Boolean(location.questionDispatchActionRequestId)}
+            questionId={dispatchOpen.questionId} scopeKnown={!plans.enabled || Boolean(plans.value && !plans.busy && !plans.error)}
+            currentScope={plans.value?.schema_version === 3 ? { schema_version: 1, task_id: taskId, scope_hash: plans.value.gate.scope_hash } : undefined} t={t}
+            onRequestId={(requestId) => admitQuestionRequest({
+              taskId, location: readTaskWorkspaceLocation(window.location.href), requestId, kind: 'dispatch',
+              push: pushWorkbenchNavigation, canOpen: canOpenWorkbenchForm,
+            })}
+            onActionRequestId={(requestId) => admitQuestionRequest({
+              taskId, location: readTaskWorkspaceLocation(window.location.href), requestId, kind: 'dispatchAction',
+              push: pushWorkbenchNavigation, canOpen: canOpenWorkbenchForm,
+            })}
+            onClose={(settled) => {
+              setDispatchOpen(undefined); refreshQuestionConsumers()
+              if (settled || (!location.questionDispatchRequestId && !location.questionDispatchActionRequestId)) {
+                if (!navigateQuestionResult(taskWorkspaceHref(taskId, { tab: location.tab, runId: location.runId }),
+                  pushWorkbenchNavigation, canOpenWorkbenchForm)) setQuestionRefreshError(true)
+              }
+            }}
+            onStarted={(job) => {
+              if (job.task_id !== taskId || job.state !== 'applied' || !job.run_id || job.run?.id !== job.run_id || job.run.outcome_unknown) return
+              setDispatchOpen(undefined); refreshQuestionConsumers()
+              if (!navigateQuestionResult(taskWorkspaceHref(taskId, { tab: 'work', runId: job.run_id }),
+                pushWorkbenchNavigation, canOpenWorkbenchForm)) setQuestionRefreshError(true)
+            }} />
+        </Suspense>
+      )}
+      {dispatchDismissOpen && (
+        <Suspense fallback={<AppLoading label={t('正在读取原问题', 'Loading the exact question')} />}>
+          <QuestionDismissDialog key={taskId} taskId={taskId} questionId={dispatchDismissOpen.questionId}
+            initial={location.questionDispatchDismissRequestId} enabled={dispatchEnabled} dispatch
+            identity={JSON.stringify([item.task, project, data.models, plans.value?.gate, dispatchRead.group?.report_set_hash])} t={t}
+            onRequestId={(requestId) => admitQuestionRequest({
+              taskId, location: readTaskWorkspaceLocation(window.location.href), requestId, kind: 'dispatchDismiss',
+              push: pushWorkbenchNavigation, canOpen: canOpenWorkbenchForm,
+            })}
+            onClose={() => setDispatchDismissOpen(undefined)}
+            onDismissed={(receipt) => {
+              if (receipt.task_id !== taskId || receipt.unit !== 'dispatch_question_dismissal') return
+              setDispatchDismissOpen(undefined); refreshQuestionConsumers()
+              if (!navigateQuestionResult(taskWorkspaceHref(taskId, { tab: location.tab, runId: location.runId }),
+                pushWorkbenchNavigation, canOpenWorkbenchForm)) setQuestionRefreshError(true)
+            }} />
+        </Suspense>
+      )}
       {questionRefreshError && (
         <p role="alert" className="wb-error">{t('写入已确认，但工作台未能更新；请保留并核对原记录。', 'The write is confirmed, but the workbench could not update. Retain and check the original record.')}</p>
       )}
@@ -1985,6 +2112,7 @@ export function TaskWorkspace({
                   locale={locale}
                   legacyUrl={legacyUrl}
                   embedded
+                  presentedDispatchGroupId={dispatchRead.facts?.group.request_id}
                   expectedTaskId={taskId}
                   initialTab={tab === 'review' ? 'artifacts' : 'work'}
                   executionContractRequired={

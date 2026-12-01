@@ -1,5 +1,87 @@
 # 下次从这里继续
 
+最新交付：2026-11-30（America/Los_Angeles），**双Worker问答整合已验收并本机启用**。
+[ADR-0043](docs/decisions/ADR-0043-question-dispatch-groups.md)、
+[交付记录](docs/CORE_QUESTION_DISPATCH_PLAN_2026-11-30.md)、
+[最终证据](frontend/evidence/question-dispatch-2026-11-30/README.md)。
+新question-workers-v1/schema4，两个显式Worker独立目标/模型/资料/Call，可各提一问；
+原资料冻结、人答单独授权新Run，每组最多4Call。没有活模型等待人、兄弟重跑/资料共享、
+隐式历史/工具/自动汇总。跨Run两份精确报告均人审才放行Task依赖，非Task自动验收。
+metadata-only组GET不读bank/output/report正文；mode/来源损坏不降级legacy；
+knownpending可在资源漂移后非执行dismiss，但unknown/在途/准备锁保留。
+actionmarker在execute/discard前同ID准入，丢响应/刷新GETprepared/404保持锁，不重发。
+原C02/C03/schema1/2/3历史、候选、hash和回执保持。
+
+root全量基线2002pass/883.44s/1既有warning，早于最后3反例，不能当最终源全量绿；
+修后owner97功能/190旧相关、root独立10/7.53s、独立review15（实际Chat/PiSSE/503）通过。
+前端全量3107/107文件（159focused包含其中）、tsc与rootproductionbuild通过。
+最终单轮16workflow/48geometry/148PNG，289source/563build/2verifier摘要当前再比一致；
+20fixture请求/11Run/20Call/14report，主真实UI问答链仅4Call，两报告UI接受、依赖准入/
+撤回实际通过。scope的8报告为API-only设置，不虚称UI审查。外部HTTP/非预期浏览器错误0，
+旧失败/smoke独立保留，ownedprocess与4195/5195 IPv4/IPv6清理/占用拒绝通过。
+
+主4180从idle1232042经一致backup/Store副本演练/原列原行比对/优雅退出与锁释放，
+同command/cwd/env启用2692557；5173原进程保留。主桌面/中文390的8GET-only通过，
+随后再次逐原列原行比对不变：1Project/1Task/6Run/1Model/18Agent/17Call/
+6Artifact/157Event，原Workflow草稿保持；旧准备表和新四表均空，无正式模型/候选/测试/
+Run新增。私有备份`.runtime/backups/before-question-dispatch-20261201T024533Z/`
+目录700/文件600，不入Git，不导出原正文/截图/环境。新PID脚本以后不可盲目重跑activate。
+当前19包与119/9/110历史口径不减；下一核心为C04显式Task验收，更多决定/长期会话、
+多实例和真机/付费模型质量仍未认证。提交push以本批Git回执为准。
+
+以下为本批实施过程历史，未实施/未验收/未启用状态由上述最终记录接续：
+
+当前工作：用户明确“好的，多agent实现”，从已push干净`5e8c30e`开始双Worker问答整合。
+[ADR-0043](docs/decisions/ADR-0043-question-dispatch-groups.md)、
+[实施计划](docs/CORE_QUESTION_DISPATCH_PLAN_2026-11-30.md)冻结新question-workers-v1/
+schema4，旧C02/C03/schema1/2/3不变。初始两个Worker各一次严格question/report，
+各自一问一答新Run，最多4请求分别授权，真实组报告跨Run核两份人工接受才供Task依赖。
+同组两pending允许，但同Task至多一个准备/在途回答，任何unknown全组锁；
+不重跑兄弟/不发兄弟资料/不隐式历史/不自动汇总或接受。
+backend/frontend/verification按路径并行实施，root合同/集成/最终build/验收/主启用/提交。
+当前实施中、尚未最终验收/启用；主C03 PID1232042和原5173保持，19包与119历史口径不减。
+上一批C03 `5e8c30e`已push，不重复提交旧工作。
+
+本批开发Run `run_67f2d09f81be`：backend `ctx_58745ed27795`、frontend
+`ctx_82fab54d1b91`、independentverification `ctx_2f7186ba527a`，共享checkout分路径，
+三者尚未最终settled。backend主体已实现并补metadata-only组GET，87feature与旧回归待结算；
+root独立`tests/test_question_dispatch_independent.py`7项通过，包含SQLcandidate列拒读、
+direct/answer组、公开正文隔离、来源attempt/Call/model漂移拒绝和原IDexactreceipt。
+早两轮4fail均root夹具answerhelper三元解包错误，已修后7pass，不记作产品缺陷。
+verifier独立8pass/fixturepreflightready，最终browser等待rootstablebuildgate，不读C03旧dist。
+frontend补新互斥`taskQuestionDispatchActionRequest`：execute/discard前同IDguard换marker，
+lostaction/reloadGETprepared/404维持unknown，ordinarypreparemarker可freshconsent重开；
+规则已冻结ADR并同步两owner。不改后端DTO/API或旧C03。尚无最终build/浏览器/启用/提交。
+后续：backend原任务已87feature/320legacy/7postedit结算，frontend原任务107文件/
+3107测试（含159focused）/tsc结算；rootproductionbuild通过，distindex
+`4b34cf40b290c027c8ac32ba777524b38f82cadced9b914a66bccfcc56addc3b`。
+rootfullPython session5423/log`.runtime/operations/question-dispatch-python-full-20261130.log`
+仍跑，~71%暂无fail，是后续窄修前已加载模块，不能假称验证后修。
+verifier原任务13API/预检结算，finalfollowup `ctx_48bb228e5dd6`，root审脚本发现
+initialAPI不是真UI、缺dependency/unknown/dismiss/完整mobile矩阵，已要求补全；
+最终sourcegate随后暂撤回，dist没变，不能把smoke当最终pass。
+root独立当前10case中新3反例确认：Runmode损坏会legacyfallback错误accepted；
+knownpending在当前model/projectdrift后不能dismiss卡锁。backendfollowup
+`ctx_3f3ea5fbc393`窄修中，原source/receipt/unknown锁不放宽，旧C03不改。
+ADR新增schema4nonexecutingdismissclosure：完整原ledger+互斥即可，非当前executionready，
+回答仍strictcurrent；已同步verifier。两agent曾transportretry但未停止、不重派。
+freshprivate启用脚本`.runtime/operations/activate_question_dispatch_20261130.py`只跑只读预检，
+PID1232042idle/原计数不变；对应GET-only脚本已备，尚未activate/主库迁移/提交。
+rootbaselinefullPython已结算**2002pass/883.44s/1既有warning**，session5423已退出；
+collection先于root新增3反例，不把它当后修验证。root当前没有未结束exec测试session，
+等backend `ctx_3f3ea5fbc393`两项窄修(3case)结算及verifier `ctx_48bb228e5dd6`
+补全覆盖；最终browserstablegate仍暂停，前端dist不变。禁止此时启用/称最终完成。
+后修现已结算：backend `ctx_3f3ea5fbc393`报告root10/feature97/legacy190各批通过；
+root实际重跑独立10项全部通过/7.53s，无未结束exec。模式/context/身份损坏不再legacy降级，
+knownpending可在model/project/前置漂移后非执行dismiss，prepared/active/unknown/来源损坏仍拒。
+frontenddist未变；verifier完整runner已补真initialUI、依赖gate、两个heldaction竞态、
+lostprepare/dismissreceipt/unknownpopup/dirtybusy/latepoll/auth/cap/strictDTO及48geometry。
+其首smoke在auth前因fixtureproxyOrigin映射失败，0modelcall、child/4195/5195均关闭，
+已fixture-only修复，旧round保留。root已对原ctx_48重新发最终stablesourcegate，
+task_plans SHA488ce732...d005de7，task_plan_nesting SHA5cb176ad...f593b，
+question_dispatch SHA0c2dadfd...dc7d3c；最终生产browser仍待，不提前启用/提交。
+重新只读预检主PID1232042idle/原计数仍不变，尚无新backup/迁移/正式Run或Call。
+
 最新交付：2026-11-30（America/Los_Angeles），**C03单Worker有界问答首片已验收并启用**。
 [ADR-0042](docs/decisions/ADR-0042-bounded-worker-questions.md)、
 [交付记录](docs/CORE_WORKER_QUESTIONS_PLAN_2026-11-30.md)、

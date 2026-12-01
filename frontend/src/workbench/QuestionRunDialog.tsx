@@ -7,7 +7,6 @@ import {
   AppDialog,
   AppInput,
   AppLoading,
-  AppNumber,
   AppSelect,
   AppTextArea,
 } from '../components/ui'
@@ -40,6 +39,7 @@ import {
 } from './worker-questions'
 import { QuestionBody, QuestionCandidateFacts } from './QuestionRunFacts'
 import { fetchWorkerQuestionFacts } from './worker-question-source'
+import { ResearchBudgetFields } from './ResearchWorkerFields'
 
 type Phase =
   | 'loading'
@@ -801,33 +801,7 @@ export function QuestionRunDialog({
                     </fieldset>
                   </>
                 )}
-                <div className="wb-form-grid">
-                  <AppNumber
-                    label={t('输出 Token 上限', 'Output token limit')}
-                    value={budget.max_output_tokens}
-                    min={256}
-                    max={8192}
-                    onChange={(max_output_tokens) =>
-                      changeBudget({ max_output_tokens })
-                    }
-                  />
-                  <AppNumber
-                    label={t('单次调用时限（秒）', 'Call timeout (seconds)')}
-                    value={budget.call_timeout_seconds}
-                    min={10}
-                    max={180}
-                    onChange={(call_timeout_seconds) =>
-                      changeBudget({ call_timeout_seconds })
-                    }
-                  />
-                  <AppNumber
-                    label={t('本轮时限（分钟）', 'This Run timeout (minutes)')}
-                    value={budget.minutes}
-                    min={1}
-                    max={10}
-                    onChange={(minutes) => changeBudget({ minutes })}
-                  />
-                </div>
+                <ResearchBudgetFields budget={budget} t={t} onChange={changeBudget} />
               </fieldset>
               <p className="wb-muted">
                 {t(

@@ -259,6 +259,8 @@ class TaskTurnService:
 
     def preview(self, task_id, turn_id, references=()):
         with self.reader() as db:
+            from .question_dispatch import require_no_lock as require_dispatch_no_lock
+            require_dispatch_no_lock(db, task_id)
             row = self.turn(db, task_id, turn_id)
             if row["discarded_at"] is not None:
                 raise TaskTurnError("task_turn_discarded")
@@ -275,15 +277,22 @@ class TaskTurnService:
     @staticmethod
     def require_mutexes(db, task_id, own_turn_id=None, own_coding_id=None,
                         own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None,
-                        own_worker_id=None, own_worker_question_id=None, own_question_id=None):
+                        own_worker_id=None, own_worker_question_id=None, own_question_id=None,
+                        own_question_dispatch_id=None, own_question_dispatch_group=None):
         from .pi_tool_runs import require_no_lock
         require_no_lock(db, task_id, own_pi_tools_id)
         from .bounded_workers import require_no_lock as require_worker_no_lock
         require_worker_no_lock(
             db, task_id, own_worker_id, own_worker_question_id, own_question_id=own_question_id,
+            own_question_dispatch_id=own_question_dispatch_id,
+            own_question_dispatch_group=own_question_dispatch_group,
         )
         from .worker_questions import require_no_lock as require_question_no_lock
-        require_question_no_lock(db, task_id, own_worker_question_id, own_question_id)
+        require_question_no_lock(
+            db, task_id, own_worker_question_id, own_question_id,
+            own_question_dispatch_id=own_question_dispatch_id,
+            own_question_dispatch_group=own_question_dispatch_group,
+        )
         if db.execute(
             "SELECT 1 FROM plan_suggestion_jobs WHERE task_id=? "
             "AND (state IN ('prepared','applying','unknown') OR outcome_unknown=1) AND request_id!=?",
@@ -316,11 +325,13 @@ class TaskTurnService:
     @staticmethod
     def require_ready(db, task_id, own_turn_id=None, own_coding_id=None,
                       own_pi_tools_id=None, own_suggestion_id=None, own_run_id=None,
-                      own_worker_id=None, own_worker_question_id=None, own_question_id=None):
+                      own_worker_id=None, own_worker_question_id=None, own_question_id=None,
+                      own_question_dispatch_id=None, own_question_dispatch_group=None):
         TaskTurnService.require_mutexes(
             db, task_id, own_turn_id, own_coding_id, own_pi_tools_id,
             own_suggestion_id, own_run_id, own_worker_id,
             own_worker_question_id, own_question_id,
+            own_question_dispatch_id, own_question_dispatch_group,
         )
         return require_dependencies(db, task_id)
 

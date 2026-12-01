@@ -169,6 +169,9 @@ def task_blockers(db, task_id):
     from .bounded_workers import locked_job as locked_worker_job
     if locked_worker_job(db, task_id) is not None:
         reasons.append("prepared_or_unknown_worker_dispatch")
+    from .question_dispatch import locked_job as locked_dispatch_job
+    if locked_dispatch_job(db, task_id) is not None:
+        reasons.append("prepared_or_pending_question_dispatch")
     queries = (
         ("unfinished_run",
          "SELECT 1 FROM runs WHERE task_id=? AND status NOT IN ('succeeded','failed','canceled')"

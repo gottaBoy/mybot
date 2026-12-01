@@ -12,7 +12,7 @@ from .coding_runner import PythonTestRunner, CodingError
 from .plan_suggestions import PlanSuggestionHarness
 from .pi_tool_runs import PiToolRunHarness
 from .execution_contracts import (
-    MODE_PI, MODE_WORKERS, MODE_QUESTIONS, ExecutionContractError, recorded_mode, resolve_execution,
+    MODE_PI, MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH, ExecutionContractError, recorded_mode, resolve_execution,
 )
 from .execution_ports import ModelPortRegistry, mode_ports
 from .bounded_workers import (
@@ -20,6 +20,7 @@ from .bounded_workers import (
     safe_diagnostics as safe_worker_diagnostics,
 )
 from .worker_questions import QuestionWorkerHarness, WorkerQuestionService, SYSTEM as QUESTION_SYSTEM
+from .question_dispatch import QuestionDispatchHarness, QuestionDispatchService
 from .recovery import fingerprint
 
 
@@ -49,9 +50,13 @@ class Engine:
         self.worker_questions = WorkerQuestionService(store, workspace or Path("."))
         self.store.worker_questions_service = self.worker_questions
         self.questions = QuestionWorkerHarness(store, self.worker_questions)
+        self.question_dispatch = QuestionDispatchService(store, workspace or Path("."))
+        self.store.question_dispatch_service = self.question_dispatch
+        self.question_workers = QuestionDispatchHarness(store, self.question_dispatch)
         self.model_ports = ModelPortRegistry(self.provider, pi_provider)
         self.harness_ports = mode_ports(
             self.harness, self.coding, self.plan_suggestions, self.pi_tools, self.workers, self.questions,
+            self.question_workers,
         )
         self.pi_tools.model_port = self.model_ports.pi_native
 
@@ -62,6 +67,7 @@ class Engine:
     async def stop(self):
         self.stopping = True
         self.workers.stopping = True
+        self.question_workers.stopping = True
         if self.current:
             self.current.cancel()
         if self.loop_task:
@@ -109,7 +115,7 @@ class Engine:
             {"role": "system", "content": system},
             {"role": "user", "content": prompt},
         ]
-        if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS}:
+        if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH}:
             call_id = self.store.start_call(run["id"], agent, model, fingerprint(messages))
         else:
             call_id = self.store.start_call(run["id"], agent, model)
@@ -135,7 +141,7 @@ class Engine:
                                    error="output_truncated" if result.get("truncated") else None,
                                    error_detail=(
                                        safe_worker_diagnostics(result.get("diagnostics"))
-                    if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS}
+                    if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH}
                                        else result.get("diagnostics") or {}
                                    ))
             if result.get("truncated"):
@@ -151,7 +157,7 @@ class Engine:
         except Exception as exc:
             code = exc.code if isinstance(exc, ProviderError) else "model_execution_error"
             detail = exc.detail if isinstance(exc, ProviderError) else {}
-            if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS}:
+            if recorded_mode(run["context"]) in {MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH}:
                 detail = safe_worker_diagnostics(detail)
             # Do not overwrite a completed metered response when validation fails.
             if self.store.get("calls", call_id)["status"] == "running":
@@ -179,7 +185,7 @@ class Engine:
                     else WORKER_SYSTEM
                     if mode == MODE_WORKERS
                     else QUESTION_SYSTEM
-                    if mode == MODE_QUESTIONS
+                    if mode in {MODE_QUESTIONS, MODE_QUESTION_DISPATCH}
                     else SYSTEM
                 )
                 await harness.execute(

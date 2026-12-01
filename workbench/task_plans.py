@@ -111,12 +111,74 @@ def latest_run(db, task_id):
     return dict(row) if row else None
 
 
+def question_dispatch_provenance(db, run_id):
+    run = db.execute("SELECT request_id,context FROM runs WHERE id=?", (run_id,)).fetchone()
+    if run is None:
+        return False, None
+    jobs = db.execute(
+        "SELECT request_id,group_request_id,task_id,run_id FROM question_dispatch_jobs"
+        " WHERE run_id=? OR request_id=?", (run_id, run["request_id"]),
+    ).fetchall()
+    try:
+        context = json.loads(run["context"])
+    except (ValueError, TypeError):
+        context = None
+    marked = bool(jobs) or bool(isinstance(context, dict) and (
+        context.get("mode") == "question-workers-v1" or "question_dispatch" in context
+    ))
+    if not marked:
+        marked = db.execute(
+            "SELECT 1 FROM question_dispatch_attempts WHERE run_id=? LIMIT 1", (run_id,),
+        ).fetchone() is not None
+    exact = (
+        len(jobs) == 1 and jobs[0]["run_id"] == run_id
+        and jobs[0]["request_id"] == run["request_id"]
+    )
+    return marked, jobs[0] if exact else None
+
+
 def reviewed_run(db, task_id):
     task = db.execute("SELECT id,title FROM tasks WHERE id=?", (task_id,)).fetchone()
     if task is None:
         raise TaskPlanError("task_plan_dependency_unavailable")
     run = latest_run(db, task_id)
     state, reports = "no_run", []
+    if run:
+        is_dispatch, job = question_dispatch_provenance(db, run["id"])
+        if is_dispatch:
+            from .question_dispatch import public_group
+            group = None
+            try:
+                if job is None or job["task_id"] != task_id:
+                    raise ValueError("question_dispatch_receipt_inconsistent")
+                group = public_group(db, job["group_request_id"])
+                if group["outcome_unknown"]:
+                    state = "report_unavailable"
+                elif group["active_run_ids"]:
+                    state = "run_unfinished"
+                elif not group["all_reports_present"]:
+                    state = "report_missing"
+                elif group["all_reports_accepted"]:
+                    state = "accepted"
+                elif any(worker["report"]["decision"] == "changes_requested" for worker in group["workers"]):
+                    state = "changes_requested"
+                else:
+                    state = "review_pending"
+                for worker in group["workers"]:
+                    if worker["report"] is not None:
+                        report = worker["report"]
+                        row = db.execute(
+                            "SELECT report_record_hash FROM question_dispatch_attempts WHERE call_id=? AND run_id=?",
+                            (report["call_id"], report["run_id"]),
+                        ).fetchone()
+                        reports.append({"id": report["artifact_id"], "decision": report["decision"],
+                                        "sha256": row["report_record_hash"]})
+            except (ValueError, TypeError, KeyError):
+                state = "report_unavailable"
+            return {
+                "task_id": task_id, "title": task["title"], "latest_run": run,
+                "state": state, "reports": reports,
+            }
     if run:
         state = "run_unfinished" if run["status"] not in {"succeeded", "failed", "canceled"} else "run_failed"
         if run["status"] == "succeeded":
@@ -275,6 +337,8 @@ class TaskPlanService:
 
     def preview(self, task_id, definition):
         with self.reader() as db:
+            from .question_dispatch import require_no_lock as require_dispatch_no_lock
+            require_dispatch_no_lock(db, task_id)
             return self.candidate(db, task_id, definition)
 
     def operation(self, task_id, request_id):

@@ -350,6 +350,123 @@ CREATE TABLE IF NOT EXISTS worker_question_dismissals (
  state TEXT NOT NULL CHECK(state='applied'), created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS worker_question_dismissals_task ON worker_question_dismissals(task_id);
+CREATE TABLE IF NOT EXISTS question_dispatch_jobs (
+ request_id TEXT PRIMARY KEY, group_request_id TEXT NOT NULL,
+ task_id TEXT NOT NULL REFERENCES tasks(id),
+ stage TEXT NOT NULL CHECK(stage IN ('initial','answer')),
+ candidate_hash TEXT NOT NULL, input_hash TEXT NOT NULL, candidate TEXT NOT NULL,
+ projection TEXT NOT NULL, projection_hash TEXT NOT NULL,
+ run_hash TEXT,
+ integrity_valid INTEGER NOT NULL DEFAULT 1 CHECK(integrity_valid IN (0,1)),
+ state TEXT NOT NULL CHECK(state IN ('prepared','applied','discarded')),
+ run_id TEXT UNIQUE REFERENCES runs(id), created_at TEXT NOT NULL,
+ outcome_unknown INTEGER NOT NULL DEFAULT 0 CHECK(outcome_unknown IN (0,1)),
+ CHECK((state='applied' AND run_id IS NOT NULL) OR (state!='applied' AND run_id IS NULL))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS question_dispatch_jobs_prepared
+ ON question_dispatch_jobs(task_id) WHERE state='prepared';
+CREATE INDEX IF NOT EXISTS question_dispatch_jobs_group ON question_dispatch_jobs(group_request_id);
+CREATE TABLE IF NOT EXISTS question_dispatch_attempts (
+ id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES question_dispatch_jobs(request_id),
+ group_request_id TEXT NOT NULL, task_id TEXT NOT NULL REFERENCES tasks(id),
+ run_id TEXT NOT NULL REFERENCES runs(id), worker_key TEXT NOT NULL,
+ attempt INTEGER NOT NULL CHECK(attempt=1), input_hash TEXT NOT NULL, model_id TEXT NOT NULL,
+ status TEXT NOT NULL CHECK(status IN ('queued','running','succeeded','failed','canceled','interrupted')),
+ owner_instance_id TEXT, agent_id TEXT UNIQUE REFERENCES agents(id),
+ call_id TEXT UNIQUE REFERENCES calls(id), result TEXT, error TEXT,
+ response_hash TEXT, result_hash TEXT, report_sha256 TEXT, report_bytes INTEGER,
+ report_record_hash TEXT, integrity_valid INTEGER NOT NULL DEFAULT 1 CHECK(integrity_valid IN (0,1)),
+ outcome_unknown INTEGER NOT NULL DEFAULT 0 CHECK(outcome_unknown IN (0,1)),
+ created_at TEXT NOT NULL, claimed_at TEXT, started_at TEXT, ended_at TEXT,
+ UNIQUE(request_id,worker_key)
+);
+CREATE INDEX IF NOT EXISTS question_dispatch_attempts_run ON question_dispatch_attempts(run_id);
+CREATE TABLE IF NOT EXISTS dispatch_questions (
+ id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ group_request_id TEXT NOT NULL REFERENCES question_dispatch_jobs(request_id),
+ question_hash TEXT NOT NULL, worker_key TEXT NOT NULL,
+ source_run_id TEXT NOT NULL REFERENCES runs(id),
+ source_attempt_id TEXT NOT NULL UNIQUE REFERENCES question_dispatch_attempts(id),
+ source_agent_id TEXT NOT NULL REFERENCES agents(id), source_call_id TEXT NOT NULL REFERENCES calls(id),
+ input_hash TEXT NOT NULL, model_id TEXT NOT NULL, question TEXT NOT NULL, reason TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state IN ('pending','answered','dismissed')),
+ answer_request_id TEXT UNIQUE REFERENCES question_dispatch_jobs(request_id),
+ answer_run_id TEXT UNIQUE REFERENCES runs(id), created_at TEXT NOT NULL,
+ answered_at TEXT, dismissed_at TEXT, UNIQUE(group_request_id,worker_key)
+);
+CREATE INDEX IF NOT EXISTS dispatch_questions_task ON dispatch_questions(task_id);
+CREATE TABLE IF NOT EXISTS dispatch_question_dismissals (
+ request_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ group_request_id TEXT NOT NULL REFERENCES question_dispatch_jobs(request_id),
+ question_id TEXT NOT NULL UNIQUE REFERENCES dispatch_questions(id), question_hash TEXT NOT NULL,
+ state TEXT NOT NULL CHECK(state='applied'), created_at TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS question_dispatch_job_integrity
+ AFTER UPDATE OF candidate,candidate_hash,projection,projection_hash,task_id,stage,group_request_id
+ ON question_dispatch_jobs
+ WHEN OLD.candidate IS NOT NEW.candidate OR OLD.candidate_hash IS NOT NEW.candidate_hash
+   OR OLD.projection IS NOT NEW.projection OR OLD.projection_hash IS NOT NEW.projection_hash
+   OR OLD.task_id IS NOT NEW.task_id OR OLD.stage IS NOT NEW.stage
+   OR OLD.group_request_id IS NOT NEW.group_request_id
+ BEGIN
+  UPDATE question_dispatch_jobs SET integrity_valid=0 WHERE request_id=NEW.request_id;
+ END;
+CREATE TRIGGER IF NOT EXISTS question_dispatch_attempt_identity_integrity
+ AFTER UPDATE OF request_id,group_request_id,task_id,run_id,worker_key,attempt,input_hash,model_id
+ ON question_dispatch_attempts
+ WHEN OLD.request_id IS NOT NEW.request_id OR OLD.group_request_id IS NOT NEW.group_request_id
+   OR OLD.task_id IS NOT NEW.task_id OR OLD.run_id IS NOT NEW.run_id
+   OR OLD.worker_key IS NOT NEW.worker_key OR OLD.attempt IS NOT NEW.attempt
+   OR OLD.input_hash IS NOT NEW.input_hash OR OLD.model_id IS NOT NEW.model_id
+ BEGIN
+  UPDATE question_dispatch_attempts SET integrity_valid=0 WHERE id=NEW.id;
+ END;
+CREATE TRIGGER IF NOT EXISTS question_dispatch_run_hash_integrity
+ AFTER UPDATE OF run_hash ON question_dispatch_jobs
+ WHEN OLD.run_hash IS NOT NULL AND OLD.run_hash IS NOT NEW.run_hash
+ BEGIN
+  UPDATE question_dispatch_jobs SET integrity_valid=0 WHERE request_id=NEW.request_id;
+ END;
+CREATE TRIGGER IF NOT EXISTS question_dispatch_result_integrity
+ AFTER UPDATE OF result,response_hash,result_hash,report_sha256,report_bytes,report_record_hash
+ ON question_dispatch_attempts
+ WHEN OLD.result IS NOT NULL AND (
+   OLD.result IS NOT NEW.result OR OLD.response_hash IS NOT NEW.response_hash
+   OR OLD.result_hash IS NOT NEW.result_hash OR OLD.report_sha256 IS NOT NEW.report_sha256
+   OR OLD.report_bytes IS NOT NEW.report_bytes OR OLD.report_record_hash IS NOT NEW.report_record_hash)
+ BEGIN
+  UPDATE question_dispatch_attempts SET integrity_valid=0 WHERE id=NEW.id;
+ END;
+CREATE TRIGGER IF NOT EXISTS question_dispatch_question_integrity
+ AFTER UPDATE OF task_id,group_request_id,question_hash,worker_key,source_run_id,
+   source_attempt_id,source_agent_id,source_call_id,input_hash,model_id,question,reason
+ ON dispatch_questions
+ WHEN OLD.task_id IS NOT NEW.task_id OR OLD.group_request_id IS NOT NEW.group_request_id
+   OR OLD.question_hash IS NOT NEW.question_hash OR OLD.worker_key IS NOT NEW.worker_key
+   OR OLD.source_run_id IS NOT NEW.source_run_id OR OLD.source_attempt_id IS NOT NEW.source_attempt_id
+   OR OLD.source_agent_id IS NOT NEW.source_agent_id OR OLD.source_call_id IS NOT NEW.source_call_id
+   OR OLD.input_hash IS NOT NEW.input_hash OR OLD.model_id IS NOT NEW.model_id
+   OR OLD.question IS NOT NEW.question OR OLD.reason IS NOT NEW.reason
+ BEGIN
+  UPDATE question_dispatch_jobs SET integrity_valid=0 WHERE request_id=OLD.group_request_id;
+ END;
+CREATE TRIGGER IF NOT EXISTS question_dispatch_agent_integrity
+ AFTER UPDATE OF run_id,step_key,role,title,objective,model_id,output ON agents
+ WHEN OLD.run_id IS NOT NEW.run_id OR OLD.step_key IS NOT NEW.step_key
+   OR OLD.role IS NOT NEW.role OR OLD.title IS NOT NEW.title OR OLD.objective IS NOT NEW.objective
+   OR OLD.model_id IS NOT NEW.model_id OR (OLD.output IS NOT NULL AND OLD.output IS NOT NEW.output)
+ BEGIN
+  UPDATE question_dispatch_attempts SET integrity_valid=0 WHERE agent_id=OLD.id;
+ END;
+CREATE TRIGGER IF NOT EXISTS question_dispatch_artifact_integrity
+ AFTER UPDATE OF run_id,agent_id,title,kind,content,source_artifact_id,created_at ON artifacts
+ WHEN OLD.run_id IS NOT NEW.run_id OR OLD.agent_id IS NOT NEW.agent_id
+   OR OLD.title IS NOT NEW.title OR OLD.kind IS NOT NEW.kind OR OLD.content IS NOT NEW.content
+   OR OLD.source_artifact_id IS NOT NEW.source_artifact_id OR OLD.created_at IS NOT NEW.created_at
+ BEGIN
+  UPDATE question_dispatch_attempts SET integrity_valid=0
+   WHERE json_extract(result,'$.artifact_id')=OLD.id;
+ END;
 """
 
 
@@ -435,6 +552,8 @@ class Store:
             ("worker_dispatch_jobs", "worker_dispatch_request_conflict"),
             ("question_run_jobs", "worker_question_request_conflict"),
             ("worker_question_dismissals", "worker_question_request_conflict"),
+            ("question_dispatch_jobs", "question_dispatch_request_conflict"),
+            ("dispatch_question_dismissals", "question_dispatch_request_conflict"),
             ("task_plan_operations", "task_plan_request_conflict"),
             ("task_plan_revision_operations", "task_plan_request_conflict"),
         ):
@@ -972,6 +1091,8 @@ class Store:
             raise ValueError("worker_dispatch_recovery_unsupported")
         if execution.actions["resume"] == "unsupported" and execution.mode == "question-worker-v1":
             raise ValueError("worker_question_recovery_unsupported")
+        if execution.actions["resume"] == "unsupported" and execution.mode == "question-workers-v1":
+            raise ValueError("question_dispatch_recovery_unsupported")
         facts = [
             [decode(row) for row in db.execute(f"SELECT * FROM {table} WHERE run_id=?", (identifier,))]
             for table in ("agents", "calls", "artifacts")
@@ -1319,8 +1440,10 @@ class Store:
                 mode = recorded_mode(context)
                 from .bounded_workers import require_no_lock as require_worker_no_lock
                 require_worker_no_lock(
-                    db, row["task_id"], row["request_id"] if mode in {"bounded-workers-v1", "question-worker-v1"} else None,
+                    db, row["task_id"], row["request_id"] if mode in {"bounded-workers-v1", "question-worker-v1", "question-workers-v1"} else None,
                 )
+                if mode == "question-workers-v1":
+                    self.question_dispatch_service.admit_run(db, run, untouched=True)
                 if mode == "question-worker-v1":
                     from .worker_questions import require_no_lock as require_question_no_lock
                     require_question_no_lock(db, row["task_id"], row["request_id"])
@@ -1380,6 +1503,9 @@ class Store:
                 if isinstance(context, dict) and context.get("mode") == "bounded-workers-v1":
                     from .bounded_workers import settle_parent
                     settle_parent(db, row["id"], "failed", code)
+                if isinstance(context, dict) and context.get("mode") == "question-workers-v1":
+                    from .question_dispatch import settle_parent as settle_question_parent
+                    settle_question_parent(db, row["id"], "failed", code)
                 db.execute("UPDATE runs SET status='failed',error=?,ended_at=? WHERE id=?",
                            (code, now(), row["id"]))
                 self.event(db, "run.failed", {
@@ -1431,8 +1557,13 @@ class Store:
             from .bounded_workers import require_no_lock as require_worker_no_lock
             mode = recorded_mode(run.get("context"))
             require_worker_no_lock(
-                db, run["task_id"], run["request_id"] if mode in {"bounded-workers-v1", "question-worker-v1"} else None,
+                db, run["task_id"], run["request_id"] if mode in {"bounded-workers-v1", "question-worker-v1", "question-workers-v1"} else None,
             )
+            question_dispatch_attempt = None
+            if mode == "question-workers-v1":
+                question_dispatch_attempt = self.question_dispatch_service.before_call(
+                    db, run, agent, model, input_hash,
+                )
             if mode == "question-worker-v1":
                 from .worker_questions import require_no_lock as require_question_no_lock
                 from .worker_questions import _load as load_question_candidate
@@ -1521,6 +1652,14 @@ class Store:
                 )
                 if changed.rowcount != 1:
                     raise ValueError("worker_question_call_exists")
+            if question_dispatch_attempt is not None:
+                changed = db.execute(
+                    "UPDATE question_dispatch_attempts SET call_id=?,started_at=? "
+                    "WHERE id=? AND status='running' AND call_id IS NULL",
+                    (identifier, now(), question_dispatch_attempt["id"]),
+                )
+                if changed.rowcount != 1:
+                    raise ValueError("question_dispatch_attempt_call_exists")
             payload = {"model": model["model"], "attempt": attempt, "agent_id": agent["id"]}
             if worker_attempt is not None:
                 payload.update({
@@ -1528,6 +1667,14 @@ class Store:
                     "dispatch_id": worker_attempt["id"],
                     "worker_key": worker_attempt["worker_key"],
                     "input_hash": worker_attempt["input_hash"],
+                })
+            if question_dispatch_attempt is not None:
+                payload.update({
+                    "request_id": question_dispatch_attempt["request_id"],
+                    "dispatch_id": question_dispatch_attempt["id"],
+                    "group_request_id": question_dispatch_attempt["group_request_id"],
+                    "worker_key": question_dispatch_attempt["worker_key"],
+                    "input_hash": question_dispatch_attempt["input_hash"],
                 })
             self.event(db, "model.started", payload, run_id, identifier)
         return identifier
@@ -1551,6 +1698,16 @@ class Store:
                        (dump(error_detail or {}), identifier))
             from .pi_tool_runs import unknown_call
             current = db.execute("SELECT * FROM calls WHERE id=?", (identifier,)).fetchone()
+            question_dispatch_attempt = db.execute(
+                "SELECT * FROM question_dispatch_attempts WHERE call_id=?", (identifier,),
+            ).fetchone()
+            if question_dispatch_attempt is not None:
+                from .bounded_workers import _unknown_call as dispatch_unknown_call
+                if dispatch_unknown_call(current):
+                    db.execute("UPDATE question_dispatch_jobs SET outcome_unknown=1 WHERE request_id=?",
+                               (question_dispatch_attempt["request_id"],))
+                    db.execute("UPDATE question_dispatch_attempts SET outcome_unknown=1 WHERE id=?",
+                               (question_dispatch_attempt["id"],))
             question_job = db.execute(
                 "SELECT * FROM question_run_jobs WHERE run_id=?", (row["run_id"],)
             ).fetchone()
@@ -1632,6 +1789,9 @@ class Store:
             if worker_job is not None and status in TERMINAL | {"interrupted"}:
                 from .bounded_workers import settle_parent
                 settle_parent(db, identifier, status, error)
+            if status in TERMINAL | {"interrupted"}:
+                from .question_dispatch import settle_parent as settle_question_parent
+                settle_question_parent(db, identifier, status, error)
             db.execute("UPDATE runs SET status=?,error=?,ended_at=? WHERE id=?",
                        (status, error, now() if status in TERMINAL else None, identifier))
             db.execute("UPDATE agents SET status=?,ended_at=? WHERE run_id=? AND status='running'",
@@ -1680,6 +1840,14 @@ class Store:
             )
             if job is None or unknown:
                 raise ValueError("worker_question_outcome_unknown_get_only")
+        if execution.mode == "question-workers-v1":
+            from .question_dispatch import public_job, job_unknown as dispatch_unknown
+            job = db.execute("SELECT * FROM question_dispatch_jobs WHERE run_id=?", (identifier,)).fetchone()
+            if job is None:
+                raise ValueError("question_dispatch_receipt_inconsistent")
+            public_job(db, job)
+            if dispatch_unknown(db, job):
+                raise ValueError("question_dispatch_outcome_unknown_get_only")
         if action == "resume":
             self._require_no_recovery_intent(db, identifier, own_intent_id)
             dependencies = self._require_no_task_turn(db, row["task_id"])
@@ -1721,6 +1889,9 @@ class Store:
                 "WHERE run_id=? AND status='queued'",
                 (now(), identifier),
             )
+        if execution.mode == "question-workers-v1" and dst == "canceled":
+            from .question_dispatch import settle_parent as settle_question_parent
+            settle_question_parent(db, identifier, "canceled", "parent_canceled")
         self.event(db, f"control.{action}", {"from": src, "to": dst, "replay_acknowledged": acknowledge},
                    identifier, actor="user")
         if action == "resume" and dependencies is not None:
@@ -1729,6 +1900,8 @@ class Store:
 
     def recover(self):
         with self.transaction() as db:
+            from .question_dispatch import recover as recover_question_dispatch
+            recover_question_dispatch(db)
             intents = db.execute("SELECT * FROM recovery_intents WHERE state='applying'").fetchall()
             for row in intents:
                 self._settle_recovery_intent(

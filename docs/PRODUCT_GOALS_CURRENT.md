@@ -1,9 +1,18 @@
 # mybot 当前产品目标与交付任务
 
-更新：2026-11-30（Asia/Singapore）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
+更新：2026-11-30（America/Los_Angeles）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
 这是产品优先级调整，不新增119项工程台账，也不把规划写成已实现。
 
 ## 最新产品反馈
+
+2026-11-30用户明确“多agent实现”，交付并启用双Worker问答整合。
+[ADR-0043](decisions/ADR-0043-question-dispatch-groups.md)及
+[计划](CORE_QUESTION_DISPATCH_PLAN_2026-11-30.md)冻结双Worker独立提问、各一次人答新Run、
+组内跨Run双报告审查与Task依赖，旧C02/C03合同保留。最终16生产流程/48几何/148PNG、
+主8GET-only与原列原行不变通过；原始全量与修后定向测试分别留证，不拼成新全量绿。
+每组最多4次分别授权请求，不共享兄弟资料/隐式历史；unknown原ID锁、known问题可非执行
+放弃，报告接受不等于Task验收。19包/119历史计数不按Agent/测试数自动减少；
+下一核心为C04显式Task验收，更多决定类型/长期会话与真实环境认证仍待。
 
 2026-11-30用户再次“继续”，交付并启用C03首个单Worker提问/人工回答新Run切片。
 [ADR-0042](decisions/ADR-0042-bounded-worker-questions.md)与
@@ -154,7 +163,7 @@ Cindy的任务接力、OpenMausBot的会话管理、nanoMuse的自托管控制�
 | 项目与任务 | 根→子→孙有界嵌套、每层2–8真实Task、不可变计划修订/历史、祖先门禁与父收尾证据、AI建议草稿与人工发布 | 跨层依赖/自动调度、团队分工及通用Task验收状态 |
 | 任务持续工作 | 持久消息、选单条补充与同Task前轮成果，核对正文/来源后冻结到下一研究Run；原快照保留 | 没有自动历史、长期记忆、旧patch自动应用或通用聊天执行器 |
 | 研发实现与验证 | 固定unittest/pytest/node:test隔离修改/有限修正、checkpoint接续；当前基线变化可人工全文解决并重新验证，累计/增量/来源分开 | 更多runtime/项目依赖/可写fixture、路径增删/rename/自动行合并、原项目应用/合并、真实模型效果与规模验收 |
-| 多Agent执行 | 固定研究流程/真实Port、同Task双worker独立派发/报告；新增单Worker持久提问、人答冻结后独立新Run与原ID恢复 | 双Worker提问整合、多实例租约/主机liveness、长期Agent、更多决定类型及任意流程 |
+| 多Agent执行 | 固定研究流程/真实Port、同Task双worker独立派发/报告；单/双Worker持久提问、人答冻结后独立新Run、原ID恢复与跨Run双报告依赖门禁 | 多实例租约/主机liveness、长期Agent、更多决定类型及任意流程 |
 | 可视化 | Task/Run/Agent/Call/Artifact，固定阶段配置、版本历史与运行快照、预算和已知用量 | 任意DAG编辑、插件执行及更多Workflow对象 |
 | 模型 | Codex CLI、OpenAI-compatible和受限Pi SDK文本适配；新增独立Pi冻结快照只读工具Run，逐Call/工具事件；实际用量/cache口径 | Pi更广工具/长期会话、其他Provider/native协议、账单对账、真实模型效果认证 |
 | 多端 | 单Task配对/到期/撤销、历史/位置接续；owner可将精确prepared下一轮一次授权给设备，设备再确认启动；未知原ID核对 | 通用执行控制/租约、跨设备草稿/更广未决请求、远程HTTPS/网络、执行迁移和手机真机认证 |

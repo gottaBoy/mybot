@@ -14,6 +14,7 @@ import { statusText, statusTone, type Copy } from './state'
 import { runStageTitle } from './run-stages'
 import { workerDispatchRunFacts } from './WorkerDispatchRunFacts'
 import { questionRunFacts } from './QuestionRunFacts'
+import { QuestionDispatchRunFacts } from './QuestionDispatchFacts'
 
 export function RunGraph({
   detail,
@@ -35,6 +36,8 @@ export function RunGraph({
         )?.key) ?? detail.harness.stages[0]?.key,
   )
   const [zoom, setZoom] = useState(100)
+  if (detail.run.context.mode === 'question-workers-v1')
+    return <QuestionDispatchRunFacts detail={detail} t={t} onCall={onCalls} onArtifact={onArtifact} />
   if (detail.run.context.mode === 'question-worker-v1') {
     const { candidate, projection } = questionRunFacts(detail)!
     return (

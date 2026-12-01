@@ -370,7 +370,8 @@ def locked_job(db, task_id, own_request_id=None):
     return None
 
 
-def require_no_lock(db, task_id, own_request_id=None, own_question_request_id=None, own_question_id=None):
+def require_no_lock(db, task_id, own_request_id=None, own_question_request_id=None, own_question_id=None,
+                    own_question_dispatch_id=None, own_question_dispatch_group=None):
     from .worker_questions import require_no_lock as require_question_no_lock
     question_request = own_question_request_id or own_request_id
     if question_request:
@@ -383,7 +384,11 @@ def require_no_lock(db, task_id, own_request_id=None, own_question_request_id=No
                 own_question_id = json.loads(row["candidate"])["snapshot"]["reply"]["question_id"]
             except (TypeError, ValueError, KeyError):
                 raise WorkerDispatchError("worker_question_receipt_inconsistent")
-    require_question_no_lock(db, task_id, question_request, own_question_id)
+    require_question_no_lock(
+        db, task_id, question_request, own_question_id,
+        own_question_dispatch_id=own_question_dispatch_id or own_request_id,
+        own_question_dispatch_group=own_question_dispatch_group,
+    )
     row = locked_job(db, task_id, own_request_id)
     if row is not None:
         raise WorkerDispatchError("worker_dispatch_prepared_or_unknown_pending")

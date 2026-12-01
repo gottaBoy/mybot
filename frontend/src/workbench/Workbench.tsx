@@ -262,6 +262,11 @@ export function Workbench() {
     [],
   )
   useEffect(() => {
+    const changed = () => { void refresh() }
+    window.addEventListener('mybot:question-dispatch-changed', changed)
+    return () => window.removeEventListener('mybot:question-dispatch-changed', changed)
+  }, [refresh])
+  useEffect(() => {
     const sync = (event?: Event) => {
       if (event && !allowWorkbenchNavigation(event)) return
       const next = readListLocation(location.href)

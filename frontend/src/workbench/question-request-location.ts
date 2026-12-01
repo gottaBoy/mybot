@@ -23,15 +23,21 @@ export function admitQuestionRequest({
   taskId: string
   location: TaskWorkspaceLocation
   requestId: string
-  kind: 'job' | 'dismiss'
+  kind: 'job' | 'dismiss' | 'dispatch' | 'dispatchAction' | 'dispatchDismiss'
   push: (href: string, options?: { replace?: boolean }) => boolean
   canOpen: () => boolean
 }) {
   if (location.error || !/^[A-Za-z0-9_-]{8,100}$/.test(requestId)) return false
-  const current =
-    kind === 'job'
-      ? location.questionRequestId
-      : location.questionDismissRequestId
+  const field = {
+    job: 'questionRequestId',
+    dismiss: 'questionDismissRequestId',
+    dispatch: 'questionDispatchRequestId',
+    dispatchAction: 'questionDispatchActionRequestId',
+    dispatchDismiss: 'questionDispatchDismissRequestId',
+  } as const
+  const current = location[field[kind]]
+  const promoting = kind === 'dispatchAction' && location.questionDispatchRequestId === requestId
+  if (kind === 'dispatchAction' && !promoting && current !== requestId) return false
   const others = [
     location.pendingRequestId,
     location.codingRequestId,
@@ -39,9 +45,8 @@ export function admitQuestionRequest({
     location.suggestionRequestId,
     location.piToolRequestId,
     location.workerDispatchRequestId,
-    kind === 'job'
-      ? location.questionDismissRequestId
-      : location.questionRequestId,
+    ...Object.values(field).filter((key) => key !== field[kind] &&
+      !(promoting && key === 'questionDispatchRequestId')).map((key) => location[key]),
   ]
   if (others.some((value) => value !== undefined)) return false
   if (current === requestId) return true
@@ -49,9 +54,7 @@ export function admitQuestionRequest({
   const href = taskWorkspaceHref(taskId, {
     tab: location.tab,
     runId: location.runId,
-    ...(kind === 'job'
-      ? { questionRequestId: requestId }
-      : { questionDismissRequestId: requestId }),
+    [field[kind]]: requestId,
   })
   return navigateQuestionResult(href, push, canOpen)
 }

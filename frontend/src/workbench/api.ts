@@ -38,7 +38,7 @@ export type Run = {
   status: string
   created_at: string
   run_kind?: 'execution' | 'plan_suggestion'
-  error?: string
+  error?: string | null
   source_run_id?: string | null
 }
 export type Backend = {
@@ -96,6 +96,7 @@ export type Bootstrap = {
     execution_contract_v1?: boolean
     worker_dispatch_v1?: boolean
     worker_questions_v1?: boolean
+    question_dispatch_v1?: boolean
   }
 }
 export type Snapshot = {
@@ -121,7 +122,7 @@ export type Call = {
   duration_ms: number | null
   input_tokens: number | null
   output_tokens: number | null
-  error?: string
+  error?: string | null
   error_detail: Record<string, unknown>
 }
 export type Artifact = {
@@ -151,6 +152,7 @@ export type RunDetail = {
       plan_suggestion?: unknown
       worker_dispatch?: unknown
       question_run?: unknown
+      question_dispatch?: unknown
     }
   }
   task: Task
@@ -162,9 +164,9 @@ export type RunDetail = {
     title: string
     objective: string
     status: string
-    output?: string
+    output?: string | null
     model_id: string
-    source_agent_id?: string
+    source_agent_id?: string | null
   }>
   calls: Call[]
   artifacts: Artifact[]
@@ -180,6 +182,7 @@ export type RunDetail = {
   execution?: unknown
   worker_dispatch?: unknown
   question_run?: unknown
+  question_dispatch?: unknown
   harness: {
     stages: Array<{
       key: string

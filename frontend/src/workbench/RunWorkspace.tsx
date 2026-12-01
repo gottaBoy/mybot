@@ -57,6 +57,15 @@ import {
 } from './WorkerDispatchRunFacts'
 import { QuestionRunFacts, questionRunFacts } from './QuestionRunFacts'
 import {
+  assertDispatchRunGroup,
+  QuestionDispatchGroupPanel,
+  QuestionDispatchRunFacts,
+  questionDispatchRunFacts,
+  useDispatchGroupFacts,
+} from './QuestionDispatchFacts'
+import { isTaskReadIdentifier } from './task-query'
+import { allowWorkbenchNavigation, WORKBENCH_NAVIGATION_EVENT } from './navigation-guard'
+import {
   activeStatuses,
   errorText,
   preferredArtifact,
@@ -88,6 +97,7 @@ export function RunWorkspace({
   expectedTaskId,
   initialTab = 'work',
   executionContractRequired = false,
+  presentedDispatchGroupId,
 }: {
   runId?: string
   t: Copy
@@ -97,6 +107,7 @@ export function RunWorkspace({
   expectedTaskId?: string
   initialTab?: 'work' | 'artifacts'
   executionContractRequired?: boolean
+  presentedDispatchGroupId?: string
 }) {
   const [detail, setDetail] = useState<RunDetail | null>(null)
   const [error, setError] = useState('')
@@ -143,6 +154,37 @@ export function RunWorkspace({
       admission.current.blocked = true
     }
   }
+  const dispatchProjection = detail && !executionError ? questionDispatchRunFacts(detail)?.projection : undefined
+  const dispatchGroupRead = useDispatchGroupFacts(
+    dispatchProjection?.task_id, dispatchProjection?.group_request_id, detail,
+  )
+  let dispatchGroupError = Boolean(dispatchGroupRead.error)
+  if (dispatchProjection) {
+    if (!dispatchGroupRead.facts || dispatchGroupRead.busy) admission.current.blocked = true
+    else {
+      try { assertDispatchRunGroup(detail!, dispatchGroupRead.facts) }
+      catch { dispatchGroupError = true }
+    }
+    if (dispatchGroupError) admission.current.blocked = true
+  }
+  useEffect(() => {
+    if (detail?.run.context.mode !== 'question-workers-v1') return
+    const select = (event?: Event) => {
+      if (event && !allowWorkbenchNavigation(event)) return
+      const url = new URL(window.location.href)
+      const [route, query = ''] = url.hash.slice(1).split('?')
+      if (route !== `run/${encodeURIComponent(runId ?? '')}`) return
+      const params = new URLSearchParams(query)
+      const artifacts = params.getAll('runArtifact'), calls = params.getAll('runCall')
+      if (artifacts.length + calls.length !== 1) return
+      const artifact = artifacts[0], call = calls[0]
+      if (artifact && isTaskReadIdentifier(artifact)) { setArtifactId(artifact); setTab('artifacts') }
+      if (call && isTaskReadIdentifier(call)) { setCallId(call); setTab('calls') }
+    }
+    select()
+    window.addEventListener(WORKBENCH_NAVIGATION_EVENT, select)
+    return () => window.removeEventListener(WORKBENCH_NAVIGATION_EVENT, select)
+  }, [runId, detail?.run.context.mode])
   const canControl = (control: RunControl, sourceId = runId) => {
     const current = admission.current
     return (
@@ -197,6 +239,7 @@ export function RunWorkspace({
         if (next.run.context.mode === 'bounded-workers-v1')
           workerDispatchRunFacts(next)
         questionRunFacts(next)
+        questionDispatchRunFacts(next)
         if (next.run.context.task_dependencies !== undefined)
           parseAnyDependencyGate(
             next.run.context.task_dependencies,
@@ -260,6 +303,9 @@ export function RunWorkspace({
       if (admission.current.runId !== sourceId) return
       setConfirmCancel(false)
       await refresh()
+      if (admission.current.runId === sourceId &&
+          admission.current.detail?.run.context.mode === 'question-workers-v1')
+        window.dispatchEvent(new Event('mybot:question-dispatch-changed'))
     } catch (reason) {
       if (admission.current.runId !== sourceId) return
       if (reason instanceof ApiError && [401, 403, 404].includes(reason.status))
@@ -315,6 +361,7 @@ export function RunWorkspace({
   const piTools = run.context.mode === 'pi-tools-v1'
   const workerDispatch = run.context.mode === 'bounded-workers-v1'
   const questionWorker = run.context.mode === 'question-worker-v1'
+  const questionDispatch = run.context.mode === 'question-workers-v1'
   const controls = {
     pause: canControl('pause'),
     cancel: canControl('cancel'),
@@ -722,7 +769,9 @@ export function RunWorkspace({
         data-testid="run-workflow-binding"
       >
         <GitBranch size={16} />
-        {questionWorker ? (
+        {questionDispatch ? (
+          <AppBadge tone="neutral">{t('双 Worker 问答', 'Two-worker clarification')}</AppBadge>
+        ) : questionWorker ? (
           <AppBadge tone="neutral">{t('可提问研究', 'Research with clarification')}</AppBadge>
         ) : piTools ? (
           <AppBadge tone="neutral">
@@ -757,6 +806,20 @@ export function RunWorkspace({
           </span>
         )}
       </div>
+      {questionDispatch && (
+        <>
+          {(!embedded || presentedDispatchGroupId !== dispatchProjection?.group_request_id || dispatchGroupError) && (
+            <QuestionDispatchGroupPanel facts={dispatchGroupRead.facts} busy={dispatchGroupRead.busy}
+              error={dispatchGroupError} t={t} onRetry={dispatchGroupRead.retry} />
+          )}
+          <details className="wb-disclosure" open>
+            <summary>{t('本轮 Worker 来源与结果', 'This Run worker sources and results')}</summary>
+            <QuestionDispatchRunFacts detail={detail} t={t}
+              onCall={(id) => { setCallId(id); setTab('calls') }}
+              onArtifact={(id) => { setArtifactId(id); setTab('artifacts') }} />
+          </details>
+        </>
+      )}
       {questionWorker && (
         <details className="wb-disclosure" open>
           <summary>{t('问题来源与结果账本', 'Question source and result ledger')}</summary>
@@ -875,7 +938,7 @@ export function RunWorkspace({
           )}
         </p>
       )}
-      {!questionWorker && (run.source_run_id || detail.retry_runs.length > 0) && (
+      {!questionWorker && !questionDispatch && (run.source_run_id || detail.retry_runs.length > 0) && (
         <div className="wb-lineage">
           <GitBranch size={15} />
           {run.source_run_id && (
@@ -891,7 +954,7 @@ export function RunWorkspace({
           ))}
         </div>
       )}
-      {!workerDispatch && !questionWorker && (
+      {!workerDispatch && !questionWorker && !questionDispatch && (
         <section
           className="wb-workflow"
           aria-label={t('Agent 工作阶段', 'Agent work stages')}

@@ -280,6 +280,10 @@ class WorkflowService:
     @classmethod
     def existing(cls, db, request_id, kind, candidate_hash):
         receipt = cls.operation_row(db, request_id)
+        if receipt is None:
+            for table in ("question_dispatch_jobs", "dispatch_question_dismissals"):
+                if db.execute(f"SELECT 1 FROM {table} WHERE request_id=?", (request_id,)).fetchone():
+                    raise WorkflowError("question_dispatch_request_conflict")
         if receipt is None and db.execute(
             "SELECT 1 FROM worker_dispatch_jobs WHERE request_id=?", (request_id,),
         ).fetchone():

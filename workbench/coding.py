@@ -151,6 +151,8 @@ class CodingService:
         if config.continuation is None or config.continuation.reconciliation is not None:
             raise CodingError("coding_reconciliation_input_invalid", 422)
         with self.reader() as db:
+            from .question_dispatch import require_no_lock as require_dispatch_no_lock
+            require_dispatch_no_lock(db, task_id)
             task, project, records, model = self.inputs(db, task_id, config)
             selected, record, origin = read_checkpoint_source(db, task_id, config.continuation.checkpoint)
             return comparison(task, project, config.model_dump(exclude_none=True), selected, record, origin, records, model)
@@ -203,6 +205,8 @@ class CodingService:
 
     def preview(self, task_id, body):
         with self.reader() as db:
+            from .question_dispatch import require_no_lock as require_dispatch_no_lock
+            require_dispatch_no_lock(db, task_id)
             candidate = self.build(db, task_id, body)
         return public_candidate(candidate)
 

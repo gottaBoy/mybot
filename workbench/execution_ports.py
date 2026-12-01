@@ -12,6 +12,7 @@ from .execution_contracts import (
     MODE_PI,
     MODE_WORKERS,
     MODE_QUESTIONS,
+    MODE_QUESTION_DISPATCH,
     MODE_SUGGESTION,
     ModelBinding,
     resolve_execution,
@@ -160,6 +161,7 @@ def mode_ports(
     pi_tools: Any,
     workers: Any = None,
     questions: Any = None,
+    question_dispatch: Any = None,
 ) -> HarnessPortRegistry:
     values = {
         DEFAULT_MODE: HarnessPort(DEFAULT_MODE, research),
@@ -171,6 +173,8 @@ def mode_ports(
         values[MODE_WORKERS] = HarnessPort(MODE_WORKERS, workers)
     if questions is not None:
         values[MODE_QUESTIONS] = HarnessPort(MODE_QUESTIONS, questions)
+    if question_dispatch is not None:
+        values[MODE_QUESTION_DISPATCH] = HarnessPort(MODE_QUESTION_DISPATCH, question_dispatch)
     return HarnessPortRegistry(values)
 
 

@@ -1,9 +1,10 @@
 import type { RunDetail } from './api'
 import { isTaskReadIdentifier } from './task-query'
 import { questionRunFacts } from './QuestionRunFacts'
+import { questionDispatchRunFacts } from './QuestionDispatchFacts'
 
 export type ExecutionProjection = {
-  schema_version: 1 | 2 | 3
+  schema_version: 1 | 2 | 3 | 4
   harness: {
     id:
       | 'local-superagent'
@@ -12,6 +13,7 @@ export type ExecutionProjection = {
       | 'pi-tools-v1'
       | 'bounded-workers-v1'
       | 'question-worker-v1'
+      | 'question-workers-v1'
     version: 1
   }
   actions: {
@@ -56,7 +58,8 @@ export function recordedExecutionMode(context: unknown) {
     value.mode === 'plan-suggestion-v1' ||
     value.mode === 'pi-tools-v1' ||
     value.mode === 'bounded-workers-v1' ||
-    value.mode === 'question-worker-v1'
+    value.mode === 'question-worker-v1' ||
+    value.mode === 'question-workers-v1'
   )
     return value.mode
   throw new Error('run_execution_mode_invalid')
@@ -85,8 +88,9 @@ export function recordedRunExecution(
     throw new Error('run_execution_identity_invalid')
   const mode = recordedExecutionMode(detail.run.context)
   questionRunFacts(detail)
+  const dispatchFacts = questionDispatchRunFacts(detail)
   if (!Object.hasOwn(detail, 'execution')) {
-    if (required || mode === 'question-worker-v1')
+    if (required || mode === 'question-worker-v1' || mode === 'question-workers-v1')
       throw new Error('run_execution_required')
     return undefined
   }
@@ -107,7 +111,7 @@ export function recordedRunExecution(
         ? 'bounded-workers-v1'
         : mode
   const schemaVersion =
-    mode === 'question-worker-v1' ? 3 : mode === 'bounded-workers-v1' ? 2 : 1
+    mode === 'question-workers-v1' ? 4 : mode === 'question-worker-v1' ? 3 : mode === 'bounded-workers-v1' ? 2 : 1
   const expectedScope =
     mode === 'coding-v1'
       ? 'isolated_tests'
@@ -126,11 +130,16 @@ export function recordedRunExecution(
     !Array.isArray(value.models)
   )
     throw new Error('run_execution_invalid')
-
   const config = object(detail.run.config)
   const context = object(detail.run.context)
   const bindings = object(context.models)
   const roles = ['coordinator_model', 'researcher_model', 'reviewer_model']
+  if (dispatchFacts &&
+      (config.max_calls !== dispatchFacts.candidate.config.workers.length ||
+       config.parallel !== dispatchFacts.candidate.config.parallel ||
+       ['max_output_tokens', 'call_timeout_seconds', 'minutes'].some((key) =>
+         config[key] !== dispatchFacts.candidate.config[key as keyof typeof dispatchFacts.candidate.config])))
+    throw new Error('run_execution_invalid')
   if (
     mode === 'question-worker-v1' &&
     (config.max_calls !== 1 || config.parallel !== 1)
@@ -148,17 +157,19 @@ export function recordedRunExecution(
                 ? 'worker_dispatch'
                 : mode === 'question-worker-v1'
                   ? 'question_run'
+                  : mode === 'question-workers-v1'
+                    ? 'question_dispatch'
                   : 'plan_suggestion'
         ],
       )
   const ids = research
     ? roles.map((role) => identifier(config[role]))
-    : mode === 'bounded-workers-v1'
+    : mode === 'bounded-workers-v1' || mode === 'question-workers-v1'
       ? (() => {
           const workerConfig = object(candidate!.config)
           if (
             !Array.isArray(workerConfig.workers) ||
-            workerConfig.workers.length !== 2
+            workerConfig.workers.length !== (dispatchFacts?.candidate.config.workers.length ?? 2)
           )
             throw new Error('run_execution_model_invalid')
           return workerConfig.workers.map((worker) =>
@@ -172,6 +183,10 @@ export function recordedRunExecution(
     (roles.some((role) => config[role] !== ids[0]) ||
       (Object.hasOwn(config, 'model_id') && config.model_id !== ids[0]))
   )
+    throw new Error('run_execution_model_invalid')
+  if (mode === 'question-workers-v1' &&
+      (roles.some((role) => config[role] !== ids[0]) ||
+       Object.keys(bindings).length !== new Set(ids).size))
     throw new Error('run_execution_model_invalid')
   const expectedIds = [...new Set(ids)].sort(compareIds)
   if (value.models.length !== expectedIds.length)
@@ -194,15 +209,15 @@ export function recordedRunExecution(
       : 'chat_completions'
     const frozenModels: Record<string, unknown>[] = []
     if (candidate) {
-      if (mode === 'bounded-workers-v1') {
+      if (mode === 'bounded-workers-v1' || mode === 'question-workers-v1') {
         const snapshot = object(candidate.snapshot)
-        if (!Array.isArray(snapshot.workers) || snapshot.workers.length !== 2)
+        if (!Array.isArray(snapshot.workers) || snapshot.workers.length !== (dispatchFacts?.candidate.config.workers.length ?? 2))
           throw new Error('run_execution_model_invalid')
         for (const worker of snapshot.workers) {
           const requiredModel = object(object(worker).model)
           if (requiredModel.id === id) frozenModels.push(requiredModel)
         }
-        if (frozenModels.length !== 1)
+        if (mode === 'question-workers-v1' ? frozenModels.length < 1 : frozenModels.length !== 1)
           throw new Error('run_execution_model_invalid')
       } else {
         const requiredModel =
@@ -220,6 +235,7 @@ export function recordedRunExecution(
             ...(mode === 'pi-tools-v1' ||
             mode === 'bounded-workers-v1' ||
             mode === 'question-worker-v1'
+            || mode === 'question-workers-v1'
               ? []
               : ['key_env']),
           ].some((key) => typeof requiredModel[key] !== 'string') ||
@@ -244,7 +260,7 @@ export function recordedRunExecution(
       )
         throw new Error('run_execution_model_invalid')
     if (
-      mode === 'question-worker-v1' &&
+      (mode === 'question-worker-v1' || mode === 'question-workers-v1') &&
       frozenModels.some((frozen) => frozen.name !== recorded.name)
     )
       throw new Error('run_execution_model_invalid')
@@ -282,7 +298,7 @@ export function recordedRunExecution(
 export type RunControl = 'pause' | 'cancel' | 'retry' | 'resume' | 'history'
 
 export function runHasUnknownOutcome(detail: RunDetail) {
-  const unknownError = (value: string | undefined) =>
+  const unknownError = (value: string | null | undefined) =>
     !!value &&
     (value.includes('outcome_unknown') ||
       [
@@ -312,12 +328,14 @@ export function runControlAllowed(
     const { status } = detail.run
     if (control === 'cancel')
       return (
+        !(recordedExecutionMode(detail.run.context) === 'question-workers-v1' &&
+          questionDispatchRunFacts(detail)?.projection.outcome_unknown) &&
         !(
           recordedExecutionMode(detail.run.context) === 'question-worker-v1' &&
           (questionRunFacts(detail)?.projection.outcome_unknown ||
             questionRunFacts(detail)?.projection.result !== null)
         ) &&
-        (!['pi-tools-v1', 'question-worker-v1'].includes(
+        (!['pi-tools-v1', 'question-worker-v1', 'question-workers-v1'].includes(
           recordedExecutionMode(detail.run.context),
         ) ||
           (status !== 'interrupted' && !runHasUnknownOutcome(detail))) &&

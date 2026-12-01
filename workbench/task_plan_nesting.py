@@ -6,7 +6,9 @@ import json
 import sqlite3
 
 from .recovery import fingerprint
-from .task_plans import PlanDefinition, TaskPlanError, task_record, reviewed_run
+from .task_plans import (
+    PlanDefinition, TaskPlanError, task_record, reviewed_run, question_dispatch_provenance,
+)
 
 
 NESTED_CRITERION = "nested-children-and-reviewed-integration-v1"
@@ -222,7 +224,19 @@ class NestedSnapshot:
                 **reviewed, "kind": "plan" if own is not None else "run", "state": state,
                 "own_plan": own_summary,
             }
-            value["completion_hash"] = fingerprint(value)
+            group_hash = None
+            latest = reviewed.get("latest_run")
+            if latest is not None:
+                is_dispatch, job = question_dispatch_provenance(self.db, latest["id"])
+                if is_dispatch:
+                    from .question_dispatch import public_group
+                    try:
+                        if job is None or job["task_id"] != task_id:
+                            raise ValueError("question_dispatch_receipt_inconsistent")
+                        group_hash = public_group(self.db, job["group_request_id"])["report_set_hash"]
+                    except (ValueError, TypeError, KeyError):
+                        group_hash = "unavailable"
+            value["completion_hash"] = fingerprint(value if group_hash is None else [value, group_hash])
             self.outcomes[task_id] = value
             return value
         finally:

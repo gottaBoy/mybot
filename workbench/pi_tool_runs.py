@@ -336,6 +336,8 @@ class PiToolRunService:
 
     def preview(self, task_id, config):
         with self.reader() as db:
+            from .question_dispatch import require_no_lock as require_dispatch_no_lock
+            require_dispatch_no_lock(db, task_id)
             candidate = self.build(db, task_id, config)
             return public_candidate(candidate)
 

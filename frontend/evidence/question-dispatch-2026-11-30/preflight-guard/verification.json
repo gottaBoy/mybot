@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-01T02:43:16.153Z",
+  "status": "passed",
+  "backendPort": 4195,
+  "frontendPort": 5195,
+  "buildHash": "4b34cf40b290c027c8ac32ba777524b38f82cadced9b914a66bccfcc56addc3b",
+  "childExitCode": 1,
+  "existingListenerPreserved": true,
+  "noFixtureStarted": true,
+  "noFalseCleanupClaim": true,
+  "backendClosed": true,
+  "frontendClosed": true,
+  "output": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-question-dispatch.mjs:485:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.21.0\n"
+}

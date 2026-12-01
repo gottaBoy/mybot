@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '../src/workbench/api'
 import { RunWorkspace } from '../src/workbench/RunWorkspace'
 import { executionDetail, type FixtureMode } from './execution-fixture'
+import { dispatchCandidate, dispatchDetail, dispatchGroup, dispatchJob, questionTask } from './question-dispatch-test-data'
 
 const m = vi.hoisted(() => ({
   states: [] as any[],
@@ -20,6 +21,7 @@ const m = vi.hoisted(() => ({
   recovery: undefined as any,
   api: vi.fn(),
   post: vi.fn(),
+  groupRead: {} as any,
 }))
 vi.mock('react', async () => ({
   ...(await vi.importActual<typeof import('react')>('react')),
@@ -74,6 +76,7 @@ vi.mock('../src/components/ui', () => ({
     return null
   },
   AppSelect: () => null,
+  AppLoading: () => null,
   AppDialog: (props: any) => createElement('section', null, props.children),
 }))
 vi.mock('../src/components/ui/Avatars', () => ({ AppAvatarGroup: () => null }))
@@ -84,6 +87,10 @@ vi.mock('../src/workbench/api', async () => ({
   )),
   api: (...args: any[]) => m.api(...args),
   post: (...args: any[]) => m.post(...args),
+}))
+vi.mock('../src/workbench/QuestionDispatchFacts', async () => ({
+  ...(await vi.importActual<typeof import('../src/workbench/QuestionDispatchFacts')>('../src/workbench/QuestionDispatchFacts')),
+  useDispatchGroupFacts: () => m.groupRead,
 }))
 let props: Parameters<typeof RunWorkspace>[0]
 function render() {
@@ -118,8 +125,10 @@ beforeEach(() => {
   m.pending = []
   m.api.mockReset()
   m.post.mockReset().mockResolvedValue({})
+  m.groupRead = { retry: vi.fn() }
   vi.useFakeTimers()
-  vi.stubGlobal('window', { setInterval, clearInterval })
+  vi.stubGlobal('window', { setInterval, clearInterval, location: { href: 'http://localhost/#run/run-initial' },
+    addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn() })
   vi.stubGlobal('document', { hidden: false })
   props = {
     runId: 'run-a',
@@ -130,6 +139,76 @@ beforeEach(() => {
     executionContractRequired: true,
   }
   load()
+})
+
+describe('schema4 Run group admission and exact source links', () => {
+  function queued() {
+    const detail = dispatchDetail()
+    detail.run.status = 'queued'
+    detail.agents = []; detail.calls = []
+    const projection = detail.question_dispatch as any
+    projection.workers.forEach((attempt: any) => {
+      attempt.status = 'queued'; attempt.result = null; attempt.owner_instance_id = null
+      attempt.agent_id = null; attempt.call_id = null
+      attempt.claimed_at = null; attempt.started_at = null; attempt.ended_at = null
+    })
+    const source = dispatchJob('applied')
+    source.run!.status = 'queued'
+    source.workers = projection.workers
+    const group = dispatchGroup()
+    group.workers.forEach((worker) => { worker.question = null; worker.initial_status = 'queued' })
+    group.pending_questions = 0; group.active_run_ids = ['run-initial']
+    const facts = { source, group, initial: { detail, candidate: dispatchCandidate(), projection }, reports: [], answers: [] }
+    props.runId = detail.run.id; props.expectedTaskId = questionTask.id
+    m.api.mockResolvedValue(detail)
+    return { detail, facts }
+  }
+  it('withholds cancel until the exact group read is loaded independently', async () => {
+    const { facts } = queued()
+    m.groupRead = { busy: true, retry: vi.fn() }
+    render(); await settle()
+    expect(button('Cancel').disabled).toBe(true)
+    m.groupRead = { facts, busy: false, retry: vi.fn() }
+    render(); await settle()
+    expect(button('Cancel').disabled).toBe(false)
+    expect(button('Pause')).toBeUndefined()
+    expect(button('Retry & resources')).toBeUndefined()
+    expect(button('Resume')).toBeUndefined()
+  })
+  it('blocks stale cancellation handlers after group read failure or wrong source identity', async () => {
+    const { facts } = queued()
+    m.groupRead = { facts, retry: vi.fn() }
+    render(); await settle()
+    const stale = button('Cancel').onClick
+    m.groupRead = { error: true, retry: vi.fn() }
+    render()
+    stale(); render()
+    expect(button('Confirm cancellation')).toBeUndefined()
+    m.groupRead = { facts: { ...facts, group: { ...facts.group, request_id: 'foreign-group' } }, retry: vi.fn() }
+    expect(render()).toContain('Group sources or reviews are unverified')
+    expect(button('Cancel').disabled).toBe(true)
+    stale()
+    expect(m.post).not.toHaveBeenCalled()
+  })
+  it('opens exact artifact/call links against their actual Run and never renders planner/synthesis stages', async () => {
+    const detail = dispatchDetail('answer', 1)
+    const source = dispatchJob('applied')
+    const group = dispatchGroup(2, 1)
+    m.api.mockResolvedValue(detail)
+    props.runId = detail.run.id; props.expectedTaskId = detail.task.id
+    m.groupRead = { facts: { source, group, answers: [], reports: [] }, retry: vi.fn() }
+    window.location.href = 'http://localhost/#run/run-answer-1?runArtifact=artifact-answer-1'
+    render(); await settle()
+    expect(render()).toContain('data-testid="question-dispatch-run-facts"')
+    expect(render()).not.toContain('Agent work stages')
+    expect(m.buttons.filter((item) => item.label === 'Open report and review').map((item) => item.href))
+      .toEqual(['#run/run-answer-0?runArtifact=artifact-answer-0', '#run/run-answer-1?runArtifact=artifact-answer-1'])
+    expect(m.buttons.filter((item) => item.label === 'Open source Call').map((item) => item.href))
+      .toEqual(['#run/run-initial?runCall=call-initial-0', '#run/run-answer-0?runCall=call-answer-0',
+        '#run/run-initial?runCall=call-initial-1', '#run/run-answer-1?runCall=call-answer-1'])
+    expect(button('Accept')).toBeDefined()
+    expect(render()).toContain('Both reports require review')
+  })
 })
 afterEach(() => {
   for (const effect of m.effects) effect?.cleanup?.()

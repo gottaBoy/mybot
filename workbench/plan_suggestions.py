@@ -219,6 +219,8 @@ class PlanSuggestionService:
 
     def preview(self, task_id, body: PlanSuggestionConfig):
         with self.reader() as db:
+            from .question_dispatch import require_no_lock as require_dispatch_no_lock
+            require_dispatch_no_lock(db, task_id)
             candidate = self.build(db, task_id, body)
             return {
                 "schema_version": 1, "unit": "task_plan_suggestion_preview",

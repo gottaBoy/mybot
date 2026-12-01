@@ -12,6 +12,9 @@ export type TaskWorkspaceLocation = {
   workerDispatchRequestId?: string
   questionRequestId?: string
   questionDismissRequestId?: string
+  questionDispatchRequestId?: string
+  questionDispatchActionRequestId?: string
+  questionDispatchDismissRequestId?: string
   error?:
     | 'tab_invalid'
     | 'run_invalid'
@@ -33,6 +36,9 @@ export type TaskWorkspaceDestination = {
   workerDispatchRequestId?: string
   questionRequestId?: string
   questionDismissRequestId?: string
+  questionDispatchRequestId?: string
+  questionDispatchActionRequestId?: string
+  questionDispatchDismissRequestId?: string
 }
 
 export function taskWorkspaceHref(
@@ -48,6 +54,9 @@ export function taskWorkspaceHref(
     destination.workerDispatchRequestId,
     destination.questionRequestId,
     destination.questionDismissRequestId,
+    destination.questionDispatchRequestId,
+    destination.questionDispatchActionRequestId,
+    destination.questionDispatchDismissRequestId,
   ].filter((value) => value !== undefined)
   if (
     requests.length > 1 ||
@@ -112,6 +121,12 @@ export function taskWorkspaceHref(
       'taskQuestionDismissRequest',
       destination.questionDismissRequestId,
     )
+  if (destination.questionDispatchRequestId !== undefined)
+    params.set('taskQuestionDispatchRequest', destination.questionDispatchRequestId)
+  if (destination.questionDispatchActionRequestId !== undefined)
+    params.set('taskQuestionDispatchActionRequest', destination.questionDispatchActionRequestId)
+  if (destination.questionDispatchDismissRequestId !== undefined)
+    params.set('taskQuestionDispatchDismissRequest', destination.questionDispatchDismissRequestId)
   return `#task/${encodeURIComponent(taskId)}${params.size ? `?${params}` : ''}`
 }
 
@@ -253,13 +268,19 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
     return { tab: selectedTab, error: 'worker_dispatch_invalid' }
   let questionRequests: string[]
   let dismissRequests: string[]
+  let dispatchRequests: string[]
+  let dispatchActionRequests: string[]
+  let dispatchDismissRequests: string[]
   try {
     questionRequests = values('taskQuestionRequest')
     dismissRequests = values('taskQuestionDismissRequest')
+    dispatchRequests = values('taskQuestionDispatchRequest')
+    dispatchActionRequests = values('taskQuestionDispatchActionRequest')
+    dispatchDismissRequests = values('taskQuestionDispatchDismissRequest')
   } catch {
     return { tab: selectedTab, error: 'question_invalid' }
   }
-  const questionMarkers = [...questionRequests, ...dismissRequests]
+  const questionMarkers = [...questionRequests, ...dismissRequests, ...dispatchRequests, ...dispatchActionRequests, ...dispatchDismissRequests]
   if (
     questionMarkers.length > 1 ||
     questionMarkers.some((value) => !/^[A-Za-z0-9_-]{8,100}$/.test(value)) ||
@@ -293,5 +314,14 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
     ...(dismissRequests[0] === undefined
       ? {}
       : { questionDismissRequestId: dismissRequests[0] }),
+    ...(dispatchRequests[0] === undefined
+      ? {}
+      : { questionDispatchRequestId: dispatchRequests[0] }),
+    ...(dispatchActionRequests[0] === undefined
+      ? {}
+      : { questionDispatchActionRequestId: dispatchActionRequests[0] }),
+    ...(dispatchDismissRequests[0] === undefined
+      ? {}
+      : { questionDispatchDismissRequestId: dispatchDismissRequests[0] }),
   }
 }

@@ -145,7 +145,7 @@ export function QuestionBody({
   question,
   t,
 }: {
-  question: WorkerQuestion
+  question: Pick<WorkerQuestion, 'id' | 'question' | 'reason' | 'source_agent_id' | 'source_run_id' | 'source_call_id'>
   t: Copy
 }) {
   return (

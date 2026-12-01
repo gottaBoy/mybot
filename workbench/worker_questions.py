@@ -520,7 +520,10 @@ def locked_question(db, task_id, own_request_id=None, own_question_id=None):
     return next((row for row in rows if row["outcome_unknown"] or _unknown_call(row)), None)
 
 
-def require_no_lock(db, task_id, own_request_id=None, own_question_id=None):
+def require_no_lock(db, task_id, own_request_id=None, own_question_id=None,
+                    own_question_dispatch_id=None, own_question_dispatch_group=None):
+    from .question_dispatch import require_no_lock as require_dispatch_no_lock
+    require_dispatch_no_lock(db, task_id, own_question_dispatch_id, own_question_dispatch_group)
     if locked_question(db, task_id, own_request_id, own_question_id) is not None:
         raise WorkerQuestionError("worker_question_pending")
 

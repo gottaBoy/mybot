@@ -15,6 +15,13 @@ import {
   registerWorkbenchNavigationBlocker,
 } from './navigation-guard'
 import type { Copy } from './state'
+import {
+  dismissDispatchQuestion,
+  fetchDispatchDismissal,
+  type DispatchQuestion,
+  type DispatchQuestionDismissal,
+} from './question-dispatch'
+import { fetchDispatchQuestionFacts } from './QuestionDispatchFacts'
 
 export function QuestionDismissDialog({
   taskId,
@@ -26,6 +33,7 @@ export function QuestionDismissDialog({
   onRequestId,
   onClose,
   onDismissed,
+  dispatch = false,
 }: {
   taskId: string
   questionId?: string
@@ -35,9 +43,10 @@ export function QuestionDismissDialog({
   t: Copy
   onRequestId: (id: string) => boolean
   onClose: () => void
-  onDismissed: (receipt: QuestionDismissal) => void
+  onDismissed: (receipt: QuestionDismissal | DispatchQuestionDismissal) => void
+  dispatch?: boolean
 }) {
-  const [question, setQuestion] = useState<WorkerQuestion>()
+  const [question, setQuestion] = useState<WorkerQuestion | DispatchQuestion>()
   const [pending, setPending] = useState(initial)
   const [phase, setPhase] = useState<
     'loading' | 'ready' | 'unknown' | 'sending' | 'unavailable' | 'applied'
@@ -179,7 +188,7 @@ export function QuestionDismissDialog({
     const controller = start()
     setPhase('loading')
     try {
-      const facts = await fetchWorkerQuestionFacts(
+      const facts = await (dispatch ? fetchDispatchQuestionFacts : fetchWorkerQuestionFacts)(
         taskId,
         questionId,
         controller.signal,
@@ -203,12 +212,14 @@ export function QuestionDismissDialog({
       if (live(controller)) operation.current = false
     }
   }
-  function accept(receipt: QuestionDismissal) {
+  function accept(receipt: QuestionDismissal | DispatchQuestionDismissal) {
     const original = latest.current.question
     if (
       original &&
       (receipt.question_id !== original.id ||
-        receipt.question_hash !== original.question_hash)
+        receipt.question_hash !== original.question_hash ||
+        original.unit === 'dispatch_question' && (receipt.unit !== 'dispatch_question_dismissal' ||
+          receipt.group_request_id !== original.group_request_id))
     )
       throw new Error('question_dismissal_identity_changed')
     released.current = true
@@ -253,11 +264,9 @@ export function QuestionDismissDialog({
     const controller = start()
     setPhase('sending')
     try {
-      const receipt = await dismissWorkerQuestion(
-        state.question,
-        request,
-        controller.signal,
-      )
+      const receipt = state.question.unit === 'dispatch_question'
+        ? await dismissDispatchQuestion(state.question, request, controller.signal)
+        : await dismissWorkerQuestion(state.question, request, controller.signal)
       if (!live(controller)) return
       accept(receipt)
     } catch (reason) {
@@ -283,7 +292,7 @@ export function QuestionDismissDialog({
     const controller = start()
     setPhase('sending')
     try {
-      const receipt = await fetchQuestionDismissal(
+      const receipt = await (dispatch ? fetchDispatchDismissal : fetchQuestionDismissal)(
         taskId,
         state.pending,
         controller.signal,
