@@ -44,4 +44,24 @@ describe('Task workspace discovery from the list inspector', () => {
     else expect(secondary?.disabled).toBe(false)
     expect(onPrepare).not.toHaveBeenCalled()
   })
+  it.each(['accepted', 'changes_requested', 'stale', undefined] as const)(
+    'shows separate bounded Task acceptance %s without relabeling a successful Run', (status) => {
+      const task: Task = { id: 'task-entry', project_id: 'project-entry', title: 'Selected task',
+        goal: 'Explicit saved goal', acceptance: 'Review evidence', files: [] }
+      const run: Run = { id: 'run-entry', task_id: task.id, status: 'succeeded', created_at: '2026-12-01T00:00:00Z' }
+      const html = renderToStaticMarkup(createElement(TaskInspector, {
+        id: 'inspector-entry', titleRef: null, showClose: true,
+        item: { id: task.id, task, projectName: 'Project', column: 'completed', attempts: 1, run },
+        data: { capabilities: { task_acceptance_v1: true }, runs: [run] } as unknown as Bootstrap,
+        acceptance: status ? { task_id: task.id, status, revision: 1, snapshot_hash: 'a'.repeat(64),
+          last_decision_id: 'decision-one', last_decision_at: '2026-12-01T00:01:00Z' } : undefined,
+        refreshRevision: 0, t: (_zh, en) => en, when: () => 'Saved date',
+        onClose: vi.fn(), onPrepare: vi.fn(),
+      }))
+      expect(html).toContain('Completed')
+      expect(html).toContain(status === 'accepted' ? 'Delivery accepted'
+        : status === 'changes_requested' ? 'Delivery needs rework'
+          : status === 'stale' ? 'Delivery review stale' : 'Delivery review unknown')
+    },
+  )
 })

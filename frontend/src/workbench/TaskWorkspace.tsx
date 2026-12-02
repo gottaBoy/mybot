@@ -73,6 +73,9 @@ import { admitQuestionRequest, navigateQuestionResult } from './question-request
 import { WorkerQuestionPanel } from './WorkerQuestionPanel'
 import { useQuestionDispatch } from './useQuestionDispatch'
 import { QuestionDispatchGroupPanel } from './QuestionDispatchFacts'
+import { useTaskAcceptance } from './useTaskAcceptance'
+import { TaskAcceptanceBadge } from './TaskAcceptanceFacts'
+import { admitAcceptanceRequest } from './task-acceptance-location'
 
 const RunWorkspace = lazy(() =>
   import('./RunWorkspace').then((module) => ({
@@ -112,6 +115,9 @@ const QuestionDismissDialog = lazy(() =>
 )
 const QuestionDispatchDialog = lazy(() =>
   import('./QuestionDispatchDialog').then((module) => ({ default: module.QuestionDispatchDialog })),
+)
+const TaskAcceptancePanel = lazy(() =>
+  import('./TaskAcceptancePanel').then((module) => ({ default: module.TaskAcceptancePanel })),
 )
 
 export type TaskWorkspaceProps = {
@@ -204,6 +210,17 @@ export function TaskWorkspace({
     refreshRevision,
     data.capabilities.task_plan_revisions === true,
     data.capabilities.nested_task_plans === true,
+  )
+  const acceptanceEnabled = data.capabilities.task_acceptance_v1 === true
+  const [acceptanceLocked, setAcceptanceLocked] = useState(false)
+  const acceptanceLockChange = useCallback((locked: boolean) => setAcceptanceLocked(locked), [])
+  const acceptanceBlocked = acceptanceLocked || Boolean(location.acceptanceRequestId)
+  const acceptanceIdentity = JSON.stringify([
+    taskId, refreshRevision, item?.task, item?.run, project, data.models,
+    plans.value, plans.error, read.error, projectRead.error,
+  ])
+  const acceptance = useTaskAcceptance(
+    taskId, acceptanceEnabled && Boolean(item && !read.error), acceptanceIdentity,
   )
   const [planEditor, setPlanEditor] = useState<{
     task: Task
@@ -503,6 +520,7 @@ export function TaskWorkspace({
     setComposerLocked(locked)
   }, [])
   const conversationLocked = Boolean(
+    acceptanceBlocked ||
     plans.blocked ||
     location.planRequestId ||
     codingBlocked ||
@@ -555,6 +573,7 @@ export function TaskWorkspace({
   const canNavigate = () =>
     admission.current.taskId === taskId && admission.current.navigate
   const planStructureAllowed = Boolean(
+    !acceptanceBlocked &&
     plans.enabled &&
     plans.value &&
     !plans.busy &&
@@ -613,6 +632,7 @@ export function TaskWorkspace({
           questionDispatchRequestId: location.questionDispatchRequestId,
           questionDispatchActionRequestId: location.questionDispatchActionRequestId,
           questionDispatchDismissRequestId: location.questionDispatchDismissRequestId,
+          acceptanceRequestId: location.acceptanceRequestId,
         }),
       )
     } finally {
@@ -702,6 +722,7 @@ export function TaskWorkspace({
     })
   }
   const questionActionsBlocked = Boolean(
+    acceptanceBlocked ||
     dispatchBlocked ||
     !questionsEnabled || questionReadPending || questionRead?.error || questionRead?.prepared ||
     location.error || location.questionRequestId || location.questionDismissRequestId ||
@@ -713,6 +734,7 @@ export function TaskWorkspace({
     turns.busy || turns.error || turns.value?.prepared,
   )
   const dispatchActionsBlocked = Boolean(
+    acceptanceBlocked ||
     !dispatchEnabled || dispatchRead.busy || dispatchRead.error || dispatchRead.prepared ||
     !dispatchRead.facts || dispatchRead.group?.outcome_unknown || dispatchRead.group?.active_run_ids.length ||
     location.error || location.questionDispatchRequestId || location.questionDispatchActionRequestId || location.questionDispatchDismissRequestId ||
@@ -787,6 +809,9 @@ export function TaskWorkspace({
                 ? `${t('最近运行', 'Latest Run')} · ${statusText(item.run.status, t)}`
                 : t('未运行', 'Not started')}
             </AppBadge>
+            {acceptanceEnabled && (
+              <TaskAcceptanceBadge status={!acceptance.error ? acceptance.value?.status : undefined} t={t} />
+            )}
             {questionRead?.taskId === taskId && questionRead.question && (
               <AppBadge tone="warning">{t('需要回答', 'Needs answer')}</AppBadge>
             )}
@@ -796,6 +821,11 @@ export function TaskWorkspace({
           </div>
         </div>
         <div className="wb-task-heading-actions">
+          {acceptanceEnabled && (
+            <AppButton label={t('核对任务交付', 'Review Task delivery')} icon={<FileCheck2 size={16} />}
+              tone="secondary" disabled={!canNavigate() || Boolean(location.error)}
+              onClick={() => navigate('review')} />
+          )}
           {dispatchEnabled && (
             <AppButton label={t('派发两个可提问 Worker', 'Dispatch two workers with clarification')} icon={<MessageSquare size={16} />}
               tone="primary"
@@ -809,6 +839,7 @@ export function TaskWorkspace({
               label={t('研发实现', 'Implement & validate')}
               icon={<GitBranch size={16} />}
               disabled={
+                acceptanceBlocked ||
                 plans.blocked ||
                 questionBlocked ||
                 piToolBlocked ||
@@ -827,6 +858,7 @@ export function TaskWorkspace({
               onClick={() => {
                 if (
                   canNavigate() &&
+                  !acceptanceBlocked &&
                   codingRead &&
                   !codingRead.error &&
                   !composerLock.current &&
@@ -1670,7 +1702,8 @@ export function TaskWorkspace({
               preparing ||
               Boolean(location.pendingRequestId) ||
               composerLocked ||
-              !onOpenPreparedTurn
+              !onOpenPreparedTurn ||
+              acceptanceBlocked
             }
             onClick={() => {
               const preparedTurn = turns.value?.prepared
@@ -1681,6 +1714,7 @@ export function TaskWorkspace({
                 !preparing &&
                 !location.pendingRequestId &&
                 !composerLock.current &&
+                !acceptanceBlocked &&
                 admission.current.prepared === JSON.stringify(preparedTurn) &&
                 onOpenPreparedTurn
               )
@@ -1799,9 +1833,9 @@ export function TaskWorkspace({
               retry={turns.retry}
               pendingRequestId={location.pendingRequestId}
               runId={location.runId}
-              preparing={preparing || codingBlocked}
+              preparing={preparing || codingBlocked || acceptanceBlocked}
               executionBlocked={
-                plans.blocked || Boolean(location.planRequestId) || questionBlocked
+                acceptanceBlocked || plans.blocked || Boolean(location.planRequestId) || questionBlocked
               }
               navigationAllowance={conversationNavigation}
               onComposerLockChange={setConversationLock}
@@ -1810,6 +1844,52 @@ export function TaskWorkspace({
               onPageChange={(next) => setTurnPaging({ taskId, page: next })}
             />
           </div>
+          {(acceptanceEnabled || location.acceptanceRequestId) && (
+            <Suspense fallback={<AppLoading label={t('正在读取交付审查', 'Loading delivery review')} />}>
+              <TaskAcceptancePanel
+                key={`acceptance:${taskId}`}
+                taskId={taskId}
+                current={acceptance.value}
+                busy={acceptance.busy}
+                error={acceptance.error}
+                enabled={acceptanceEnabled}
+                blocked={Boolean(
+                  preparing || composerLocked || planEditor || codingOpen || suggestionOpen ||
+                  codingBlocked || suggestionBlocked || piToolBlocked || workerDispatchBlocked ||
+                  questionBlocked || plans.busy || plans.error || read.busy || read.error ||
+                  projectRead.busy || projectUnavailable || !project ||
+                  location.error || location.planRequestId || location.pendingRequestId ||
+                  turns.busy || turns.error || turns.value?.prepared
+                )}
+                identity={acceptanceIdentity}
+                initial={location.acceptanceRequestId}
+                visible={tab === 'goal' || tab === 'review'}
+                navigationAllowance={conversationNavigation}
+                t={t}
+                onRefresh={acceptance.retry}
+                onDenied={acceptance.invalidate}
+                onLockChange={acceptanceLockChange}
+                onConversation={() => navigate('conversation')}
+                onRequestId={(requestId) => admitAcceptanceRequest({
+                  taskId, location: readTaskWorkspaceLocation(window.location.href), requestId,
+                  push: pushWorkbenchNavigation, canOpen: canOpenWorkbenchForm,
+                })}
+                onSettled={() => {
+                  const current = readTaskWorkspaceLocation(window.location.href)
+                  if (current.error || !current.acceptanceRequestId) return false
+                  const admitted = navigateQuestionResult(
+                    taskWorkspaceHref(taskId, { tab: current.tab, runId: current.runId }),
+                    pushWorkbenchNavigation, canOpenWorkbenchForm,
+                  )
+                  if (admitted) {
+                    read.retry()
+                    void onChanged?.().catch(() => {})
+                  }
+                  return admitted
+                }}
+              />
+            </Suspense>
+          )}
           {tab === 'conversation' ? null : tab === 'goal' ? (
             <div className="wb-task-goal-layout">
               <div className="wb-task-brief">
@@ -2115,6 +2195,7 @@ export function TaskWorkspace({
                   embedded
                   presentedDispatchGroupId={dispatchRead.facts?.group.request_id}
                   expectedTaskId={taskId}
+                  externalBlocked={acceptanceBlocked}
                   initialTab={tab === 'review' ? 'artifacts' : 'work'}
                   executionContractRequired={
                     data.capabilities.execution_contract_v1 === true

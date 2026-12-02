@@ -82,6 +82,8 @@ import type { RunTablePreferences } from './RunViews'
 import { useTaskBoard } from './useTaskBoard'
 import { boardPagesFromRaw, defaultBoardPages } from './board-pages'
 import { taskWorkspaceHref } from './task-workspace-location'
+import { useAcceptanceIndex } from './useTaskAcceptance'
+import { TaskAcceptanceBadge } from './TaskAcceptanceFacts'
 import {
   ProjectSelectionChangedError,
   validateProjectSelection,
@@ -705,6 +707,14 @@ export function FocusedWorkbench(props: Props) {
   const pageRows = remoteReady
     ? sortedRows
     : sortedRows.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+  const acceptanceEnabled = data.capabilities.task_acceptance_v1 === true
+  const acceptanceIndex = useAcceptanceIndex(
+    view === 'list' && !problem && !remoteBusy ? pageRows.map((row) => row.id) : [],
+    acceptanceEnabled,
+    JSON.stringify([data.workspace, refreshRevision, data.tasks, data.runs]),
+  )
+  const acceptanceFor = (id: string) => acceptanceIndex.error
+    ? undefined : acceptanceIndex.value?.items.find((item) => item.task_id === id)
   const pick = (item: WorkItem, button: HTMLButtonElement) => {
     trigger.current = button
     setSelected(item.id)
@@ -767,6 +777,9 @@ export function FocusedWorkbench(props: Props) {
                 {row.title}
               </span>
             </AppButton>
+            {acceptanceEnabled && <div className="wf-task-acceptance-summary">
+              <TaskAcceptanceBadge status={acceptanceFor(row.id)?.status} t={t} />
+            </div>}
           </div>
           <AppButton
             label={t('打开任务工作区', 'Open task workspace')}
@@ -1144,7 +1157,7 @@ export function FocusedWorkbench(props: Props) {
     </div>
   )
   const resultTools = (
-    <div
+    <><div
       className="wf-results-toolbar wf-result-toolbar"
       role="toolbar"
       aria-label={t('结果视图与表格工具', 'Result views and table tools')}
@@ -1152,6 +1165,17 @@ export function FocusedWorkbench(props: Props) {
       {viewControl}
       {tableControls}
     </div>
+      {view === 'list' && acceptanceEnabled && acceptanceIndex.busy && acceptanceIndex.value && (
+        <p role="status" className="wb-hint">{t('正在重新核对当前页验收。', 'Rechecking delivery reviews for this page.')}</p>
+      )}
+      {view === 'list' && acceptanceEnabled && acceptanceIndex.error && (
+        <div className="wb-error" role="alert">
+          <span>{t('当前页交付验收读取失败。', 'Delivery review for this page could not be read.')}</span>
+          <AppButton label={t('重试当前页验收', 'Retry page delivery reviews')} icon={<RefreshCw size={15} />}
+            size="sm" tone="ghost" onClick={acceptanceIndex.retry} />
+        </div>
+      )}
+    </>
   )
   const inspector = active && (
     <TaskInspector
@@ -1167,6 +1191,8 @@ export function FocusedWorkbench(props: Props) {
       when={when}
       onClose={close}
       onPrepare={onPrepare}
+      acceptance={acceptanceFor(active.id)}
+      acceptanceError={acceptanceIndex.error}
     />
   )
   const savedViewScope: SavedViewScope = contextProject
@@ -1679,6 +1705,9 @@ export function FocusedWorkbench(props: Props) {
                                   : t('未运行', 'Not started')}
                               </AppBadge>
                             </div>
+                            {acceptanceEnabled && <div className="wf-mobile-acceptance">
+                              <TaskAcceptanceBadge status={acceptanceFor(row.id)?.status} t={t} />
+                            </div>}
                             <div className="wf-mobile-meta">
                               <span>{row.projectName}</span>
                               <code className="wf-task-id">

@@ -172,6 +172,8 @@ class DeviceService:
     def prior(db, request_id, kind, candidate_hash):
         row = db.execute("SELECT * FROM device_operations WHERE request_id=?", (request_id,)).fetchone()
         if row is None:
+            if db.execute("SELECT 1 FROM task_acceptance_operations WHERE request_id=?", (request_id,)).fetchone():
+                raise DeviceError("task_acceptance_request_conflict")
             for table in ("question_dispatch_jobs", "dispatch_question_dismissals"):
                 if db.execute(f"SELECT 1 FROM {table} WHERE request_id=?", (request_id,)).fetchone():
                     raise DeviceError("question_dispatch_request_conflict")
@@ -247,6 +249,8 @@ class DeviceService:
                     raise DeviceError("device_claim_conflict")
                 self.active(db, body.device_secret)
                 return public_device(prior)
+            if db.execute("SELECT 1 FROM task_acceptance_operations WHERE request_id=?", (body.request_id,)).fetchone():
+                raise DeviceError("task_acceptance_request_conflict")
             for table in ("question_dispatch_jobs", "dispatch_question_dismissals"):
                 if db.execute(f"SELECT 1 FROM {table} WHERE request_id=?", (body.request_id,)).fetchone():
                     raise DeviceError("question_dispatch_request_conflict")

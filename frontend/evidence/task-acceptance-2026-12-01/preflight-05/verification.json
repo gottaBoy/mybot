@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-02T02:07:19.724Z",
+  "status": "passed",
+  "checks": [
+    {
+      "port": 4197,
+      "host": "127.0.0.1",
+      "childExitCode": 1,
+      "listenerPreserved": true,
+      "noFixtureStarted": true,
+      "noFalseCleanupClaim": true
+    },
+    {
+      "port": 4197,
+      "host": "::1",
+      "childExitCode": 1,
+      "listenerPreserved": true,
+      "noFixtureStarted": true,
+      "noFalseCleanupClaim": true
+    },
+    {
+      "port": 5197,
+      "host": "127.0.0.1",
+      "childExitCode": 1,
+      "listenerPreserved": true,
+      "noFixtureStarted": true,
+      "noFalseCleanupClaim": true
+    },
+    {
+      "port": 5197,
+      "host": "::1",
+      "childExitCode": 1,
+      "listenerPreserved": true,
+      "noFixtureStarted": true,
+      "noFalseCleanupClaim": true
+    }
+  ],
+  "closed": [
+    {
+      "port": 4197,
+      "host": "127.0.0.1",
+      "closed": true
+    },
+    {
+      "port": 4197,
+      "host": "::1",
+      "closed": true
+    },
+    {
+      "port": 5197,
+      "host": "127.0.0.1",
+      "closed": true
+    },
+    {
+      "port": 5197,
+      "host": "::1",
+      "closed": true
+    }
+  ]
+}

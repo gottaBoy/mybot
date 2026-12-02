@@ -2,6 +2,42 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-12-01：C04显式Task交付验收首片
+
+按ADR-0044在同一Task/Run树接入独立人工交付结论。当前证据快照绑定Task/Project/最新execution/
+schema1–4来源、schema4跨Run报告组、当前人工报告审查、Diff/test Artifact、当前plan scope和source
+ledger；Coding Run还验证最后真实sandbox validator的固定profile/命令/收据/pass结果，报告文字
+不能替代测试证据。人工accept/rework需要必填notes、冻结候选和fresh consent，操作与Decision
+分别持久化哈希收据、单调revision和不可变历史。报告审查、执行成功和Task人工验收不合并；
+Task计划旧依赖标准不改，验收记录不是绕过准入或自动完成状态。证据变化显示stale，要求重新审查。
+
+task_acceptance_v1明确capability、owner-only exact DTO/API、两张表、Task当前页有界index，
+拒绝未知mode/受损来源降级。unknown/prepared/active/operation namespace及设备cookie边界保持。
+所有读取不调用Provider；没有自动测试/新Run/模型调用、原项目写入或自动接受。
+
+测试分别保留口径：backend专项91pass/1既有warning；独立HTTP/SQLite/Engine/coding/group API
+review 51pass/1warning；root跨task plans/revisions/nesting/device/detail/coding/C02/C03回归
+512pass/1warning；frontend完整112files/3233pass，typecheck/build通过（保留既有
+Vite大chunk警告）。root基线后端全量2002pass属于更早模块时点，不冒称本最终源码全量。
+最终浏览器round09：14流程/24geometry/26 PNG，使用实际隔离coding fail→repair→pass、
+报告审阅、accept/reload/history/rework/new-source stale和fresh review、Task list/Inspector、
+原ID回执/404/CAS/dirtybusy/auth/currentness/迟到证据、三style双mode/1440/390。
+round02实际发现applied UI回执被决策/操作created_at不相等误判unknown；移除无合同相等要求，
+47项client测试通过，round02独立保留，round09修后完整新哈希重跑。生产source/build/verifier
+hash前后一致，外部HTTP和非预期浏览器error0，4197/5197 IPv4/IPv6和process group清理通过。
+所有模型/隔离coding执行为受限本地fixture，不是付费模型或真机证明。
+
+本机4180以owner PID2069102经idle/一致backup/Store副本迁移演练/原列原行hash比对/
+优雅退出与lock释放后启用；5173原PID1305022保持。主GET-only和验收浏览器后再逐列逐行一致：
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，Workflow草稿保持，
+两张验收表空，无正式Decision/Operation新增。生产Task真实read为unreviewed，report
+changes_requested与历史unknown锁使can_accept=false；不代用户写通过记录或解除unknown。
+私有备份`before-task-acceptance-20261202T022753Z`目录700、库/manifest/log600，不入Git。
+C04仍部分，19包和119/9/110历史口径不变；用户目标不因验收功能本身宣告完成。
+详见[ADR-0044](decisions/ADR-0044-explicit-task-acceptance.md)、
+[交付计划](CORE_TASK_ACCEPTANCE_PLAN_2026-12-01.md)和
+[round09最终证据](../frontend/evidence/task-acceptance-2026-12-01/round-09/README.md)。
+
 ## 2026-11-30：C03单Worker提问与人工回答
 
 起点6dbc0ce，用户继续核心交付；三Orca owner分后端/前端/独立验证，root冻结ADR-0042、

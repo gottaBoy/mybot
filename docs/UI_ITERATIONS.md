@@ -4,6 +4,30 @@
 
 原则：每轮先聚焦真实研发操作，保留前后截图、技术检查和用户反馈；自动检查通过不等于用户体验或视觉通过。
 
+## 最新：Task级交付验收闭环首片
+
+2026-12-01 C04沿Task heading、Artifact review、任务列表/Inspector呈现独立交付验收状态，
+依据当前精确任务要求、source Run、报告审查、Diff、实际测试证据和Task scope计算；
+明确notes和fresh consent后保存独立人工accept或request changes decision与原ID回执。
+decision immutable、revision可分页；旧结论遇来源/要求/报告/测试/scope变化显示stale，
+而不是把accepted贴到新证据。返工操作仅导航至同Task conversation，不填草稿/发模型。
+
+旧Artifact决定、Run状态、Task-plan依赖criterion和未来执行权限不改；验收不是自动完成Task，
+不能绕unknown/active/retired gate。真实production Task的C04读取为unreviewed，当前报告
+changes_requested及历史unknown锁阻止accept，系统没有替用户新增decision/恢复Call。
+
+前端112文件/3233项、类型/build，后端91专项/512旧合同回归、independent HTTP/coding/group
+review51项通过；独立最终生产浏览器14流程/24几何/26PNG，涵盖实际coding fail→修复→pass、
+报告先审、接受→刷新/历史→返工→新source stale→fresh review、回执/CAS/navigation/auth/
+迟到数据及三style/双mode/1440英文/390中文。round02发现并修复实际生产timestamp解析bug，
+所有失败轮次保留，round09使用新build且hash前后相符；无付费模型/外部HTTP/实体手机证据。
+见`frontend/evidence/task-acceptance-2026-12-01/round-09/README.md`。
+
+主4180从PID2692557经空闲/一致backup/Store copy迁移演练/原列原行比对和优雅重启启用
+PID2069102；5173原进程不变。主只读和浏览器后原行再次一致：
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，验收表为空。
+私有备份路径、模式和结果见CORE_TASK_ACCEPTANCE_PLAN；不进Git/不导出私有内容。
+
 ## 最新：看不到变化的用户反馈
 
 2026-12-01用户指出“没看到有什么变化”。检查实际主入口确认新能力已加载，但默认任务列表

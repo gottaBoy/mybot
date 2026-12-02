@@ -3,6 +3,12 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-12-01 C04在同一Task/Run组件树加入source-bound Task人工交付状态、证据核对、
+accept/rework/revision/stale和列表当前页小型index；复用AppBadge/AppButton/AppDialog/
+DraftGuard和既有导航回执，不新增vendor primitive/主题分支/复制页面。
+前端全量112文件/3233/build，最终独立UI14流程/24几何/26PNG通过。
+真实Task保留unknown/changes_requested状态而不伪造accept；更多Task lifecycle与用户视觉确认仍待。
+
 2026-12-01用户反馈入口看不到变化，沿table-filter/work-item-detail同一业务树提升
 具名Task导航和真实协作主操作，仍用现有AppButton/语义Token，无新共享组件/vendor来源。
 原Task选中/Inspector/历史Run分开，未advertise新cap保留旧主操作，模型确认不变。

@@ -141,6 +141,37 @@ beforeEach(() => {
   load()
 })
 
+describe('Task delivery evidence source links and acceptance locks', () => {
+  it('opens an exact legacy research artifact and rejects a missing source instead of choosing another', async () => {
+    const detail = load('research', 'succeeded')
+    detail.artifacts = ['artifact-other', 'artifact-source'].map((id) => ({
+      id, run_id: detail.run.id, agent_id: 'agent-a', title: id, kind: 'report',
+      content: 'Actual source report', decision: 'pending', created_at: '2026-12-01T00:00:00Z',
+    }))
+    window.location.href = 'http://localhost/#run/run-a?runArtifact=artifact-source'
+    render(); await settle()
+    expect(render()).toContain('artifact-source')
+    window.location.href = 'http://localhost/#run/run-a?runArtifact=artifact-missing'
+    m.api.mockResolvedValue({ ...detail })
+    button('Refresh run').onClick()
+    await settle()
+    expect(render()).toContain('The exact source artifact is unavailable')
+    expect(button('Accept')).toBeUndefined()
+    expect(m.post).not.toHaveBeenCalled()
+  })
+  it('blocks report decisions, cancel and recovery through the same Run tree during Task acceptance work', async () => {
+    const detail = load('research', 'succeeded')
+    detail.artifacts = [{ id: 'artifact-source', run_id: detail.run.id, agent_id: 'agent-a',
+      title: 'Report', kind: 'report', content: 'Actual report', decision: 'pending', created_at: '2026-12-01T00:00:00Z' }]
+    props.externalBlocked = true
+    render(); await settle()
+    expect(button('Accept').disabled).toBe(true)
+    expect(button('Request changes').disabled).toBe(true)
+    button('Accept').onClick()
+    expect(m.post).not.toHaveBeenCalled()
+  })
+})
+
 describe('schema4 Run group admission and exact source links', () => {
   function queued() {
     const detail = dispatchDetail()

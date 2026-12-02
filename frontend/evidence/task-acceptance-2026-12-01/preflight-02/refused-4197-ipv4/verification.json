@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-02T01:56:53.931Z",
+  "status": "failed",
+  "acceptanceComplete": false,
+  "checks": [],
+  "geometry": [],
+  "screenshots": [],
+  "requests": [],
+  "responses": [],
+  "browserErrors": [],
+  "expectedBrowserErrors": [],
+  "externalHttp": [],
+  "receipts": [],
+  "sourceHashes": {},
+  "buildHashes": {},
+  "services": {
+    "backendPort": 4197,
+    "frontendPort": 5197,
+    "started": false,
+    "preflight": {
+      "backendIPv4Closed": false,
+      "backendIPv6Closed": true,
+      "frontendIPv4Closed": true,
+      "frontendIPv6Closed": true
+    },
+    "backendIPv4Closed": false,
+    "backendIPv6Closed": true,
+    "frontendIPv4Closed": true,
+    "frontendIPv6Closed": true,
+    "noOwnedChild": true,
+    "stopped": false
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-task-acceptance.mjs:426:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "fixtureStatus": "unknown"
+}

@@ -12,6 +12,7 @@ import {
   questionProject,
   questionTask,
 } from './question-dispatch-test-data'
+import { acceptanceCurrent } from './acceptance-test-data'
 
 const m = vi.hoisted(() => ({
   states: [] as any[],
@@ -29,6 +30,8 @@ const m = vi.hoisted(() => ({
   readSuggestion: vi.fn(),
   readState: vi.fn(),
   readGroup: vi.fn(),
+  readAcceptance: vi.fn(),
+  acceptancePanel: undefined as any,
   push: vi.fn(),
   canOpen: vi.fn(),
   location: {} as any,
@@ -70,6 +73,7 @@ vi.mock('react', async () => ({
     })
   },
   lazy: () => (props: any) => {
+    if (props.onLockChange) m.acceptancePanel = props
     if (props.onStarted && props.scopeKnown !== undefined && props.project)
       m.dialog = props
     if (props.onDismissed) m.dismissal = props
@@ -136,6 +140,10 @@ vi.mock('../src/workbench/worker-dispatch', () => ({
 vi.mock('../src/workbench/plan-suggestions', () => ({
   fetchPreparedPlanSuggestion: (...args: any[]) => m.readSuggestion(...args),
 }))
+vi.mock('../src/workbench/task-acceptance', async () => ({
+  ...(await vi.importActual('../src/workbench/task-acceptance')),
+  fetchTaskAcceptance: (...args: any[]) => m.readAcceptance(...args),
+}))
 vi.mock('../src/workbench/task-workspace-location', async () => ({
   ...(await vi.importActual<
     typeof import('../src/workbench/task-workspace-location')
@@ -169,6 +177,8 @@ beforeEach(() => {
   m.pending = []
   m.listeners.clear()
   m.dialog = m.dismissal = m.panel = undefined
+  m.acceptancePanel = undefined
+  m.readAcceptance.mockReset().mockResolvedValue(acceptanceCurrent())
   m.location = { tab: 'goal' }
   m.readQuestion
     .mockReset()
@@ -479,5 +489,86 @@ describe('Task schema4 opt-in and independently read group controls', () => {
     await settle()
     expect(m.panel).toBeUndefined()
     expect(button('Arrange execution').disabled).toBe(true)
+  })
+})
+
+describe('Task acceptance composes with existing C02/C03 and conversation guards', () => {
+  it('keeps legacy capability-absent Tasks unchanged and performs no acceptance reads', async () => {
+    render(); await settle()
+    expect(m.readAcceptance).not.toHaveBeenCalled()
+    expect(m.acceptancePanel).toBeUndefined()
+    expect(button('Review Task delivery')).toBeUndefined()
+  })
+  it('exposes review in the heading and the same persistent surface across goal/review/conversation tabs', async () => {
+    props.data.capabilities.task_acceptance_v1 = true
+    render(); await settle()
+    expect(html).toContain('Delivery unreviewed')
+    expect(m.acceptancePanel.visible).toBe(true)
+    button('Review Task delivery').onClick()
+    expect(m.push).toHaveBeenLastCalledWith('#task/task-question?taskTab=review')
+    m.location = { tab: 'review' }; render(); await settle()
+    expect(m.acceptancePanel.visible).toBe(true)
+    m.location = { tab: 'conversation' }; render(); await settle()
+    expect(m.acceptancePanel.visible).toBe(false)
+  })
+  it('preserves all existing execution entry guards while acceptance draft or unknown operation is locked', async () => {
+    props.data.capabilities.task_acceptance_v1 = true
+    render(); await settle()
+    m.acceptancePanel.onLockChange(true)
+    render(); await settle()
+    for (const label of ['Arrange execution', 'Implement & validate',
+      'Dispatch two research workers', 'Research with clarification', 'Dispatch two workers with clarification'])
+      expect(button(label).disabled).toBe(true)
+    m.acceptancePanel.onLockChange(false)
+    m.location = { tab: 'review', acceptanceRequestId: 'original-request' }
+    render(); await settle()
+    for (const label of ['Arrange execution', 'Implement & validate',
+      'Dispatch two research workers', 'Research with clarification', 'Dispatch two workers with clarification'])
+      expect(button(label).disabled).toBe(true)
+    expect(m.acceptancePanel.initial).toBe('original-request')
+  })
+  it('blocks acceptance candidates for existing prepared, unknown or pending question state', async () => {
+    props.data.capabilities.task_acceptance_v1 = true
+    m.readState.mockResolvedValue({ prepared: dispatchJob(), group: dispatchGroup() })
+    render(); await settle()
+    expect(m.acceptancePanel.blocked).toBe(true)
+  })
+  it('stamps original acceptance request through the shared guard and rejects every competing marker', async () => {
+    props.data.capabilities.task_acceptance_v1 = true
+    render(); await settle()
+    expect(m.acceptancePanel.onRequestId('original-request')).toBe(true)
+    expect(m.push).toHaveBeenLastCalledWith(
+      '#task/task-question?taskAcceptanceRequest=original-request', { replace: true },
+    )
+    m.location = { tab: 'review', questionDispatchActionRequestId: 'another-request' }
+    render(); await settle()
+    m.push.mockClear()
+    expect(m.acceptancePanel.onRequestId('original-request')).toBe(false)
+    expect(m.push).not.toHaveBeenCalled()
+  })
+  it('reopens only original receipt reconciliation after capability loss', async () => {
+    m.location = { tab: 'review', acceptanceRequestId: 'original-request' }
+    props.data.capabilities.task_acceptance_v1 = false
+    render(); await settle()
+    expect(m.acceptancePanel.initial).toBe('original-request')
+    expect(m.acceptancePanel.enabled).toBe(false)
+    expect(m.readAcceptance).not.toHaveBeenCalled()
+    expect(button('Arrange execution').disabled).toBe(true)
+  })
+  it('navigates rework to the same Task conversation without creating or replacing a message', async () => {
+    props.data.capabilities.task_acceptance_v1 = true
+    render(); await settle()
+    m.acceptancePanel.onConversation()
+    expect(m.push).toHaveBeenLastCalledWith('#task/task-question?taskTab=conversation')
+    expect(props.onPrepare).not.toHaveBeenCalled()
+    expect(props.onPrepareTurn).toBeUndefined()
+  })
+  it('clears failed acceptance reads to unknown without manufacturing unreviewed or success', async () => {
+    props.data.capabilities.task_acceptance_v1 = true
+    m.readAcceptance.mockRejectedValue(new Error('corrupt source'))
+    render(); await settle()
+    expect(html).toContain('Delivery review unknown')
+    expect(m.acceptancePanel.error).toBe(true)
+    expect(m.acceptancePanel.current).toBeUndefined()
   })
 })

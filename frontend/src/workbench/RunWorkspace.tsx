@@ -98,6 +98,7 @@ export function RunWorkspace({
   initialTab = 'work',
   executionContractRequired = false,
   presentedDispatchGroupId,
+  externalBlocked = false,
 }: {
   runId?: string
   t: Copy
@@ -108,6 +109,7 @@ export function RunWorkspace({
   initialTab?: 'work' | 'artifacts'
   executionContractRequired?: boolean
   presentedDispatchGroupId?: string
+  externalBlocked?: boolean
 }) {
   const [detail, setDetail] = useState<RunDetail | null>(null)
   const [error, setError] = useState('')
@@ -136,6 +138,7 @@ export function RunWorkspace({
     runId,
     expectedTaskId,
     blocked:
+      externalBlocked ||
       refreshing ||
       !!busy ||
       !!error ||
@@ -168,7 +171,7 @@ export function RunWorkspace({
     if (dispatchGroupError) admission.current.blocked = true
   }
   useEffect(() => {
-    if (detail?.run.context.mode !== 'question-workers-v1') return
+    if (!detail || detail.run.id !== runId) return
     const select = (event?: Event) => {
       if (event && !allowWorkbenchNavigation(event)) return
       const url = new URL(window.location.href)
@@ -178,13 +181,27 @@ export function RunWorkspace({
       const artifacts = params.getAll('runArtifact'), calls = params.getAll('runCall')
       if (artifacts.length + calls.length !== 1) return
       const artifact = artifacts[0], call = calls[0]
-      if (artifact && isTaskReadIdentifier(artifact)) { setArtifactId(artifact); setTab('artifacts') }
-      if (call && isTaskReadIdentifier(call)) { setCallId(call); setTab('calls') }
+      if (artifact && isTaskReadIdentifier(artifact)) {
+        if (!detail.artifacts.some((item) => item.id === artifact)) {
+          setDetail(null)
+          setError(t('精确来源成果不可用。', 'The exact source artifact is unavailable.'))
+          return
+        }
+        setArtifactId(artifact); setTab('artifacts')
+      }
+      if (call && isTaskReadIdentifier(call)) {
+        if (!detail.calls.some((item) => item.id === call)) {
+          setDetail(null)
+          setError(t('精确来源调用不可用。', 'The exact source Call is unavailable.'))
+          return
+        }
+        setCallId(call); setTab('calls')
+      }
     }
     select()
     window.addEventListener(WORKBENCH_NAVIGATION_EVENT, select)
     return () => window.removeEventListener(WORKBENCH_NAVIGATION_EVENT, select)
-  }, [runId, detail?.run.context.mode])
+  }, [runId, detail])
   const canControl = (control: RunControl, sourceId = runId) => {
     const current = admission.current
     return (
@@ -303,6 +320,8 @@ export function RunWorkspace({
       if (admission.current.runId !== sourceId) return
       setConfirmCancel(false)
       await refresh()
+      if (admission.current.runId === sourceId)
+        window.dispatchEvent(new Event('mybot:task-evidence-changed'))
       if (admission.current.runId === sourceId &&
           admission.current.detail?.run.context.mode === 'question-workers-v1')
         window.dispatchEvent(new Event('mybot:question-dispatch-changed'))

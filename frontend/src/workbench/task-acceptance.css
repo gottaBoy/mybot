@@ -1,0 +1,69 @@
+.wb-task-acceptance {
+  min-width: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--wb-border);
+}
+.wb-task-acceptance[hidden] { display: none; }
+.wb-acceptance-heading,
+.wb-acceptance-source,
+.wb-acceptance-history-row,
+.wb-acceptance-history h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.wb-acceptance-heading h2 { margin: 0 auto 0 0; font-size: 16px; }
+.wb-acceptance-facts { padding: 16px 0; min-width: 0; }
+.wb-acceptance-requirements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.wb-acceptance-facts h3,
+.wb-acceptance-history h3 { margin: 0 0 8px; font-size: 13px; }
+.wb-acceptance-facts p,
+.wb-acceptance-last p,
+.wb-acceptance-notes,
+.wb-acceptance-history-row p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+.wb-acceptance-source { margin: 16px 0 8px; font-size: 12px; color: var(--wb-muted); }
+.wb-acceptance-artifacts { list-style: none; padding: 0; margin: 8px 0; }
+.wb-acceptance-artifacts li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 12px;
+  color: var(--wb-muted);
+}
+.wb-acceptance-artifacts li > :first-child { max-width: 100%; }
+.wb-acceptance-artifact-link { height: auto; min-height: 32px; text-align: start; }
+.wb-acceptance-artifact-title { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.wb-task-acceptance code,
+.wb-acceptance-facts code { overflow-wrap: anywhere; font-size: 11px; }
+.wb-acceptance-artifacts li > code { max-width: 100%; }
+.wb-acceptance-hashes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; font-size: 12px; }
+.wb-acceptance-hashes dd { margin: 0; }
+.wb-acceptance-artifact-identity,
+.wb-acceptance-artifact-identity > div { display: contents; }
+.wb-acceptance-blockers { color: var(--wb-muted); font-size: 13px; padding-left: 20px; line-height: 1.7; }
+.wb-acceptance-last,
+.wb-acceptance-operation,
+.wb-acceptance-history { padding: 16px 0; border-top: 1px solid var(--wb-border); }
+.wb-acceptance-last time,
+.wb-acceptance-history-row time { font-size: 12px; color: var(--wb-muted); overflow-wrap: anywhere; }
+.wb-acceptance-history-row { border-bottom: 1px solid var(--wb-border); padding: 8px 0; }
+.wb-acceptance-history-row p { flex-basis: 100%; margin: 0 0 8px; }
+@media (max-width: 650px) {
+  .wb-acceptance-requirements { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .wb-acceptance-heading { align-items: flex-start; }
+  .wb-acceptance-heading h2 { flex-basis: 100%; }
+}

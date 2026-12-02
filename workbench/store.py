@@ -54,6 +54,20 @@ CREATE TABLE IF NOT EXISTS projects (
  id TEXT PRIMARY KEY, name TEXT NOT NULL, goal TEXT NOT NULL,
  directory TEXT NOT NULL, notes TEXT NOT NULL, created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS task_acceptance_operations (
+ request_id TEXT PRIMARY KEY, task_id TEXT NOT NULL REFERENCES tasks(id),
+ input TEXT NOT NULL, input_hash TEXT NOT NULL, receipt TEXT NOT NULL,
+ receipt_hash TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS task_acceptance_operations_task ON task_acceptance_operations(task_id);
+CREATE TABLE IF NOT EXISTS task_acceptance_decisions (
+ id TEXT PRIMARY KEY, request_id TEXT NOT NULL UNIQUE REFERENCES task_acceptance_operations(request_id)
+ DEFERRABLE INITIALLY DEFERRED,
+ task_id TEXT NOT NULL REFERENCES tasks(id), revision INTEGER NOT NULL CHECK(revision>=1),
+ record TEXT NOT NULL, record_hash TEXT NOT NULL, created_at TEXT NOT NULL,
+ UNIQUE(task_id,revision)
+);
+CREATE INDEX IF NOT EXISTS task_acceptance_decisions_task ON task_acceptance_decisions(task_id,revision DESC);
 CREATE TABLE IF NOT EXISTS models (
  id TEXT PRIMARY KEY, name TEXT NOT NULL, endpoint TEXT NOT NULL,
  model TEXT NOT NULL, key_env TEXT NOT NULL, tested_at TEXT, test_status TEXT,
@@ -556,6 +570,7 @@ class Store:
             ("dispatch_question_dismissals", "question_dispatch_request_conflict"),
             ("task_plan_operations", "task_plan_request_conflict"),
             ("task_plan_revision_operations", "task_plan_request_conflict"),
+            ("task_acceptance_operations", "task_acceptance_request_conflict"),
         ):
             if table not in exclude and db.execute(
                 f"SELECT 1 FROM {table} WHERE request_id=?", (request_id,),

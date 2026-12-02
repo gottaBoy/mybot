@@ -45,6 +45,7 @@ export function admitQuestionRequest({
     location.suggestionRequestId,
     location.piToolRequestId,
     location.workerDispatchRequestId,
+    location.acceptanceRequestId,
     ...Object.values(field).filter((key) => key !== field[kind] &&
       !(promoting && key === 'questionDispatchRequestId')).map((key) => location[key]),
   ]

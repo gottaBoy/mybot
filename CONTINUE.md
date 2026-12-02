@@ -1,5 +1,66 @@
 # 下次从这里继续
 
+最新交付：2026-12-01（America/Los_Angeles），**C04显式Task交付验收首片已验收并本机启用**。
+[ADR-0044](docs/decisions/ADR-0044-explicit-task-acceptance.md)、
+[计划与限制](docs/CORE_TASK_ACCEPTANCE_PLAN_2026-12-01.md)、
+[round09最终浏览器证据](frontend/evidence/task-acceptance-2026-12-01/round-09/README.md)。
+Task goal/当前真实source/报告/Diff/test/scope冻结成证据快照，人工fresh-consent accept或rework，
+append-only revision/history/原ID回执；来源变动显式stale。Run成功/报告接受/Task人工验收三者分开，
+不改变旧artifact decision/Task-plan依赖/Run权限，不自动模型/代码合并/原项目写入。
+coding任务必须以真实最后一轮sandbox测试收据为证，不用报告文本替代。C04仍是部分，19包与历史119不减。
+
+后端验收专项91pass，独立HTTP/SQLite/Engine/coding/group review51pass，旧plan/nested/device/detail/
+coding/C02/C03跨回归512pass/299.03s；前端全量112文件/3233pass、typecheck/build通过。
+round09最终浏览器14流程/24geometry/26PNG：实际隔离coding fail→repair→pass、原报告先审、
+Task preview+人工接受/reload/history、rework同Task conversation、来源改变stale→新审查、
+当前列表/Inspector、原ID丢响应/404/CAS、dirty/busy/auth/迟到证据及3style/2mode/
+1440英文/390中文。发现回执decision与operation各自生成时间戳导致UI误判unknown的bug，
+已移除无合同依据的相等断言并加47项client测试，失败round02独立保留，round09修后完整重跑。
+源码/build/verifier hashes前后一致，外部HTTP/非预期browser errors0，4197/5197及进程组清理通过；
+fixture证据不是付费模型/真机验证。
+
+本机4180由旧PID2692557经idle/一致backup/Store迁移副本演练/原列原行比对/优雅退出和lock释放，
+同command/cwd/env启用PID2069102；5173原PID1305022保留。两次主GET-only核对均保持
+1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，原Workflow保持，
+验收operation/decision表为空，没有自动创建新decision、model call、candidate或Run。
+主Task`021c958232c94561a9532cb0d49c9f13`真实状态仍`unreviewed`：报告为`changes_requested`
+且历史unknown Run operation lock阻止accept；UI如实显示原因，没有替用户确认或清锁。
+私有一致backup`.runtime/backups/before-task-acceptance-20261202T022753Z/`700，
+sqlite/manifest600不入Git；PID-bound activate脚本以后不可盲目重跑。
+
+下一步：继续交付完整研发工作流/C05–C08时先看
+[当前目标](docs/PRODUCT_GOALS_CURRENT.md)和[剩余包审计](docs/REMAINING_WORK_CURRENT.md)，
+不能把本C04首片、历史unknown或fixture通过说成用户目标已完成。
+
+以下记录是C04实施过程历史，由上述最终结果接续，不代表当前仍未验收。
+
+当前工作：2026-12-01用户“继续”，从已push干净`0b4771d`进入C04任务交付验收首片。
+[ADR-0044](docs/decisions/ADR-0044-explicit-task-acceptance.md)与
+[计划](docs/CORE_TASK_ACCEPTANCE_PLAN_2026-12-01.md)冻结Task级人工接受/返工、
+精确目标/报告/测试/范围绑定、不可变历史、来源变化过期和原ID回执。
+Task heading/review及当前列表/Inspector可见状态；报告接受、执行成功、Task验收三者分开。
+旧依赖门禁/Task/Run/报告状态不改，不自动模型/合并/写原项目。19包与历史119计数保持。
+backend/frontend/verification将按路径实施，root合同/集成/最终build/主启用/提交。
+尚未新功能验收/启用；主2692557/5173原进程保持，无正式新验收/模型/迁移。
+开发Run`run_0ecd6893b300`，backend`ctx_067b6baf5a00`、
+frontend`ctx_a0c7d87ae4da`、verification`ctx_70d01125a439`均ready并行共享checkout分路径。
+两实现owner提出有限error/blocker词表缺口，root已在ADR冻结10blocker/7APIcode、
+sourcePublicmode/status、knownreject200原IDreceipt与corruptread409区别并回复同步三方。
+verifier拥有4197/5197，最终browser仍需rootstablebuildgate；不得用旧dist。
+当前仅合同/计划/产品目标与交接文档改动，产品实现尚待回报，19包不减。
+后续root完成集成审查；首轮生产browser暴露真实receiptparser缺陷：server合法返回
+decision.created_at与operation.created_at独立时间，UI错误要求相同而将已applied误报unknown。
+round02保存实际一次POST/applied与错误DOM，原轮不覆盖。root修正parser并加不同时间戳精确身份
+回归，移除未合同要求的时间相等；修后frontend全量112文件/3233测试通过，build通过
+（现存大chunk警告）；C04 focused47，owner backend91，root跨旧计划/nesting/device/
+coding/C02/C03批次512均通过（1现有Starlette warning）。后端全量基线早于最后fix，不虚报
+后fix全量绿。新stable gate已发ctx_7de0b415f17a：index
+`51fbb7cf718e01347989c719b73903e94094474cf84bbccd2913e71e01549209`，source
+`7a3f70bc73970d81febb6ab00dc84a4f002cd8ea6abb45e1ce43dcc29a9de6bb`，build-tree
+`c3a3544f8c78115e2931ff1ae7966cd220b2ab23a5c7d1f28c7b4914c95ad892`，verifier
+`7631743fd2c640da61deb5f062bc78d01e7fa3acc22f23934adcbe81d25f82d4`；
+独立最终browser仍在跑，勿用旧轮混图/宣称完成。主服务与库未改。
+
 最新用户反馈：2026-12-01，“没看到有什么变化”。不要用功能/测试计数代替用户可见价值。
 实际核对4180/5173新cap均true，但默认列表未改、正式6旧Run保持，没有新协作组，
 所以先前“能力已接通”不等于完整研发工作流已可见。本批仅作入口整改，不算总目标完成：

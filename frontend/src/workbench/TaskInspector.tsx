@@ -14,6 +14,8 @@ import type { WorkItem } from './projections'
 import { statusText, statusTone, type Copy } from './state'
 import { fetchTaskDetail, type TaskDetail } from './task-detail'
 import { taskWorkspaceHref } from './task-workspace-location'
+import type { AcceptanceIndexItem } from './task-acceptance'
+import { TaskAcceptanceBadge } from './TaskAcceptanceFacts'
 
 type DetailState = {
   key: string
@@ -34,6 +36,8 @@ export function TaskInspector({
   when,
   onClose,
   onPrepare,
+  acceptance,
+  acceptanceError,
 }: {
   id: string
   titleRef: Ref<HTMLHeadingElement>
@@ -46,6 +50,8 @@ export function TaskInspector({
   when: (value?: string) => string
   onClose: () => void
   onPrepare: (task: Task) => void
+  acceptance?: AcceptanceIndexItem
+  acceptanceError?: boolean
 }) {
   const enabled = data.capabilities.task_detail === true
   const [paging, setPaging] = useState({ taskId: item.id, page: 1 })
@@ -243,6 +249,9 @@ export function TaskInspector({
                 ? statusText(display.run.status, t)
                 : t('未运行', 'Not started')}
             </AppBadge>
+            {data.capabilities.task_acceptance_v1 === true && (
+              <TaskAcceptanceBadge status={!acceptanceError && acceptance?.task_id === display.id ? acceptance.status : undefined} t={t} />
+            )}
             {display.run ? (
               <AppButton
                 label={t('打开最近运行', 'Open latest run')}

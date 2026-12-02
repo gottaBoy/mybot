@@ -330,6 +330,12 @@
   min-width: 0;
   flex: 1;
 }
+.wf-task-acceptance-summary {
+  margin-top: 4px;
+}
+.wf-mobile-acceptance {
+  margin-top: 8px;
+}
 .wb-theme .wf-title-button {
   height: auto;
   min-height: 22px;

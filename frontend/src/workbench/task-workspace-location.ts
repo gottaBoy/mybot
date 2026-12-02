@@ -15,6 +15,7 @@ export type TaskWorkspaceLocation = {
   questionDispatchRequestId?: string
   questionDispatchActionRequestId?: string
   questionDispatchDismissRequestId?: string
+  acceptanceRequestId?: string
   error?:
     | 'tab_invalid'
     | 'run_invalid'
@@ -24,6 +25,7 @@ export type TaskWorkspaceLocation = {
     | 'pi_tool_invalid'
     | 'worker_dispatch_invalid'
     | 'question_invalid'
+    | 'acceptance_invalid'
 }
 export type TaskWorkspaceDestination = {
   tab?: TaskWorkspaceTab
@@ -39,6 +41,7 @@ export type TaskWorkspaceDestination = {
   questionDispatchRequestId?: string
   questionDispatchActionRequestId?: string
   questionDispatchDismissRequestId?: string
+  acceptanceRequestId?: string
 }
 
 export function taskWorkspaceHref(
@@ -57,6 +60,7 @@ export function taskWorkspaceHref(
     destination.questionDispatchRequestId,
     destination.questionDispatchActionRequestId,
     destination.questionDispatchDismissRequestId,
+    destination.acceptanceRequestId,
   ].filter((value) => value !== undefined)
   if (
     requests.length > 1 ||
@@ -127,6 +131,8 @@ export function taskWorkspaceHref(
     params.set('taskQuestionDispatchActionRequest', destination.questionDispatchActionRequestId)
   if (destination.questionDispatchDismissRequestId !== undefined)
     params.set('taskQuestionDispatchDismissRequest', destination.questionDispatchDismissRequestId)
+  if (destination.acceptanceRequestId !== undefined)
+    params.set('taskAcceptanceRequest', destination.acceptanceRequestId)
   return `#task/${encodeURIComponent(taskId)}${params.size ? `?${params}` : ''}`
 }
 
@@ -295,6 +301,18 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
       ].some((value) => value !== undefined))
   )
     return { tab: selectedTab, error: 'question_invalid' }
+  let acceptance: string[]
+  try {
+    acceptance = values('taskAcceptanceRequest')
+  } catch {
+    return { tab: selectedTab, error: 'acceptance_invalid' }
+  }
+  if (acceptance.length > 1 ||
+    acceptance.some((value) => !/^[A-Za-z0-9_-]{8,100}$/.test(value)) ||
+    (acceptance.length && [...questionMarkers, pendingRequestId, coding[0],
+      plans[0], suggestions[0], piTools[0], workerDispatch[0]]
+      .some((value) => value !== undefined)))
+    return { tab: selectedTab, error: 'acceptance_invalid' }
   return {
     tab: selectedTab,
     ...(runId === undefined ? {} : { runId }),
@@ -323,5 +341,6 @@ export function readTaskWorkspaceLocation(href: string): TaskWorkspaceLocation {
     ...(dispatchDismissRequests[0] === undefined
       ? {}
       : { questionDispatchDismissRequestId: dispatchDismissRequests[0] }),
+    ...(acceptance[0] === undefined ? {} : { acceptanceRequestId: acceptance[0] }),
   }
 }

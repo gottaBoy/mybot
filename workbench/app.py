@@ -59,6 +59,10 @@ from .run_query import RunQueryError, parse_run_query, read_run_page
 from .task_board import EMPTY_PAGES, TaskBoardError, parse_task_board, read_task_board
 from .task_detail import TaskDetailError, parse_task_detail, read_task_detail
 from .task_plans import PlanCreate, PlanDefinition, TaskPlanError, TaskPlanService
+from .task_acceptance import (
+    AcceptancePreview, AcceptanceWrite, TaskAcceptanceError, TaskAcceptanceService,
+    parse_parameters as acceptance_parameters,
+)
 from .task_plan_revisions import PlanRevisionCreate, PlanRevisionPreview, TaskPlanRevisionService
 from .plan_suggestions import (
     PlanSuggestionConfig, PlanSuggestionError, PlanSuggestionExecute,
@@ -97,6 +101,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     worker_dispatch = WorkerDispatchService(store, settings.workspace)
     worker_questions = engine.worker_questions
     question_dispatch = engine.question_dispatch
+    task_acceptance = TaskAcceptanceService(store)
     sessions = {}
     login_attempts = {}
     claim_attempts = {}
@@ -133,6 +138,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     app.state.worker_dispatch = worker_dispatch
     app.state.worker_questions = worker_questions
     app.state.question_dispatch = question_dispatch
+    app.state.task_acceptance = task_acceptance
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
 
     def loopback(request):
@@ -196,6 +202,12 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                     chunks.append(chunk)
                 # Starlette reuses cached request bytes for downstream schema parsing.
                 request._body = b"".join(chunks)
+                if re.fullmatch(r"/api/tasks/[^/]+/acceptance/(preview|decisions)", request.url.path):
+                    from .task_acceptance import _load
+                    try:
+                        _load(request._body.decode("utf-8", "strict"))
+                    except (ValueError, UnicodeError, TypeError):
+                        return JSONResponse({"detail": {"code": "task_acceptance_input_invalid"}}, status_code=422)
                 if request.url.path == "/api/device/claim":
                     address = request.client.host
                     clock = time.monotonic()
@@ -261,6 +273,10 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     async def task_plan_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
 
+    @app.exception_handler(TaskAcceptanceError)
+    async def task_acceptance_error(request, exc):
+        return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
+
     @app.exception_handler(PlanSuggestionError)
     async def plan_suggestion_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
@@ -299,6 +315,8 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, exc):
+        if "/acceptance" in request.url.path or request.url.path == "/api/task-acceptances":
+            return JSONResponse({"detail": {"code": "task_acceptance_input_invalid"}}, status_code=422)
         if request.url.path.startswith(("/api/device/", "/api/devices")):
             # Pairing/session secrets must not be echoed by Pydantic's input field.
             return JSONResponse({"detail": {"code": "device_input_invalid"}}, status_code=422)
@@ -410,6 +428,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "worker_dispatch_v1": True,
                                  "worker_questions_v1": True,
                                  "question_dispatch_v1": True,
+                                 "task_acceptance_v1": True,
                                  "workspace_counts": True,
                                  "workspace_search": True,
                                  "project_references": True,
@@ -964,6 +983,34 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     def worker_question_parameters(request):
         if request.query_params:
             raise WorkerQuestionError("worker_question_parameters_invalid", 422)
+
+    @app.get("/api/task-acceptances")
+    def task_acceptance_index(request: Request):
+        return task_acceptance.index(acceptance_parameters(request, index=True))
+
+    @app.get("/api/tasks/{identifier}/acceptance")
+    def task_acceptance_current(identifier: str, request: Request):
+        acceptance_parameters(request)
+        return task_acceptance.current(identifier)
+
+    @app.post("/api/tasks/{identifier}/acceptance/preview")
+    def task_acceptance_preview(identifier: str, body: AcceptancePreview, request: Request):
+        acceptance_parameters(request)
+        return task_acceptance.preview(identifier, body)
+
+    @app.post("/api/tasks/{identifier}/acceptance/decisions")
+    def task_acceptance_write(identifier: str, body: AcceptanceWrite, request: Request):
+        acceptance_parameters(request)
+        return task_acceptance.write(identifier, body)
+
+    @app.get("/api/tasks/{identifier}/acceptance/operations/{request_id}")
+    def task_acceptance_operation(identifier: str, request_id: str, request: Request):
+        acceptance_parameters(request)
+        return task_acceptance.operation(identifier, request_id)
+
+    @app.get("/api/tasks/{identifier}/acceptance/history")
+    def task_acceptance_history(identifier: str, request: Request):
+        return task_acceptance.history(identifier, acceptance_parameters(request, history=True))
 
     def question_dispatch_parameters(request):
         if request.query_params:
