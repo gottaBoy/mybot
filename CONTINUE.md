@@ -1,6 +1,7 @@
 # 下次从这里继续
 
 最新交付：2026-12-01（America/Los_Angeles），**C04显式Task交付验收首片已验收并本机启用**。
+代码、文档与公开验收证据已提交并推送：`42251f9`（`main`）。
 [ADR-0044](docs/decisions/ADR-0044-explicit-task-acceptance.md)、
 [计划与限制](docs/CORE_TASK_ACCEPTANCE_PLAN_2026-12-01.md)、
 [round09最终浏览器证据](frontend/evidence/task-acceptance-2026-12-01/round-09/README.md)。
