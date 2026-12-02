@@ -58,6 +58,7 @@ export function CodingRunDialog({
   reconciliationEnabled = false,
   pytestEnabled = false,
   nodeEnabled = false,
+  newFilesEnabled = false,
   nestedEnabled = false,
   currentTaskPlanScope,
   taskPlanScopeKnown = true,
@@ -72,6 +73,7 @@ export function CodingRunDialog({
   reconciliationEnabled?: boolean
   pytestEnabled?: boolean
   nodeEnabled?: boolean
+  newFilesEnabled?: boolean
   nestedEnabled?: boolean
   currentTaskPlanScope?: TaskPlanScope
   taskPlanScopeKnown?: boolean
@@ -96,6 +98,7 @@ export function CodingRunDialog({
     test_timeout: 10,
     max_output_tokens: 8192,
   }))
+  const [newFilesDraft, setNewFilesDraft] = useState('')
   const [candidate, setCandidate] = useState<CodingCandidate>()
   const [job, setJob] = useState<CodingJob>()
   const [pending, setPending] = useState(initial)
@@ -134,6 +137,7 @@ export function CodingRunDialog({
     continuationEnabled,
     pytestEnabled,
     nodeEnabled,
+    newFilesEnabled,
     nestedEnabled,
     currentTaskPlanScope,
     taskPlanScopeKnown,
@@ -155,6 +159,7 @@ export function CodingRunDialog({
     continuationEnabled,
     pytestEnabled,
     nodeEnabled,
+    newFilesEnabled,
     nestedEnabled,
     currentTaskPlanScope,
     taskPlanScopeKnown,
@@ -214,6 +219,9 @@ export function CodingRunDialog({
   useEffect(() => {
     if (!nodeEnabled) setConsent(false)
   }, [nodeEnabled])
+  useEffect(() => {
+    if (!newFilesEnabled) setConsent(false)
+  }, [newFilesEnabled])
   useEffect(() => {
     if (!reconciliationEnabled) setConsent(false)
   }, [reconciliationEnabled])
@@ -299,6 +307,15 @@ export function CodingRunDialog({
   }
   async function compare() {
     const state = latest.current
+    if (state.config.new_files) {
+      setError(
+        t(
+          '新增文件尚不支持人工基线解决。',
+          'New files do not support baseline reconciliation yet.',
+        ),
+      )
+      return
+    }
     if (
       operation.current ||
       state.pending ||
@@ -493,6 +510,12 @@ export function CodingRunDialog({
   }
   async function preview() {
     if (operation.current || latest.current.pending) return
+    if (latest.current.config.new_files && !latest.current.newFilesEnabled) {
+      setError(
+        t('服务未提供新增文件能力。', 'This server does not admit new files.'),
+      )
+      return
+    }
     if (latest.current.nestedEnabled && !latest.current.taskPlanScopeKnown) {
       setError(
         t(
@@ -609,6 +632,11 @@ export function CodingRunDialog({
         )
         return
       }
+      if (validated.new_files && !latest.current.newFilesEnabled) {
+        setCandidate(undefined)
+        setPhase('edit')
+        return
+      }
       if (
         validated.continuation?.reconciliation &&
         !latest.current.job &&
@@ -678,6 +706,9 @@ export function CodingRunDialog({
         state.candidate.snapshot.profile === 'node-test' &&
         !state.nodeEnabled) ||
       (action === 'execute' &&
+        state.candidate.config.new_files &&
+        !state.newFilesEnabled) ||
+      (action === 'execute' &&
         ((state.nestedEnabled && !state.taskPlanScopeKnown) ||
           !sameTaskPlanScope(
             state.candidate.snapshot.task_plan_scope,
@@ -717,6 +748,20 @@ export function CodingRunDialog({
         )
         if (!mounted.current || controller.signal.aborted) return
         setJob(registered)
+      }
+      if (
+        action === 'execute' &&
+        registered.candidate.config.new_files &&
+        !latest.current.newFilesEnabled
+      ) {
+        setPhase('prepared')
+        setError(
+          t(
+            '服务未提供新增文件能力。',
+            'This server does not admit new files.',
+          ),
+        )
+        return
       }
       if (
         action === 'execute' &&
@@ -827,6 +872,7 @@ export function CodingRunDialog({
       const updated = { ...previous, ...next }
       if (updated.profile === undefined) delete updated.profile
       if (updated.continuation === undefined) delete updated.continuation
+      if (updated.new_files === undefined) delete updated.new_files
       return updated
     })
     if (latest.current.comparison) setComparisonStale(true)
@@ -852,6 +898,9 @@ export function CodingRunDialog({
   const unsupportedNode = Boolean(
     (displayed?.snapshot.profile ?? config.profile) === 'node-test' &&
     !nodeEnabled,
+  )
+  const unsupportedNewFiles = Boolean(
+    (displayed?.config.new_files ?? config.new_files) && !newFilesEnabled,
   )
   const unsupportedReconciliation = Boolean(
     (displayed?.snapshot.reconciliation || resolutionMode) &&
@@ -919,6 +968,14 @@ export function CodingRunDialog({
           {unsupportedNode && (
             <p role="alert" className="wb-error">
               {nodeCapabilityMessage()}
+            </p>
+          )}
+          {unsupportedNewFiles && (
+            <p role="alert" className="wb-error">
+              {t(
+                '服务未提供新增文件能力；可核对原请求或放弃已知准备。',
+                'This server does not admit new files; check the original request or discard a known preparation.',
+              )}
             </p>
           )}
           {taskPlanScopeBlocked && (
@@ -1013,7 +1070,11 @@ export function CodingRunDialog({
                               )
                         }
                         icon={<GitCompareArrows size={16} />}
-                        disabled={busy || !config.continuation}
+                        disabled={
+                          busy ||
+                          !config.continuation ||
+                          Boolean(config.new_files)
+                        }
                         onClick={() => void compare()}
                       />
                       {resolutionMode && (
@@ -1117,6 +1178,32 @@ export function CodingRunDialog({
                   })
                 }
               />
+              {(newFilesEnabled || config.new_files) && (
+                <AppTextArea
+                  label={t('新增文件（每行一个）', 'New files (one per line)')}
+                  value={newFilesDraft}
+                  isDisabled={busy || !newFilesEnabled || resolutionMode}
+                  onChange={(value) => {
+                    if (operation.current || latest.current.pending) return
+                    setNewFilesDraft(value)
+                    const paths = value
+                      .split('\n')
+                      .map((path) => path.trim())
+                      .filter(Boolean)
+                    change({
+                      new_files: paths.length ? paths : undefined,
+                      writable: [
+                        ...new Set([
+                          ...config.writable.filter(
+                            (path) => !config.new_files?.includes(path),
+                          ),
+                          ...paths,
+                        ]),
+                      ],
+                    })
+                  }}
+                />
+              )}
               <AppNumber
                 label={t('实现调用上限', 'Implementation call limit')}
                 value={config.max_rounds}
@@ -1134,6 +1221,7 @@ export function CodingRunDialog({
                   busy ||
                   unsupportedPytest ||
                   unsupportedNode ||
+                  unsupportedNewFiles ||
                   taskPlanScopeBlocked ||
                   unsupportedReconciliation
                 }
@@ -1148,6 +1236,18 @@ export function CodingRunDialog({
                 <dd>
                   {displayed.snapshot.files.length} {t('文件', 'files')}
                 </dd>
+                {displayed.snapshot.absent_files && (
+                  <>
+                    <dt>{t('允许在副本中新增', 'New paths in the copy')}</dt>
+                    <dd className="wb-wrap">
+                      {displayed.snapshot.absent_files.map((path) => (
+                        <p key={path}>
+                          <code>{path}</code>
+                        </p>
+                      ))}
+                    </dd>
+                  </>
+                )}
                 <dt>{t('发送目标', 'Send to')}</dt>
                 <dd>
                   {displayed.snapshot.model.name}{' '}
@@ -1312,6 +1412,7 @@ export function CodingRunDialog({
                   unsupportedContinuation ||
                   unsupportedPytest ||
                   unsupportedNode ||
+                  unsupportedNewFiles ||
                   taskPlanScopeBlocked ||
                   unsupportedReconciliation ||
                   staleUnpreparedReconciliation

@@ -14,13 +14,15 @@ MAX_CHECKPOINT_BYTES = 524288
 
 
 def code_diff(original, current):
-    return "".join("".join(
+    return "".join(
+        (f"diff --git a/{path} b/{path}\nnew file mode 100644\n" if path not in original else "")
+        + "".join(
         line if line.endswith("\n") else line + "\n\\ No newline at end of file\n"
         for line in difflib.unified_diff(
-            original[path].splitlines(keepends=True), current[path].splitlines(keepends=True),
-            fromfile=f"a/{path}", tofile=f"b/{path}",
+            original.get(path, "").splitlines(keepends=True), current[path].splitlines(keepends=True),
+            fromfile=f"a/{path}" if path in original else "/dev/null", tofile=f"b/{path}",
         )
-    ) for path in sorted(original) if current[path] != original[path])
+    ) for path in sorted(current) if path not in original or current[path] != original[path])
 
 
 def file_records(files):
@@ -52,7 +54,9 @@ def checkpoint_content(run, round_number, files):
     candidate = run["context"]["coding"]
     origin = candidate["snapshot"].get("origin_files", candidate["snapshot"]["files"])
     return {
-        "schema_version": 1, "task_id": run["task_id"], "run_id": run["id"],
+        "schema_version": 2 if "new_files" in candidate["config"] else 1,
+        **({"absent_files": candidate["config"]["new_files"]} if "new_files" in candidate["config"] else {}),
+        "task_id": run["task_id"], "run_id": run["id"],
         "candidate_hash": candidate["candidate_hash"], "round": round_number,
         "origin_hash": fingerprint(origin),
         "files": [{"path": path, "content": content, "bytes": len(content.encode("utf-8"))}
@@ -62,15 +66,20 @@ def checkpoint_content(run, round_number, files):
 
 def checkpoint_value(row):
     value = json.loads(row["content"])
+    version = value.get("schema_version") if isinstance(value, dict) else None
     if (
         not isinstance(value, dict) or set(value) != {
             "schema_version", "task_id", "run_id", "candidate_hash", "round", "origin_hash", "files",
-        } or value["schema_version"] != 1 or type(value["schema_version"]) is not int
+        } | ({"absent_files"} if version == 2 else set())
+        or version not in {1, 2} or type(version) is not int
         or value["task_id"] != row["task_id"] or value["run_id"] != row["run_id"]
         or type(value["round"]) is not int or not 1 <= value["round"] <= 3
     ):
         raise ValueError("checkpoint_identity_invalid")
     file_records(value["files"])
+    if version == 2:
+        from .coding_new_files import validate_new_paths
+        validate_new_paths(value["absent_files"])
     return value
 
 
@@ -105,12 +114,17 @@ def read_checkpoint_source(db, task_id, reference):
         origin = candidate["snapshot"].get("origin_files", candidate["snapshot"]["files"])
         base = file_records(origin)
         files = file_records(value["files"])
-        if (
-            value["origin_hash"] != fingerprint(origin)
-            or list(files) != list(base)
-            or any(files[path] != base[path] and path not in candidate["config"]["writable"] for path in base)
-            or files == base
-        ):
+        if value["schema_version"] == 2:
+            from .coding_new_files import validate_new_file_records
+            if (value["absent_files"] != candidate["config"].get("new_files")
+                    or value["absent_files"] != candidate["snapshot"].get("absent_files")):
+                raise ValueError("checkpoint_scope_invalid")
+            validate_new_file_records(origin, value["files"], value["absent_files"], candidate["config"]["writable"])
+        elif ("new_files" in candidate["config"] or "absent_files" in candidate["snapshot"]
+              or list(files) != list(base)
+              or any(files[path] != base[path] and path not in candidate["config"]["writable"] for path in base)):
+            raise ValueError("checkpoint_scope_invalid")
+        if value["origin_hash"] != fingerprint(origin) or files == base:
             raise ValueError("checkpoint_scope_invalid")
     except (KeyError, ValueError, TypeError, UnicodeError) as error:
         raise CodingError("coding_checkpoint_invalid", 422) from error

@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "checks": [],
+  "geometry": [],
+  "screenshots": [],
+  "errors": [
+    "Error: Timed out: Task entry\n    at wait (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-new-files.mjs:38:9)\n    at async file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-new-files.mjs:101:3"
+  ],
+  "hashesBefore": {
+    "source": "db314bc650b5170f5f151e661081379b2f6a872f0e51fd489be9704cee277b3a",
+    "build": "e45f66a9bd529aae424e692c37da30eb619b9815fb065f1f9188c01bdd627714",
+    "index": "13e580d5ffd6966448eb401296b3ddc45934656c282dea660ea2b64e53ce973c"
+  },
+  "taskId": "cb4ed2ea0978400585bf7f7173f33344",
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "db314bc650b5170f5f151e661081379b2f6a872f0e51fd489be9704cee277b3a",
+    "build": "e45f66a9bd529aae424e692c37da30eb619b9815fb065f1f9188c01bdd627714",
+    "index": "13e580d5ffd6966448eb401296b3ddc45934656c282dea660ea2b64e53ce973c"
+  },
+  "hashesMatch": true
+}

@@ -1,0 +1,111 @@
+{
+  "status": "failed",
+  "checks": [
+    "The real dialog freezes explicit absent paths without a model call"
+  ],
+  "geometry": [],
+  "screenshots": [],
+  "errors": [
+    "SyntaxError: Unexpected token 'h', \"http://127\"... is not valid JSON\n    at JSON.parse (<anonymous>)\n    at evaluate (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-new-files.mjs:30:51)\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-new-files.mjs:126:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  ],
+  "hashesBefore": {
+    "source": "5d32f32cd18224322616d7cd5da2e2f154e6e99ce572378f6bcafc3f9b78ce12",
+    "build": "130b15c053e2a5c338869f259a4d072b595e94d44cdd7f5a2803c9b7cc1934ee",
+    "index": "20d6207061c52861dee383d490ff98fba864bebd41426de2c2f15d3804a6b393"
+  },
+  "taskId": "7488c7df4334448c80204f2382c4635e",
+  "lastSnapshot": {
+    "origin": "http://127.0.0.1:4198/#task/7488c7df4334448c80204f2382c4635e?codingRequest=92c8c94b-7adf-46d5-a7dd-55f4f8e6a172",
+    "refs": {
+      "e139": {
+        "name": "Implement & validate",
+        "role": "alertdialog"
+      },
+      "e140": {
+        "name": "Implement & validate",
+        "role": "heading"
+      },
+      "e141": {
+        "name": "Close",
+        "role": "button"
+      },
+      "e142": {
+        "name": "",
+        "role": "generic"
+      },
+      "e143": {
+        "name": "Confirm implementation & tests",
+        "role": "button"
+      },
+      "e144": {
+        "name": "Check original implementation",
+        "role": "button"
+      },
+      "e145": {
+        "name": "Confirm sending this context, changing the isolated copy and running these tests; model charges may apply",
+        "role": "checkbox"
+      }
+    },
+    "removedRefs": [
+      "@e91",
+      "@e92",
+      "@e93",
+      "@e94",
+      "@e95",
+      "@e96",
+      "@e97",
+      "@e98",
+      "@e99",
+      "@e100",
+      "@e101",
+      "@e102",
+      "@e103",
+      "@e104",
+      "@e105",
+      "@e106",
+      "@e107",
+      "@e108",
+      "@e109",
+      "@e110",
+      "@e111",
+      "@e112",
+      "@e113",
+      "@e114",
+      "@e115",
+      "@e116",
+      "@e117",
+      "@e118",
+      "@e119",
+      "@e120",
+      "@e121",
+      "@e122",
+      "@e123",
+      "@e124",
+      "@e125",
+      "@e126",
+      "@e127",
+      "@e128",
+      "@e129",
+      "@e130",
+      "@e131",
+      "@e132",
+      "@e133",
+      "@e134",
+      "@e135",
+      "@e136",
+      "@e137",
+      "@e138"
+    ],
+    "snapshot": "- alertdialog \"Implement & validate\" [ref=e139] clickable [onclick]\n  - generic\n    - heading \"Implement & validate\" [level=2, ref=e140]\n    - button \"Close\" [disabled, ref=e141]\n    - strong\n      - StaticText \"Create an addition module\"\n    - alert\n      - StaticText \"The outcome is unknown. Keep and check the original request ID; do not repeat execution.\"\n    - status\n      - code\n        - StaticText \"92c8c94b-7adf-46d5-a7dd-55f4f8e6a172\"\n      - button \"Check original implementation\" [ref=e144]\n        - StaticText \"Check original implementation\"\n    - DescriptionList\n      - term \"Sources\"\n      - definition\n        - StaticText \"1 files\"\n      - term \"New paths in the copy\"\n      - definition\n        - paragraph\n          - code\n            - StaticText \"helpers/addition.py\"\n      - term \"Send to\"\n      - definition\n        - StaticText \"Deterministic fixture \"\n        - code\n          - StaticText \"http://127.0.0.1:9999/v1\"\n      - term \"Tests\"\n      - definition\n        - StaticText \"Python unittest · 10s\"\n      - term \"Model call limit\"\n      - definition\n        - StaticText \"2\"\n      - term \"Output token setting\"\n      - definition\n        - StaticText \"8192 tokens\"\n      - term \"Execution deadline\"\n      - definition\n        - StaticText \"180s per model call; 10min per Run\"\n      - term \"Candidate\"\n      - definition\n        - code\n          - StaticText \"5aa719d9fa07a9ece200f618aa79fb6220ccad38f0eddec839de698793da0f72\"\n    - group\n      - DisclosureTriangle \"Complete model input\" [expanded=false]\n        - StaticText \"Complete model input\"\n    - paragraph\n      - StaticText \"Changes stay in an isolated copy and tests remain unchanged. Results include Diff and actual test evidence; the original project requires separate human review.\"\n    - generic [ref=e142] clickable [onclick]\n      - checkbox \"Confirm sending this context, changing the isolated copy and running these tests; model charges may apply\" [checked=false, disabled, ref=e145]\n    - button \"Confirm implementation & tests\" [disabled, ref=e143]\n      - StaticText \"Confirm implementation & tests\"",
+    "browserPageId": "0a75837b-a6f8-4925-b74d-b193e5edf2e1",
+    "url": "http://127.0.0.1:4198/#task/7488c7df4334448c80204f2382c4635e?codingRequest=92c8c94b-7adf-46d5-a7dd-55f4f8e6a172",
+    "title": "Task workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "5d32f32cd18224322616d7cd5da2e2f154e6e99ce572378f6bcafc3f9b78ce12",
+    "build": "130b15c053e2a5c338869f259a4d072b595e94d44cdd7f5a2803c9b7cc1934ee",
+    "index": "20d6207061c52861dee383d490ff98fba864bebd41426de2c2f15d3804a6b393"
+  },
+  "hashesMatch": true
+}

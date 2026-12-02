@@ -2,6 +2,30 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-12-02：C05显式隔离新增文件首片
+
+ADR-0045从`44db251`交付显式new_files/原路径缺席核对、隔离副本创建、真实三profile测试、
+new-file/empty-file Diff和schema2检查点普通继续。no-follow目录描述符拒绝已有路径、链接、
+特殊文件与前缀冲突；声明/来源/字节/文件数受限，旧字段缺省和schema1/hash/原ID保持。
+基线解决对新增路径明确拒绝；没有安装依赖、删除/rename、worktree或原项目应用。
+同一Astryx Dialog多行编辑/冻结路径/capability门禁、Run范围与schema2成果展示已经接通。
+
+后端批次分别226、166相关检查通过，另3个带空格/引号/中文路径的git apply --check通过；
+不拼成后端新全量。前端最终113文件/3253、typecheck/build通过，保留现有warnings。
+最终Orca生产round06为6流程/12geometry/12PNG，实际缺模块→错误创建→修复通过，
+原IDlost prepare恢复，三style双mode/英文1440和中文390实际theme/locale验证。
+真实UI检查点选择→第二Run新基线和修改→增量Diff通过，两Run/三本地fixture响应；
+原测试/宿主路径保持，source/build/verifier前后hash相同，owned4198退出。
+早失败/较窄轮次独立保留，无付费Provider/实体手机/用户视觉批准的证明。
+
+主4180从idle2069102经一致私有backup/Store-copy演练/原列原行比对与优雅退出，
+同command/cwd/env启用3785175，5173原进程保持。原数据1Project/1Task/6Run/
+1Model/18Agent/17Call/6Artifact/157Event，原Workflow保持，coding和验收表空。
+备份`.runtime/backups/before-new-files-20261202T134331Z/`700/文件600不入Git。
+历史unknown/报告返工不解除；C05整体和19包/119历史口径保持。
+见[交付计划](CORE_NEW_FILES_PLAN_2026-12-02.md)与
+[最终证据](../frontend/evidence/coding-new-files-2026-12-02/round-06/README.md)。
+
 ## 2026-12-01：C04显式Task交付验收首片
 
 按ADR-0044在同一Task/Run树接入独立人工交付结论。当前证据快照绑定Task/Project/最新execution/

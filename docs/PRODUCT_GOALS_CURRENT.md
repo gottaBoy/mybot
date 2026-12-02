@@ -1,9 +1,18 @@
 # mybot 当前产品目标与交付任务
 
-更新：2026-12-01（America/Los_Angeles）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
+更新：2026-12-02（America/Los_Angeles）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
 这是产品优先级调整，不新增119项工程台账，也不把规划写成已实现。
 
 ## 最新产品反馈
+
+2026-12-02用户“继续”，C05显式隔离新增文件首片已验收并本机启用。
+[ADR-0045](decisions/ADR-0045-explicit-isolated-new-files.md)及
+[交付](CORE_NEW_FILES_PLAN_2026-12-02.md)允许预先声明缺席路径、私有副本创建、
+现有固定profile实际验证、新文件/空文件Diff和schema2检查点普通继续。
+最终生产浏览器走通界面创建→失败/修复→检查点选择→第二Run新基线/修改/增量Diff，
+原文件与宿主路径保持；仍无依赖安装、删除/rename、受控worktree或原项目应用/合并。
+113文件/3253前端、后端分批回归、6流程/12主题尺寸通过，主原行不变；
+模型为fixture，C05整体和19包计数保持，后续项目环境须独立合同。
 
 2026-12-01用户继续，C04显式Task交付验收首片已验收并本机启用。
 [ADR-0044](decisions/ADR-0044-explicit-task-acceptance.md)和
@@ -181,7 +190,7 @@ Cindy的任务接力、OpenMausBot的会话管理、nanoMuse的自托管控制�
 | --- | --- | --- |
 | 项目与任务 | 根→子→孙有界嵌套、每层2–8真实Task、不可变计划修订/历史、祖先门禁与父收尾证据、AI建议草稿与人工发布、独立source-bound人工Task验收首片 | 跨层依赖/自动调度、团队分工及C04完整Task lifecycle |
 | 任务持续工作 | 持久消息、选单条补充与同Task前轮成果，核对正文/来源后冻结到下一研究Run；原快照保留 | 没有自动历史、长期记忆、旧patch自动应用或通用聊天执行器 |
-| 研发实现与验证 | 固定unittest/pytest/node:test隔离修改/有限修正、checkpoint接续；当前基线变化可人工全文解决并重新验证，累计/增量/来源分开 | 更多runtime/项目依赖/可写fixture、路径增删/rename/自动行合并、原项目应用/合并、真实模型效果与规模验收 |
+| 研发实现与验证 | 固定unittest/pytest/node:test隔离修改/有限修正、显式新增模块和schema2 checkpoint普通接续；原固定路径基线变化可人工全文解决并重新验证，累计/增量/来源分开 | 更多runtime/项目依赖/可写fixture、删除/rename、新路径的基线解决/自动行合并、原项目应用/合并、真实模型效果与规模验收 |
 | 多Agent执行 | 固定研究流程/真实Port、同Task双worker独立派发/报告；单/双Worker持久提问、人答冻结后独立新Run、原ID恢复与跨Run双报告依赖门禁 | 多实例租约/主机liveness、长期Agent、更多决定类型及任意流程 |
 | 可视化 | Task/Run/Agent/Call/Artifact，固定阶段配置、版本历史与运行快照、预算和已知用量 | 任意DAG编辑、插件执行及更多Workflow对象 |
 | 模型 | Codex CLI、OpenAI-compatible和受限Pi SDK文本适配；新增独立Pi冻结快照只读工具Run，逐Call/工具事件；实际用量/cache口径 | Pi更广工具/长期会话、其他Provider/native协议、账单对账、真实模型效果认证 |

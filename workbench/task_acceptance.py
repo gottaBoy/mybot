@@ -334,6 +334,7 @@ def _coding_test_state(run, artifacts, agents):
             agent = by_id.get(item["agent_id"])
             if (
                 checkpoint["candidate_hash"] != candidate["candidate_hash"]
+                or checkpoint.get("absent_files") != config.new_files
                 or agent is None or agent["step_key"] != f"implement-{checkpoint['round']}"
                 or checkpoint["round"] not in rounds
             ):
@@ -364,9 +365,11 @@ def _durable_source(db, run, execution):
     if execution.mode == "coding-v1":
         from .coding import CodingConfig
         from .coding_reconciliation import validate_frozen_reconciliation
+        from .coding_new_files import validate_frozen_new_files
         candidate = run["context"]["coding"]
         config = CodingConfig.model_validate(candidate["config"])
         validate_frozen_reconciliation(candidate, config)
+        validate_frozen_new_files(candidate, config)
         row = db.execute("SELECT * FROM coding_jobs WHERE run_id=?", (run["id"],)).fetchone()
         if (
             _load(row["candidate"]) != candidate or row["candidate_hash"] != candidate["candidate_hash"]

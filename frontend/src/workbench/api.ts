@@ -86,6 +86,7 @@ export type Bootstrap = {
     coding_reconciliation?: boolean
     coding_pytest?: boolean
     coding_node_test?: boolean
+    coding_new_files?: boolean
     pi_sdk?: boolean
     pi_tools_v1?: boolean
     task_artifact_references?: boolean

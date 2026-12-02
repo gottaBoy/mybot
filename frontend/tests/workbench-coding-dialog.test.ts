@@ -1050,3 +1050,114 @@ async function chooseNode() {
   await button('Review sources & test environment').onClick()
   await settle()
 }
+
+describe('explicit new-file scope', () => {
+  it('retains line breaks while entering several paths', () => {
+    props.newFilesEnabled = true
+    render()
+    m.areas.find((area) => area.label === 'New files (one per line)').onChange('first.py\n')
+    render()
+    expect(m.areas.find((area) => area.label === 'New files (one per line)').value).toBe('first.py\n')
+    m.areas.find((area) => area.label === 'New files (one per line)').onChange('first.py\nsecond.py\n')
+    render()
+    expect(m.areas.find((area) => area.label === 'New files (one per line)').value).toBe('first.py\nsecond.py\n')
+  })
+  it('shows the optional field only with explicit capability and adds paths to writable scope', async () => {
+    render()
+    expect(
+      m.areas.find((area) => area.label === 'New files (one per line)'),
+    ).toBeUndefined()
+    props.newFilesEnabled = true
+    render()
+    m.areas
+      .find((area) => area.label === 'New files (one per line)')
+      .onChange('helpers/new.py')
+    render()
+    await button('Review sources & test environment').onClick()
+    await settle()
+    expect(m.preview.mock.calls[0][1].new_files).toEqual(['helpers/new.py'])
+    expect(m.preview.mock.calls[0][1].writable).toContain('helpers/new.py')
+  })
+  it('removes replaced declarations from writable scope and clears consent/preview', async () => {
+    props.newFilesEnabled = true
+    render()
+    m.areas
+      .find((area) => area.label === 'New files (one per line)')
+      .onChange('first.py')
+    render()
+    m.areas
+      .find((area) => area.label === 'New files (one per line)')
+      .onChange('second.py')
+    render()
+    await button('Review sources & test environment').onClick()
+    await settle()
+    expect(m.preview.mock.calls[0][1].writable).not.toContain('first.py')
+    expect(m.preview.mock.calls[0][1].new_files).toEqual(['second.py'])
+    expect(m.checks[0].value).toBe(false)
+  })
+  it('keeps a prepared candidate readable on capability loss and permits only discard', async () => {
+    props.initial = job.request_id
+    m.read.mockResolvedValue({
+      ...job,
+      candidate: {
+        ...candidate,
+        config: {
+          ...candidate.config,
+          new_files: ['new.py'],
+          writable: ['code.py', 'new.py'],
+        },
+        snapshot: { ...candidate.snapshot, absent_files: ['new.py'] },
+      },
+    })
+    render()
+    await settle()
+    expect(html).toContain('New paths in the copy')
+    expect(html).toContain('new.py')
+    m.checks[0].onChange(true)
+    render()
+    expect(button('Confirm implementation & tests').disabled).toBe(true)
+    await button('Confirm implementation & tests').onClick()
+    expect(m.apply).not.toHaveBeenCalled()
+    await button('Discard this preparation').onClick()
+    await settle()
+    expect(m.apply.mock.calls[0][2]).toBe('discard')
+  })
+  it('does not execute when capability disappears during preparation', async () => {
+    props.newFilesEnabled = true
+    const next = {
+      ...candidate,
+      config: {
+        ...candidate.config,
+        new_files: ['new.py'],
+        writable: ['code.py', 'new.py'],
+      },
+      snapshot: { ...candidate.snapshot, absent_files: ['new.py'] },
+    }
+    render()
+    m.areas
+      .find((area) => area.label === 'New files (one per line)')
+      .onChange('new.py')
+    render()
+    m.preview.mockResolvedValue(next)
+    await button('Review sources & test environment').onClick()
+    await settle()
+    m.checks[0].onChange(true)
+    render()
+    let finish: ((value: any) => void) | undefined
+    m.prepare.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve
+        }),
+    )
+    const submitted = button('Confirm implementation & tests').onClick()
+    await Promise.resolve()
+    props.newFilesEnabled = false
+    render()
+    finish?.({ ...job, candidate: next })
+    await submitted
+    await settle()
+    expect(m.apply).not.toHaveBeenCalled()
+    expect(button('Discard this preparation')).toBeDefined()
+  })
+})

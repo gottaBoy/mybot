@@ -24,6 +24,7 @@ export type CodingConfig = {
   test_timeout: number
   max_output_tokens: number
   profile?: CodingProfile
+  new_files?: string[]
   continuation?: {
     checkpoint: { id: string; sha256: string }
     instruction: string
@@ -52,6 +53,7 @@ export type CodingCandidate = {
     notes: string
     profile: CodingProfile
     files: CodingFiles
+    absent_files?: string[]
     origin_files?: CodingFiles
     continuation?: CodingProvenance
     reconciliation?: CodingReconciliationSnapshot
@@ -134,6 +136,35 @@ const paths = (value: unknown): value is string[] =>
       !path.split('/').some((part) => !part || part.startsWith('.')) &&
       !/[\u0000-\u001f]/.test(path),
   )
+const newPaths = (value: unknown): value is string[] =>
+  paths(value) &&
+  value.length <= 5 &&
+  value.every((path) => {
+    const parts = path.split('/'),
+      leaf = parts.at(-1)!
+    return (
+      !parts.some(
+        (part) =>
+          [
+            'node_modules',
+            'vendor',
+            'data',
+            'credentials',
+            'secrets',
+            'logs',
+          ].includes(part.toLowerCase()) ||
+          ['secret', 'credential', 'private_key'].some((word) =>
+            part.toLowerCase().includes(word),
+          ),
+      ) &&
+      !parts.includes('tests') &&
+      !leaf.startsWith('test') &&
+      leaf !== 'conftest.py' &&
+      /\.(md|txt|rst|py|js|mjs|cjs|ts|tsx|jsx|css|html|vue|json|toml|yaml|yml|go|rs|java|kt|c|cpp|h|sql|sh)$/i.test(
+        leaf,
+      )
+    )
+  })
 export function parseCodingConfig(value: unknown): CodingConfig {
   if (
     !optionalObject(
@@ -146,7 +177,7 @@ export function parseCodingConfig(value: unknown): CodingConfig {
         'test_timeout',
         'max_output_tokens',
       ],
-      ['continuation', 'profile'],
+      ['continuation', 'profile', 'new_files'],
     ) ||
     !isTaskReadIdentifier(value.model_id) ||
     !paths(value.writable) ||
@@ -158,6 +189,11 @@ export function parseCodingConfig(value: unknown): CodingConfig {
     !integer(value.test_timeout, 1, 15) ||
     !integer(value.max_output_tokens, 1024, 16384) ||
     (Object.hasOwn(value, 'profile') && !profile(value.profile)) ||
+    (Object.hasOwn(value, 'new_files') &&
+      (!newPaths(value.new_files) ||
+        value.new_files.some(
+          (path) => !(value.writable as string[]).includes(path),
+        ))) ||
     (value.profile === 'node-test' && !nodeTestFiles(value.tests))
   )
     throw new CodingResponseError()
@@ -190,6 +226,8 @@ export function parseCodingConfig(value: unknown): CodingConfig {
           }
         : {}),
     }
+    if (Object.hasOwn(value, 'new_files') && continuation.reconciliation)
+      throw new CodingResponseError()
   }
   return {
     model_id: value.model_id,
@@ -200,6 +238,9 @@ export function parseCodingConfig(value: unknown): CodingConfig {
     max_output_tokens: value.max_output_tokens,
     ...(Object.hasOwn(value, 'profile')
       ? { profile: value.profile as CodingProfile }
+      : {}),
+    ...(Object.hasOwn(value, 'new_files')
+      ? { new_files: [...(value.new_files as string[])] }
       : {}),
     ...(continuation ? { continuation } : {}),
   }
@@ -240,7 +281,13 @@ export function parseCodingCandidate(
     !optionalObject(
       value.snapshot,
       ['task_id', 'goal', 'acceptance', 'notes', 'files', 'profile', 'model'],
-      ['origin_files', 'continuation', 'reconciliation', 'task_plan_scope'],
+      [
+        'origin_files',
+        'continuation',
+        'reconciliation',
+        'task_plan_scope',
+        'absent_files',
+      ],
     )
   )
     throw new CodingResponseError()
@@ -270,10 +317,30 @@ export function parseCodingCandidate(
     throw new CodingResponseError()
   const files = parseCodingFiles(snapshot.files)
   const names = files.map((file) => file.path)
+  const combined = [
+    ...names,
+    ...(config.new_files?.filter((path) => !names.includes(path)) ?? []),
+  ]
   if (
     new Set(names).size !== names.length ||
     files.reduce((sum, file) => sum + file.bytes, 0) > 65536 ||
-    [...config.writable, ...config.tests].some((path) => !names.includes(path))
+    config.tests.some((path) => !names.includes(path)) ||
+    config.writable.some(
+      (path) => !names.includes(path) && !config.new_files?.includes(path),
+    ) ||
+    (config.new_files
+      ? !paths(snapshot.absent_files) ||
+        JSON.stringify(snapshot.absent_files) !==
+          JSON.stringify(config.new_files)
+      : Object.hasOwn(snapshot, 'absent_files')) ||
+    (!config.continuation &&
+      config.new_files?.some((path) => names.includes(path))) ||
+    (!config.continuation &&
+      files.length + (config.new_files?.length ?? 0) > 10) ||
+    (config.new_files &&
+      combined.some((left) =>
+        combined.some((right) => right.startsWith(left + '/')),
+      ))
   )
     throw new CodingResponseError()
   let originFiles: CodingFiles | undefined,
@@ -304,8 +371,21 @@ export function parseCodingCandidate(
           (files[index]?.content !== file.content &&
             !config.writable.includes(file.path)),
       ) ||
-      originFiles.length !== files.length ||
+      files.length !==
+        originFiles.length +
+          (config.new_files?.filter((path) => names.includes(path)).length ??
+            0) ||
+      names
+        .slice(originFiles.length)
+        .some(
+          (path, index) =>
+            path !==
+            config.new_files?.filter((name) => names.includes(name))[index],
+        ) ||
+      originFiles.some((file) => config.new_files?.includes(file.path)) ||
+      originFiles.length + (config.new_files?.length ?? 0) > 10 ||
       (!config.continuation.reconciliation &&
+        originFiles.length === files.length &&
         originFiles.every(
           (file, index) => file.content === files[index].content,
         ))
@@ -336,6 +416,7 @@ export function parseCodingCandidate(
       acceptance: snapshot.acceptance,
       notes: snapshot.notes,
       files,
+      ...(config.new_files ? { absent_files: [...config.new_files] } : {}),
       ...(originFiles && provenance
         ? { origin_files: originFiles, continuation: provenance }
         : {}),
@@ -621,16 +702,23 @@ export function parseCodeCheckpoint(
 ) {
   const value: unknown = JSON.parse(content)
   if (
-    !object(value, [
-      'schema_version',
-      'task_id',
-      'run_id',
-      'candidate_hash',
-      'round',
-      'origin_hash',
-      'files',
-    ]) ||
-    value.schema_version !== 1 ||
+    !optionalObject(
+      value,
+      [
+        'schema_version',
+        'task_id',
+        'run_id',
+        'candidate_hash',
+        'round',
+        'origin_hash',
+        'files',
+      ],
+      ['absent_files'],
+    ) ||
+    ![1, 2].includes(value.schema_version as number) ||
+    (value.schema_version === 2
+      ? !newPaths(value.absent_files)
+      : Object.hasOwn(value, 'absent_files')) ||
     value.task_id !== taskId ||
     value.run_id !== runId ||
     !hash(value.candidate_hash) ||
@@ -639,7 +727,8 @@ export function parseCodeCheckpoint(
   )
     throw new CodingResponseError()
   return { ...value, files: parseCodingFiles(value.files) } as {
-    schema_version: 1
+    schema_version: 1 | 2
+    absent_files?: string[]
     task_id: string
     run_id: string
     candidate_hash: string

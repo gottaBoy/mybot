@@ -1,9 +1,9 @@
 # mybot 当前剩余工作与 Orca 借鉴计划
 
-更新：2026-12-01，America/Los_Angeles。原审计基线`3027da7`；C01实施起点`63cd7ad`。
+更新：2026-12-02，America/Los_Angeles。原审计基线`3027da7`；C01实施起点`63cd7ad`。
 本页区分已交付包与剩余范围，不因列入清单自动授予新能力。
 产品优先级以[当前目标](PRODUCT_GOALS_CURRENT.md)为准；最新实现合同为
-[ADR-0044](decisions/ADR-0044-explicit-task-acceptance.md)。
+[ADR-0045](decisions/ADR-0045-explicit-isolated-new-files.md)。
 
 ## 数量与口径
 
@@ -50,6 +50,7 @@ ID、状态、标题、顺序全部一致。但后来的 ADR-0021–0039 已交�
 | 单Worker提问、持久等待、人答冻结后独立新Run | ADR-0042；[交付与启用](CORE_WORKER_QUESTIONS_PLAN_2026-11-30.md) | 最多一问一答；不是C02并行整合、原进程热恢复、长期会话或权限审批 |
 | 双Worker独立提问/续答、跨Run双报告依赖审查 | ADR-0043；[交付与启用](CORE_QUESTION_DISPATCH_PLAN_2026-11-30.md) | 最多2初始+2回答，分别授权；没有共享兄弟输入、自动汇总、Task自动验收或长期会话 |
 | source-bound Task人工接受/返工首片 | ADR-0044；[交付与启用](CORE_TASK_ACCEPTANCE_PLAN_2026-12-01.md) | revision/history/stale和真实coding test约束已实现；旧plan gate不变，C04整体仍部分 |
+| 显式隔离新增模块、new-file Diff与schema2普通接续 | ADR-0045；[交付与启用](CORE_NEW_FILES_PLAN_2026-12-02.md) | 只创建声明的缺席路径；不安装依赖/删除/rename/worktree，新增路径不走旧基线解决 |
 
 上述证据主要使用本地受控模型响应。协议、HTTP、数据库、Worker、实际测试等可为真实，
 不等于真实付费模型能够稳定完成项目。代码交付、本机加载、真实环境认证分别计。
@@ -66,7 +67,7 @@ Node.js `node:test` 已交付，**不等于**原 092 的 Linux Rust 执行 Node 
 | C02 持久 worker 派发 | 核心 P1 / 部分 | ADR-0041本地双worker独立冻结/Dispatch/attempt/事务claim/Call/报告/unknown已启用；多实例租约、主机liveness与更广恢复仍待独立切片 | 029/038/041/091/103 |
 | C03 Agent 提问与人工决定 | 核心 P1 / 部分 | ADR-0042单Worker与ADR-0043双Worker独立提问/人答新Run/原ID回执/双报告依赖已启用；更多决定类型与长期交互仍待独立合同 | 026/027/031/033 |
 | C04 任务验收与交付状态 | 核心 P1 / 部分 | ADR-0044 source-bound人工accept/rework/history/stale、实际coding测试证据与列表/Task可见首片已验收启用；更广Task lifecycle/依赖criterion仍需评审，不绕旧准入 | 030/034/035/036/037/039/088 |
-| C05 真实项目隔离研发 | 核心 P1 | 已有固定三 profile、检查点与基线解决；补有界项目依赖/构建环境、文件增删及受控 worktree，分别定义权限 | 081/082/083/086/087/089 |
+| C05 真实项目隔离研发 | 核心 P1 / 部分 | ADR-0045新增显式隔离文件创建、真实三profile测试与schema2检查点普通继续并启用；项目依赖/构建环境、删除/rename及受控worktree仍分别定义权限 | 081/082/083/086/087/089 |
 | C06 数据与执行恢复 | 核心 P1 | 已有 additive schema、备份演练、重启 unknown 门禁；补正式迁移版本、跨中断点故障注入与恢复规程 | 025/090/112/114 |
 | C07 运行观测与费用解释 | 核心 P2 | 已有逐 Call 用量/延迟与 Pi 工具事件；补按 Agent/Model/Harness 聚合、阶段耗时下钻、跨 Adapter 脱敏和账单对账 | 047/048/049/052/053/055/111/118/119 |
 | C08 增量读取与规模性能 | 核心 P2 | 多个查询已服务端分页；补 Bootstrap 剩余全量消费者、统一有界增量事件、背压与端到端负载证据 | 059/060/104/113 |
@@ -129,7 +130,8 @@ Orca 的完成回报不能替代测试与人审；当前开发使用 Orca worker
    没有费用/副作用确定证据时保留 unknown，不能把进程活着显示成研发成功。
 
 这是纵向交付路线：C01、C02本地首片、C03单Worker与双Worker问答整合、C04 source-bound
-Task人工验收首片均已交付。**下一核心推进C05真实项目隔离研发**，先冻结一个受控仓库、
+Task人工验收首片均已交付。**当前推进C05真实项目隔离研发**：显式新增文件首片已交付，
+依赖/构建环境与受控worktree下一片仍需先冻结一个受控仓库、
 固定依赖profile、精确读写路径与允许命令，再做隔离执行和可清理的真实失败→修复→通过验证。
 C04整体与C02/C03更广范围仍是部分交付，不因首片关闭或测试数量而改变。
 验收失败时保留真实失败证据；不以新增 Agent 卡片或 worker 数量作为成果。

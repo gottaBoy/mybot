@@ -1,0 +1,241 @@
+{
+  "status": "passed",
+  "checks": [
+    "The real dialog freezes explicit absent paths without a model call",
+    "A lost prepare restores the same frozen candidate and unchecked consent by GET",
+    "One prepared dialog retains exact paths across three styles, both modes and desktop/Chinese mobile",
+    "Actual baseline failure, creation failure and repair pass produce a readable schema2 checkpoint",
+    "The checkpoint picker starts a new Run with inherited module contents, fresh tests and an incremental Diff",
+    "Three fixture calls across two Runs preserve immutable originals and original-path absence"
+  ],
+  "geometry": [
+    {
+      "style": "neutral",
+      "mode": "light",
+      "width": 1440,
+      "appliedMode": "light",
+      "appliedStyle": "neutral",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 408.5,
+      "locale": "en",
+      "right": 1016.5,
+      "scrollWidth": 1425
+    },
+    {
+      "style": "neutral",
+      "mode": "light",
+      "width": 390,
+      "appliedMode": "light",
+      "appliedStyle": "neutral",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 24.949996948242188,
+      "locale": "zh-CN",
+      "right": 365.0499725341797,
+      "scrollWidth": 390
+    },
+    {
+      "style": "neutral",
+      "mode": "dark",
+      "width": 1440,
+      "appliedMode": "dark",
+      "appliedStyle": "neutral",
+      "background": "rgb(28, 31, 34)",
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 392.5,
+      "locale": "en",
+      "right": 1032.5,
+      "scrollWidth": 1425
+    },
+    {
+      "style": "neutral",
+      "mode": "dark",
+      "width": 390,
+      "appliedMode": "dark",
+      "appliedStyle": "neutral",
+      "background": "rgb(28, 31, 34)",
+      "color": "rgb(255, 255, 255)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 24.949996948242188,
+      "locale": "zh-CN",
+      "right": 365.0499725341797,
+      "scrollWidth": 390
+    },
+    {
+      "style": "zira",
+      "mode": "light",
+      "width": 1440,
+      "appliedMode": "light",
+      "appliedStyle": "zira",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(23, 43, 77)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "left": 408.5,
+      "locale": "en",
+      "right": 1016.5,
+      "scrollWidth": 1425
+    },
+    {
+      "style": "zira",
+      "mode": "light",
+      "width": 390,
+      "appliedMode": "light",
+      "appliedStyle": "zira",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(23, 43, 77)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 24.949996948242188,
+      "locale": "zh-CN",
+      "right": 365.0499725341797,
+      "scrollWidth": 390
+    },
+    {
+      "style": "zira",
+      "mode": "dark",
+      "width": 1440,
+      "appliedMode": "dark",
+      "appliedStyle": "zira",
+      "background": "rgb(22, 26, 34)",
+      "color": "rgb(230, 233, 239)",
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "left": 408.5,
+      "locale": "en",
+      "right": 1016.5,
+      "scrollWidth": 1425
+    },
+    {
+      "style": "zira",
+      "mode": "dark",
+      "width": 390,
+      "appliedMode": "dark",
+      "appliedStyle": "zira",
+      "background": "rgb(22, 26, 34)",
+      "color": "rgb(230, 233, 239)",
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 24.949996948242188,
+      "locale": "zh-CN",
+      "right": 365.0499725341797,
+      "scrollWidth": 390
+    },
+    {
+      "style": "gothic",
+      "mode": "light",
+      "width": 1440,
+      "appliedMode": "light",
+      "appliedStyle": "gothic",
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 392.5,
+      "locale": "en",
+      "right": 1032.5,
+      "scrollWidth": 1425
+    },
+    {
+      "style": "gothic",
+      "mode": "light",
+      "width": 390,
+      "appliedMode": "light",
+      "appliedStyle": "gothic",
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 24.949996948242188,
+      "locale": "zh-CN",
+      "right": 365.0499725341797,
+      "scrollWidth": 390
+    },
+    {
+      "style": "gothic",
+      "mode": "dark",
+      "width": 1440,
+      "appliedMode": "dark",
+      "appliedStyle": "gothic",
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 392.5,
+      "locale": "en",
+      "right": 1032.5,
+      "scrollWidth": 1425
+    },
+    {
+      "style": "gothic",
+      "mode": "dark",
+      "width": 390,
+      "appliedMode": "dark",
+      "appliedStyle": "gothic",
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 16,
+      "locale": "zh-CN",
+      "right": 374,
+      "scrollWidth": 390
+    }
+  ],
+  "screenshots": [
+    "prepared-neutral-light-1440.png",
+    "prepared-neutral-light-390.png",
+    "prepared-neutral-dark-1440.png",
+    "prepared-neutral-dark-390.png",
+    "prepared-zira-light-1440.png",
+    "prepared-zira-light-390.png",
+    "prepared-zira-dark-1440.png",
+    "prepared-zira-dark-390.png",
+    "prepared-gothic-light-1440.png",
+    "prepared-gothic-light-390.png",
+    "prepared-gothic-dark-1440.png",
+    "prepared-gothic-dark-390.png"
+  ],
+  "errors": [],
+  "verifierHashBefore": "db6414a6c44c660579d5cab82f755f01494f6d94b1b98055c762b4e5f4a46d69",
+  "hashesBefore": {
+    "source": "5d32f32cd18224322616d7cd5da2e2f154e6e99ce572378f6bcafc3f9b78ce12",
+    "build": "130b15c053e2a5c338869f259a4d072b595e94d44cdd7f5a2803c9b7cc1934ee",
+    "index": "20d6207061c52861dee383d490ff98fba864bebd41426de2c2f15d3804a6b393"
+  },
+  "taskId": "4746f7bdc3964d0690d75921dc558683",
+  "preparedUrl": "http://127.0.0.1:4198/#task/4746f7bdc3964d0690d75921dc558683?codingRequest=7cfbb36d-7abb-4966-b34e-ab877bca5553",
+  "runId": "bfbaf0c2227b4e49ad7e3745f7e0ecf3",
+  "actualTests": [
+    {
+      "round": 0,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 1,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "tests_run": 2,
+      "exit_code": 0
+    }
+  ],
+  "continuationRunId": "6134275d3e154e24886122a61e4b4b12",
+  "facts": {
+    "calls": 3,
+    "original_tests_unchanged": true,
+    "new_path_absent": true,
+    "build_hash": "20d6207061c52861dee383d490ff98fba864bebd41426de2c2f15d3804a6b393"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "5d32f32cd18224322616d7cd5da2e2f154e6e99ce572378f6bcafc3f9b78ce12",
+    "build": "130b15c053e2a5c338869f259a4d072b595e94d44cdd7f5a2803c9b7cc1934ee",
+    "index": "20d6207061c52861dee383d490ff98fba864bebd41426de2c2f15d3804a6b393"
+  },
+  "hashesMatch": true,
+  "verifierHashAfter": "db6414a6c44c660579d5cab82f755f01494f6d94b1b98055c762b4e5f4a46d69",
+  "verifierHashesMatch": true
+}

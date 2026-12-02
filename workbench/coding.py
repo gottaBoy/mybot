@@ -7,7 +7,7 @@ import sqlite3
 import tempfile
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from .coding_runner import CodingError
 from .coding_checkpoints import (
@@ -23,6 +23,7 @@ from .store import decode, dump, now, uid
 from .task_turns import EXECUTION_MODEL_FIELDS, TaskTurnService
 from .task_artifacts import ArtifactReference
 from .task_plan_scope import current_scope, require_scope
+from .coding_new_files import require_absent_files, validate_new_paths, validate_frozen_new_files
 
 
 class CodingContinuation(BaseModel):
@@ -57,6 +58,21 @@ class CodingConfig(BaseModel):
     max_output_tokens: int = Field(default=8192, ge=1024, le=16384)
     continuation: CodingContinuation | None = None
     profile: Literal["python-unittest", "python-pytest", "node-test"] | None = None
+    new_files: list[str] | None = None
+
+    @field_validator("new_files")
+    @classmethod
+    def explicit_new_files(cls, value):
+        return validate_new_paths(value)
+
+    @model_validator(mode="after")
+    def new_file_scope(self):
+        if self.new_files is not None:
+            if not set(self.new_files) <= set(self.writable):
+                raise ValueError("coding_new_files_scope_invalid")
+            if self.continuation is not None and self.continuation.reconciliation is not None:
+                raise ValueError("coding_new_files_reconciliation_unsupported")
+        return self
 
     @field_validator("profile")
     @classmethod
@@ -133,12 +149,15 @@ class CodingService:
         records = snapshot_files(self.workspace, project, task["files"])
         paths = {record["path"] for record in records}
         suffixes = (".mjs", ".cjs") if config.test_profile == "node-test" else (".py",)
-        if (not set(config.writable + config.tests) <= paths
+        if (not set(config.writable) <= paths | set(config.new_files or [])
+                or not set(config.tests) <= paths
                 or set(config.writable) & set(config.tests)
                 or any(not name.endswith(suffixes) for name in config.tests)):
             raise CodingError("coding_file_scope_invalid", 422)
         if any(PurePosixPath(name).name.startswith("test") for name in config.writable):
             raise CodingError("coding_test_files_immutable", 422)
+        if config.new_files is not None:
+            require_absent_files(self.workspace, project, records, config.new_files)
         model = decode(db.execute("SELECT * FROM models WHERE id=?", (config.model_id,)).fetchone())
         if model is None or not key_available(model) and model.get("kind") != "codex_cli":
             raise CodingError("coding_model_unavailable", 422)
@@ -148,6 +167,8 @@ class CodingService:
         return task, project, records, model
 
     def compare(self, task_id, config):
+        if config.new_files is not None:
+            raise CodingError("coding_new_files_reconciliation_unsupported", 422)
         if config.continuation is None or config.continuation.reconciliation is not None:
             raise CodingError("coding_reconciliation_input_invalid", 422)
         with self.reader() as db:
@@ -155,6 +176,8 @@ class CodingService:
             require_dispatch_no_lock(db, task_id)
             task, project, records, model = self.inputs(db, task_id, config)
             selected, record, origin = read_checkpoint_source(db, task_id, config.continuation.checkpoint)
+            if selected["schema_version"] != 1:
+                raise CodingError("coding_new_files_reconciliation_unsupported", 422)
             return comparison(task, project, config.model_dump(exclude_none=True), selected, record, origin, records, model)
 
     def build(self, db, task_id, config):
@@ -167,18 +190,24 @@ class CodingService:
         scope = current_scope(db, task_id)
         if scope is not None:
             snapshot["task_plan_scope"] = scope
+        if config.new_files is not None:
+            snapshot["absent_files"] = config.new_files
         if config.continuation is not None:
             choices = config.continuation.reconciliation
             if choices is None:
                 selected, record = read_checkpoint(db, task_id, config.continuation.checkpoint)
+                if selected.get("absent_files") != config.new_files:
+                    raise CodingError("coding_checkpoint_new_files_changed")
                 if selected["origin_hash"] != fingerprint(records):
                     raise CodingError("coding_checkpoint_base_changed")
                 original, inherited = file_records(records), file_records(selected["files"])
-                if any(original[path] != inherited[path] and path not in config.writable for path in original):
+                if any(original.get(path) != content and path not in config.writable for path, content in inherited.items()):
                     raise CodingError("coding_checkpoint_scope_changed", 422)
                 starting_files = selected["files"]
             else:
                 selected, record, origin = read_checkpoint_source(db, task_id, config.continuation.checkpoint)
+                if selected["schema_version"] != 1:
+                    raise CodingError("coding_new_files_reconciliation_unsupported", 422)
                 reviewed_config = config.model_dump(exclude_none=True)
                 del reviewed_config["continuation"]["reconciliation"]
                 review = comparison(task, project, reviewed_config, selected, record, origin, records, model)
@@ -283,6 +312,7 @@ class CodingService:
             require_scope(candidate["snapshot"].get("task_plan_scope"), dependencies)
             config = CodingConfig.model_validate(candidate["config"])
             validate_frozen_reconciliation(candidate, config)
+            validate_frozen_new_files(candidate, config)
             if candidate["snapshot"]["profile"] != config.test_profile:
                 raise CodingError("coding_profile_inconsistent")
             model = decode(db.execute("SELECT * FROM models WHERE id=?", (candidate["config"]["model_id"],)).fetchone())
@@ -370,6 +400,7 @@ class CodingHarness:
         candidate = run["context"]["coding"]
         config = CodingConfig.model_validate(candidate["config"])
         validate_frozen_reconciliation(candidate, config)
+        validate_frozen_new_files(candidate, config)
         if candidate["snapshot"]["profile"] != config.test_profile:
             raise CodingError("coding_profile_inconsistent")
         baseline = file_records(candidate["snapshot"]["files"])
@@ -417,6 +448,7 @@ class CodingHarness:
                 prompt = dump({
                     "goal": candidate["snapshot"]["goal"], "acceptance": candidate["snapshot"]["acceptance"],
                     "notes": candidate["snapshot"]["notes"], "writable": config.writable,
+                    **({"new_files": config.new_files} if config.new_files is not None else {}),
                     "files": [{"path": path, "content": text} for path, text in current.items()],
                     "previous_test": result, "round": number,
                     **self.continuation_input(candidate, config),
@@ -432,9 +464,13 @@ class CodingHarness:
                         raw = change.content.encode("utf-8")
                         if len(raw) > 32768 or b"\0" in raw:
                             raise ValueError("coding_change_invalid")
-                    if all(current[change.path] == change.content for change in parsed.changes):
+                    if all(current.get(change.path) == change.content for change in parsed.changes):
                         raise ValueError("coding_no_new_change")
                     current.update({change.path: change.content for change in parsed.changes})
+                    if config.new_files is not None:
+                        current = {path: current[path] for path in [
+                            *original, *(name for name in config.new_files if name in current),
+                        ]}
                     if sum(len(text.encode()) for text in current.values()) > 65536:
                         raise ValueError("coding_change_too_large")
                 except ValueError as error:

@@ -1,5 +1,22 @@
 # 下次从这里继续
 
+最新交付：2026-12-02用户“继续”，从已push干净`44db251`完成C05显式新增文件首片。
+[ADR-0045](docs/decisions/ADR-0045-explicit-isolated-new-files.md)与
+[计划](docs/CORE_NEW_FILES_PLAN_2026-12-02.md)冻结显式new_files/原路径缺席、隔离创建、
+真实测试/new-file Diff/schema2检查点普通继续；涉及新路径的基线解决明确拒绝。
+旧候选/schema1/原ID回执保持，不安装依赖/删除/rename/写原项目/执行任意命令。
+最终113文件/3253前端/build通过；后端分批226与166相关通过、另3特殊文件名patch检查，
+不是后端新全量。Orca生产round06共6流程/12实际theme/geometry/12PNG，
+真实缺模块失败→创建失败→修复通过→界面选检查点→第二Run新测试/修改/增量Diff；
+两Run/三fixture响应，原ID丢prepare恢复fresh consent、原文件/宿主缺席路径保持。
+source/build/verifier前后hash相同；owned4198退出，失败轮次独立保留。
+主4180经idle/一致backup/Store copy/原列原行比对后由2069102启用3785175；
+5173原进程保持。正式1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event、
+原Workflow不变，coding/验收表空，无主模型/测试/Run新增。历史unknown与返工不解除。
+私有备份`.runtime/backups/before-new-files-20261202T134331Z/`700/文件600不入Git。
+见[最终浏览器证据](frontend/evidence/coding-new-files-2026-12-02/round-06/README.md)。
+C05仍部分；下一片单独冻结项目依赖/构建环境或受控删除，不自动扩大授权，19包不减。
+
 最新交付：2026-12-01（America/Los_Angeles），**C04显式Task交付验收首片已验收并本机启用**。
 代码、文档与公开验收证据已提交并推送：`42251f9`（`main`）。
 [ADR-0044](docs/decisions/ADR-0044-explicit-task-acceptance.md)、

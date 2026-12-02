@@ -906,6 +906,11 @@ export function RunWorkspace({
               {codingProfileLabel(codingCandidate.snapshot.profile)}
             </span>
           )}
+          {codingCandidate?.config.new_files && (
+            <span className="wb-muted wb-wrap" data-testid="run-new-file-scope">
+              {t('新增路径', 'New paths')}: {codingCandidate.config.new_files.join(', ')}
+            </span>
+          )}
         </div>
         <div>
           <small>{t('人工审查', 'Human review')}</small>

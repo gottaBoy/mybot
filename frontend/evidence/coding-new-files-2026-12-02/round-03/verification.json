@@ -1,0 +1,150 @@
+{
+  "status": "failed",
+  "checks": [],
+  "geometry": [],
+  "screenshots": [],
+  "errors": [
+    "Error: Timed out: Coding dialog\n    at wait (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-new-files.mjs:41:9)\n    at async file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-new-files.mjs:106:3"
+  ],
+  "hashesBefore": {
+    "source": "5d32f32cd18224322616d7cd5da2e2f154e6e99ce572378f6bcafc3f9b78ce12",
+    "build": "130b15c053e2a5c338869f259a4d072b595e94d44cdd7f5a2803c9b7cc1934ee",
+    "index": "20d6207061c52861dee383d490ff98fba864bebd41426de2c2f15d3804a6b393"
+  },
+  "taskId": "f8069caa6ebb43319e89c920633728fb",
+  "lastSnapshot": {
+    "origin": "http://127.0.0.1:4198/#task/f8069caa6ebb43319e89c920633728fb",
+    "refs": {
+      "e46": {
+        "name": "Implement & validate",
+        "role": "dialog"
+      },
+      "e47": {
+        "name": "Implement & validate",
+        "role": "heading"
+      },
+      "e48": {
+        "name": "Close",
+        "role": "button"
+      },
+      "e49": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e50": {
+        "name": "",
+        "role": "generic"
+      },
+      "e51": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e52": {
+        "name": "",
+        "role": "generic"
+      },
+      "e53": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e54": {
+        "name": "",
+        "role": "generic"
+      },
+      "e55": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e56": {
+        "name": "",
+        "role": "generic"
+      },
+      "e57": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e58": {
+        "name": "",
+        "role": "generic"
+      },
+      "e59": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e60": {
+        "name": "",
+        "role": "generic"
+      },
+      "e61": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e62": {
+        "name": "",
+        "role": "generic"
+      },
+      "e63": {
+        "name": "Review sources & test environment",
+        "role": "button"
+      },
+      "e64": {
+        "name": "Implementation starting point",
+        "role": "combobox"
+      },
+      "e65": {
+        "name": "Test profile",
+        "role": "combobox"
+      },
+      "e66": {
+        "name": "Implementation model",
+        "role": "combobox"
+      },
+      "e67": {
+        "name": "Editable files (one per line)",
+        "role": "textbox"
+      },
+      "e68": {
+        "name": "Immutable test files (one per line)",
+        "role": "textbox"
+      },
+      "e69": {
+        "name": "New files (one per line)",
+        "role": "textbox"
+      },
+      "e70": {
+        "name": "Implementation call limit",
+        "role": "spinbutton"
+      },
+      "e71": {
+        "name": "Increment Implementation call limit",
+        "role": "button"
+      },
+      "e72": {
+        "name": "Decrement Implementation call limit",
+        "role": "button"
+      }
+    },
+    "removedRefs": [
+      "@e37",
+      "@e38",
+      "@e39",
+      "@e40",
+      "@e41",
+      "@e42",
+      "@e43",
+      "@e44",
+      "@e45"
+    ],
+    "snapshot": "- dialog \"Implement & validate\" [ref=e46] clickable [onclick]\n  - generic\n    - heading \"Implement & validate\" [level=2, ref=e47]\n    - button \"Close\" [ref=e48]\n    - strong\n      - StaticText \"Create an addition module\"\n    - LabelText [ref=e49] clickable [cursor:pointer]\n      - StaticText \"Implementation starting point\"\n    - generic [ref=e50] clickable [cursor:pointer, onclick]\n      - combobox \"Implementation starting point\" [expanded=false, ref=e64]: Original project files\n        - StaticText \"Original project files\"\n    - LabelText [ref=e51] clickable [cursor:pointer]\n      - StaticText \"Test profile\"\n    - generic [ref=e52] clickable [cursor:pointer, onclick]\n      - combobox \"Test profile\" [expanded=false, ref=e65]: Python unittest\n        - StaticText \"Python unittest\"\n    - LabelText [ref=e53] clickable [cursor:pointer]\n      - StaticText \"Implementation model\"\n    - generic [ref=e54] clickable [cursor:pointer, onclick]\n      - combobox \"Implementation model\" [expanded=false, ref=e66]: Deterministic fixture · new-files-fixture\n        - StaticText \"Deterministic fixture · new-files-fixture\"\n    - LabelText [ref=e55] clickable [cursor:pointer]\n      - StaticText \"Editable files (one per line)\"\n    - generic [ref=e56] clickable [onclick]\n      - textbox \"Editable files (one per line)\" [ref=e67]\n    - LabelText [ref=e57] clickable [cursor:pointer]\n      - StaticText \"Immutable test files (one per line)\"\n    - generic [ref=e58] clickable [onclick]\n      - textbox \"Immutable test files (one per line)\" [ref=e68]: test_addition.py\n        - StaticText \"test_addition.py\"\n    - LabelText [ref=e59] clickable [cursor:pointer]\n      - StaticText \"New files (one per line)\"\n    - generic [ref=e60] clickable [onclick]\n      - textbox \"New files (one per line)\" [ref=e69]\n    - LabelText [ref=e61] clickable [cursor:pointer]\n      - StaticText \"Implementation call limit\"\n    - generic [ref=e62] clickable [onclick]\n      - spinbutton \"Implementation call limit\" [ref=e70]: 2\n        - StaticText \"2\"\n      - button \"Increment Implementation call limit\" [ref=e71]\n      - button \"Decrement Implementation call limit\" [ref=e72]\n    - button \"Review sources & test environment\" [ref=e63]\n      - StaticText \"Review sources & test environment\"",
+    "browserPageId": "0a75837b-a6f8-4925-b74d-b193e5edf2e1",
+    "url": "http://127.0.0.1:4198/#task/f8069caa6ebb43319e89c920633728fb",
+    "title": "Task workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "5d32f32cd18224322616d7cd5da2e2f154e6e99ce572378f6bcafc3f9b78ce12",
+    "build": "130b15c053e2a5c338869f259a4d072b595e94d44cdd7f5a2803c9b7cc1934ee",
+    "index": "20d6207061c52861dee383d490ff98fba864bebd41426de2c2f15d3804a6b393"
+  },
+  "hashesMatch": true
+}

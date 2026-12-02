@@ -416,6 +416,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "coding_reconciliation": True,
                                  "coding_pytest": True,
                                  "coding_node_test": True,
+                                 "coding_new_files": True,
                                  "pi_sdk": pi_sdk_available(),
                                  "pi_tools_v1": step_available(),
                                  "task_plans": True,

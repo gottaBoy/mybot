@@ -1476,6 +1476,7 @@ export function TaskWorkspace({
             }
             pytestEnabled={data.capabilities.coding_pytest === true}
             nodeEnabled={data.capabilities.coding_node_test === true}
+            newFilesEnabled={data.capabilities.coding_new_files === true}
             nestedEnabled={data.capabilities.nested_task_plans === true}
             currentTaskPlanScope={
               plans.value?.schema_version === 3

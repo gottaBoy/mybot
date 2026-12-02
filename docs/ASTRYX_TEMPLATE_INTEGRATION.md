@@ -3,6 +3,12 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-12-02 C05沿原form-wizard/work-item-detail研发Dialog增加显式新增路径、多行本地草稿、
+冻结缺席路径和capability撤回门禁，Run/Artifact沿同一树呈现新增范围与schema2检查点。
+复用AppTextArea/原Dialog/Checkbox/Select/导航保护，无新vendor primitive或主题分支。
+最终113文件/3253/build和Orca生产6流程/12实际主题尺寸/12PNG通过，
+见`frontend/evidence/coding-new-files-2026-12-02/round-06/`。并非完整项目环境或真机认证。
+
 2026-12-01 C04在同一Task/Run组件树加入source-bound Task人工交付状态、证据核对、
 accept/rework/revision/stale和列表当前页小型index；复用AppBadge/AppButton/AppDialog/
 DraftGuard和既有导航回执，不新增vendor primitive/主题分支/复制页面。
