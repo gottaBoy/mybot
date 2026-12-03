@@ -10,6 +10,8 @@
 [交付记录](docs/CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md)为准。
 随后[Worker执行恢复](docs/CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)补真实进程中断验证，
 单Worker问题/报告与成功Run同事务；原ID/未知状态保留，不自动重发模型请求。
+当前[恢复落地方案](docs/CORE_RECOVERY_ROADMAP_2026-12-04.md)按计划建议/Pi工具、
+编码测试、普通研究及只读诊断推进，记录本轮实际交付和C06软件验收依据。
 
 最新核心交付：真实Task计划可修订和查看历史，变更要求创建新Task并重新验收；
 新增Pi SDK受限文本执行，可参与既有研究和隔离编码/pytest流程。

@@ -12,7 +12,7 @@ from .coding_runner import PythonTestRunner, CodingError
 from .plan_suggestions import PlanSuggestionHarness
 from .pi_tool_runs import PiToolRunHarness
 from .execution_contracts import (
-    MODE_PI, MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH, ExecutionContractError, recorded_mode, resolve_execution,
+    MODE_PI, MODE_SUGGESTION, MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH, ExecutionContractError, recorded_mode, resolve_execution,
 )
 from .execution_ports import ModelPortRegistry, mode_ports
 from .bounded_workers import (
@@ -195,7 +195,7 @@ class Engine:
                     self.checkpoint,
                     system=system,
                 )
-                if mode != MODE_QUESTIONS:
+                if mode not in {MODE_QUESTIONS, MODE_SUGGESTION, MODE_PI}:
                     self.store.finish_run(run["id"], "succeeded")
         except Paused:
             self.store.finish_run(run["id"], "paused")

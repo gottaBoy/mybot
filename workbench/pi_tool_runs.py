@@ -566,15 +566,9 @@ class PiToolRunHarness:
                 with self.store.transaction() as db:
                     if db.execute("SELECT status FROM runs WHERE id=?", (run["id"],)).fetchone()["status"] != "running":
                         raise asyncio.CancelledError()
-                    artifact_id = uid()
-                    db.execute(
-                        "INSERT INTO artifacts(id,run_id,agent_id,title,kind,content,created_at)"
-                        " VALUES(?,?,?,'Research report','report',?,?)",
-                        (artifact_id, run["id"], agent["id"], text, now()),
-                    )
-                    self.store.event(db, "artifact.created", {"title": "Research report", "kind": "report"},
-                                     run["id"], artifact_id)
-                self.store.agent_status(agent["id"], "succeeded", text)
+                    self.store._artifact(db, run["id"], agent["id"], "Research report", "report", text)
+                    self.store._agent_status(db, agent["id"], "succeeded", text)
+                    self.store._finish_run(db, run["id"], "succeeded")
                 return
             for call in result["tool_calls"]:
                 check()

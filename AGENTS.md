@@ -52,6 +52,10 @@ ADR-0048 commits a single-question worker's validated result and successful Run
 in the same transaction. Engine must not finish it twice. Restarted running
 Calls become interrupted while original unknown locks, usage and IDs remain;
 no result is inferred from a Call and no request or queued sibling is replayed.
+ADR-0049 makes new plan-suggestion Artifact/job/Run completion atomic and new
+native-Pi report/Agent/Run completion atomic. Preserve metered text-Agent facts
+separately. Previously claimed queued work is not untouched; no remaining model
+or tool steps replay. Unknown stays sticky and recovery must be idempotent.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and

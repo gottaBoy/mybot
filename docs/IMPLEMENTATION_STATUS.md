@@ -1,5 +1,12 @@
 # 实现进度与平台范围
 
+2026-12-04用户“给出方案，继续”，按[恢复方案](CORE_RECOVERY_ROADMAP_2026-12-04.md)
+和[ADR-0049](decisions/ADR-0049-suggestion-pi-crash-recovery.md)补计划建议/Pi工具中断：
+建议Artifact/绑定/Run、Pi报告/Agent/Run原子完成，unknown即时持久、重复恢复幂等、
+已领取queued拒绝重放。45进程专项/最后2364全量通过，主4180已受控启用3907969，
+两次GET-only原记录/ledger/门禁保持，具体见方案记录；
+编码/普通研究与只读诊断仍待，C06与19包保持。没有新增schema/UI/执行权限。
+
 2026-12-04继续C06：[ADR-0048](decisions/ADR-0048-worker-execution-crash-recovery.md)
 修复单Worker重启后Call仍running及问题已保存却读取409的两个中断窗口，
 结果/成功Run同事务、running Call终结/unknown保留，单/双Worker真实进程中断矩阵。

@@ -3,7 +3,7 @@
 更新：2026-12-04，Asia/Tokyo。原审计基线`3027da7`；C01实施起点`63cd7ad`。
 本页区分已交付包与剩余范围，不因列入清单自动授予新能力。
 产品优先级以[当前目标](PRODUCT_GOALS_CURRENT.md)为准；最新实现合同为
-[ADR-0048](decisions/ADR-0048-worker-execution-crash-recovery.md)。
+[ADR-0049](decisions/ADR-0049-suggestion-pi-crash-recovery.md)。
 
 ## 数量与口径
 
@@ -54,6 +54,7 @@ ID、状态、标题、顺序全部一致。但后来的 ADR-0021–0039 已交�
 | 实际编码基线/逐轮测试历史与精确成果入口 | ADR-0046；[交付记录](CORE_TEST_HISTORY_PLAN_2026-12-02.md) | 只读现有validator/receipt；不是新执行权限、跨Run聚合、费用对账或完整C07 |
 | 原子v1/迁移ledger、只读检查/私有副本演练及schema中断恢复 | ADR-0047；[交付与启用](CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md) | 保留旧候选/原行/unknown；不是任意版本恢复、Provider重放或完整C06 |
 | 单/双Worker真实进程中断与单Worker原子结果完成/Call恢复 | ADR-0048；[交付与启用](CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md) | 原ID/usage/部分成果/unknown保留；不覆盖全部Harness/Provider、多实例或费用认证，C06仍部分 |
+| 计划建议/Pi工具原子完成、模糊失败unknown与进程恢复 | ADR-0049；[方案与交付](CORE_RECOVERY_ROADMAP_2026-12-04.md) | 45进程/2364全量及本机启用；编码/普通研究/只读诊断与其他认证仍待，C06不自动关闭 |
 
 上述证据主要使用本地受控模型响应。协议、HTTP、数据库、Worker、实际测试等可为真实，
 不等于真实付费模型能够稳定完成项目。代码交付、本机加载、真实环境认证分别计。
@@ -71,7 +72,7 @@ Node.js `node:test` 已交付，**不等于**原 092 的 Linux Rust 执行 Node 
 | C03 Agent 提问与人工决定 | 核心 P1 / 部分 | ADR-0042单Worker与ADR-0043双Worker独立提问/人答新Run/原ID回执/双报告依赖已启用；更多决定类型与长期交互仍待独立合同 | 026/027/031/033 |
 | C04 任务验收与交付状态 | 核心 P1 / 部分 | ADR-0044 source-bound人工accept/rework/history/stale、实际coding测试证据与列表/Task可见首片已验收启用；更广Task lifecycle/依赖criterion仍需评审，不绕旧准入 | 030/034/035/036/037/039/088 |
 | C05 真实项目隔离研发 | 核心 P1 / 部分 | ADR-0045新增显式隔离文件创建、真实三profile测试与schema2检查点普通继续并启用；项目依赖/构建环境、删除/rename及受控worktree仍分别定义权限 | 081/082/083/086/087/089 |
-| C06 数据与执行恢复 | 核心 P1 / 部分 | ADR-0047原子v1/ledger、旧库检查/副本演练已交付；ADR-0048补单/双Worker进程中断验证与单Worker结果/Run原子完成、running Call恢复。实际结果/启用见各批记录；其他Harness/Adapter、后续版本及更广恢复认证仍待 | 025/090/112/114 |
+| C06 数据与执行恢复 | 核心 P1 / 部分 | ADR-0047原子v1/ledger、旧库演练，ADR-0048单/双Worker及ADR-0049计划建议/Pi工具中断已交付并启用。后续编码测试/普通研究/只读诊断及软件关闭依据见分步方案；更多Adapter及版本/真实认证仍待 | 025/090/112/114 |
 | C07 运行观测与费用解释 | 核心 P2 / 部分 | 已有逐Call用量/延迟、Pi工具事件和ADR-0046编码逐轮实际测试投影/证据入口；按Agent/Model/Harness聚合、跨Adapter脱敏和账单对账仍待 | 047/048/049/052/053/055/111/118/119 |
 | C08 增量读取与规模性能 | 核心 P2 | 多个查询已服务端分页；补 Bootstrap 剩余全量消费者、统一有界增量事件、背压与端到端负载证据 | 059/060/104/113 |
 | E01 更广多端接续与控制 | 扩展 P2 | 已有单 Task 配对/历史/一次委托；补更广未决请求、显式草稿同步、Presence、控制租约及双端冲突 | 056/057/058/061/062/063/065 |

@@ -93,6 +93,32 @@ Engine启动时既有执行恢复是另外的过程，不由本工具触发。
 这些验证使用确定性本地Provider和真实进程退出，不是付费模型质量、硬件断电、
 远端/多实例租约或全部Harness/Adapter中断认证。
 
+## 计划建议与Pi工具中断
+
+[ADR-0049](decisions/ADR-0049-suggestion-pi-crash-recovery.md)继续覆盖两个现有模式，
+完整顺序及实际结果见[恢复方案](CORE_RECOVERY_ROADMAP_2026-12-04.md)。
+
+计划建议的新Artifact、job绑定和Run成功在一个事务提交。
+已计量的模型Agent输出单独保留；成功Call不表示建议已发布，更不表示Task计划已发布。
+Pi的新最终报告、Agent最终输出/状态和Run成功同事务提交。
+工具返回、中间文字和第一步Call都不等于最终报告。
+
+两模式重启仅允许完全未领取的queued授权开始一次；已有Agent、Call或成果的queued记录
+也要拒绝自动执行。领取后未调用模型的中断明确结束为known failure，
+未完成Agent不会继续显示pending/running。存在未结算调用或中断后的宿主进度不确定，
+保留原unknown；已计量usage保持，缺失值仍未知。重复恢复不改写时间戳或再次追加事件。
+
+Pi若在工具started、实际只读执行、completed或第二Call期间退出，
+保留原工具审计与Call，不重放工具、不自动继续剩余模型步骤，也不猜缺失的completed事件。
+新授权仍走原候选/预算/资料确认规则；当前没有活Pi会话或进程迁移。
+
+计划建议的5xx/超时等模糊调用失败立即持久原unknown锁；
+明确known拒绝与成功Call返回非法JSON分别处理。查询仍按原请求ID，
+不能通过新prepare、其他模式或计划发布绕过。
+建议重复execute可能返回原applied控制回执，这是旧合同的幂等读取结果，
+不创建新Run，不代表模型成功、可重新执行或费用已结算。
+既有unknown不会自动解除，升级前残留的部分成果不自动补全或将旧Run改为成功。
+
 ## 失败处理
 
 | 结果 | 处理 |

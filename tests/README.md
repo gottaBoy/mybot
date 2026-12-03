@@ -90,6 +90,19 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:tests .venv/bin/python -m pytest \
 这不是主数据故障注入、付费Provider效果或硬件断电认证。
 历史失败轮与最终结果分别记在[交付记录](../docs/CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)。
 
+计划建议和native Pi工具恢复：
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:tests .venv/bin/python -m pytest \
+  -c /dev/null -p no:cacheprovider -q tests/test_harness_recovery_process.py
+```
+
+新helper复用上述自有目录marker/进程控制，只走确定性text/native Model Port，
+真实Pi冻结文件只读工具及独立fsync请求journal。覆盖建议Artifact绑定、Pi工具和第二Call、
+成果提交前后、恢复事务中断、取消、known/模糊失败、伪退回queued与直接claim。
+不启动真实Pi SDK子进程或付费模型；原Worker55专项保持原文件。
+见[方案与本批结果](../docs/CORE_RECOVERY_ROADMAP_2026-12-04.md)。
+
 ## 浏览器
 
 需要 Node.js、Playwright 和本机 Chrome。测试工具可安装在仓库之外：

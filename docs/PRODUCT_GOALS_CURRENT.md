@@ -5,6 +5,14 @@
 
 ## 最新产品反馈
 
+2026-12-04用户“给出方案，继续”，形成[恢复分步方案](CORE_RECOVERY_ROADMAP_2026-12-04.md)：
+本轮计划建议/Pi工具→随后编码测试与普通研究→统一只读诊断。
+[ADR-0049](decisions/ADR-0049-suggestion-pi-crash-recovery.md)限定本轮两个模式，
+修复最终成果已保存却Run不完整的窗口，unknown即时保留、重复恢复幂等；
+45进程专项及最后2364后端全量通过，本机已受控启用，原记录/ledger/门禁保持；
+具体结果见方案交付记录。
+未新增schema/UI/模型权限，不把后续候选当自动授权，C06与19包仍部分。
+
 2026-12-04用户继续，C06推进Worker实际执行中断验证，
 见[ADR-0048](decisions/ADR-0048-worker-execution-crash-recovery.md)与
 [交付计划](CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)。

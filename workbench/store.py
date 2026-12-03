@@ -1435,7 +1435,8 @@ class Store:
                         raise ValueError("worker_question_restart_replay_forbidden")
                 if mode == "pi-tools-v1":
                     from .pi_tool_runs import verify_current, require_no_lock, run_candidate
-                    if db.execute("SELECT 1 FROM calls WHERE run_id=?", (row["id"],)).fetchone():
+                    if any(db.execute(f"SELECT 1 FROM {table} WHERE run_id=?", (row["id"],)).fetchone()
+                           for table in ("calls", "agents", "artifacts")):
                         raise ValueError("pi_tools_restart_replay_forbidden")
                     require_no_lock(db, row["task_id"], row["request_id"])
                     verify_current(db, row["task_id"], run_candidate(db, run))
@@ -1465,6 +1466,17 @@ class Store:
                 if execution.mode == "plan-suggestion-v1":
                     from .plan_suggestions import PlanSuggestionService
                     from .task_turns import TaskTurnService
+                    job = db.execute(
+                        "SELECT * FROM plan_suggestion_jobs WHERE run_id=? AND request_id=?",
+                        (row["id"], row["request_id"]),
+                    ).fetchone()
+                    if (
+                        job is None or job["state"] != "applied" or job["outcome_unknown"]
+                        or job["candidate_hash"] != context.get("hash") or job["artifact_id"] is not None
+                        or any(db.execute(f"SELECT 1 FROM {table} WHERE run_id=?", (row["id"],)).fetchone()
+                               for table in ("calls", "agents", "artifacts"))
+                    ):
+                        raise ValueError("plan_suggestion_restart_replay_forbidden")
                     TaskTurnService.require_mutexes(
                         db, row["task_id"], own_suggestion_id=row["request_id"],
                         own_run_id=row["id"],
@@ -1521,13 +1533,16 @@ class Store:
 
     def agent_status(self, identifier: str, status: str, output=None):
         with self.transaction() as db:
-            row = db.execute("SELECT * FROM agents WHERE id=?", (identifier,)).fetchone()
-            if status == "running":
-                db.execute("UPDATE agents SET status=?,started_at=?,ended_at=NULL WHERE id=?", (status, now(), identifier))
-            else:
-                db.execute("UPDATE agents SET status=?,output=COALESCE(?,output),ended_at=? WHERE id=?",
-                           (status, output, now(), identifier))
-            self.event(db, f"agent.{status}", {"role": row["role"]}, row["run_id"], identifier)
+            self._agent_status(db, identifier, status, output)
+
+    def _agent_status(self, db, identifier: str, status: str, output=None):
+        row = db.execute("SELECT * FROM agents WHERE id=?", (identifier,)).fetchone()
+        if status == "running":
+            db.execute("UPDATE agents SET status=?,started_at=?,ended_at=NULL WHERE id=?", (status, now(), identifier))
+        else:
+            db.execute("UPDATE agents SET status=?,output=COALESCE(?,output),ended_at=? WHERE id=?",
+                       (status, output, now(), identifier))
+        self.event(db, f"agent.{status}", {"role": row["role"]}, row["run_id"], identifier)
 
     def start_call(self, run_id: str, agent: dict, model: dict, input_hash=None) -> str:
         with self.transaction() as db:
@@ -1696,6 +1711,12 @@ class Store:
                         "UPDATE question_run_jobs SET outcome_unknown=1,state='unknown' WHERE run_id=?",
                         (row["run_id"],),
                     )
+            from .bounded_workers import _unknown_call as suggestion_unknown_call
+            if suggestion_unknown_call(current):
+                db.execute(
+                    "UPDATE plan_suggestion_jobs SET outcome_unknown=1,updated_at=? "
+                    "WHERE run_id=? AND outcome_unknown=0", (now(), row["run_id"]),
+                )
             if unknown_call(current):
                 db.execute("UPDATE pi_tool_jobs SET outcome_unknown=1 WHERE run_id=?", (row["run_id"],))
             payload = {
@@ -1722,31 +1743,38 @@ class Store:
 
     def artifact(self, run_id: str, agent_id: str, title: str, kind: str, content: str):
         with self.transaction() as db:
-            identifier = uid()
-            db.execute("INSERT INTO artifacts(id,run_id,agent_id,title,kind,content,created_at) VALUES(?,?,?,?,?,?,?)",
-                       (identifier, run_id, agent_id, title, kind, content, now()))
-            self.event(db, "artifact.created", {"title": title, "kind": kind}, run_id, identifier)
+            identifier = self._artifact(db, run_id, agent_id, title, kind, content)
+        return identifier
+
+    def _artifact(self, db, run_id: str, agent_id: str, title: str, kind: str, content: str):
+        identifier = uid()
+        db.execute("INSERT INTO artifacts(id,run_id,agent_id,title,kind,content,created_at) VALUES(?,?,?,?,?,?,?)",
+                   (identifier, run_id, agent_id, title, kind, content, now()))
+        self.event(db, "artifact.created", {"title": title, "kind": kind}, run_id, identifier)
         return identifier
 
     def set_plan_suggestion_artifact(self, run_id: str, artifact_id: str):
         with self.transaction() as db:
-            row = db.execute(
-                "SELECT request_id FROM plan_suggestion_jobs WHERE run_id=?", (run_id,),
-            ).fetchone()
-            if row is None:
-                raise ValueError("plan_suggestion_job_unavailable")
-            artifact = db.execute(
-                "SELECT id,kind,run_id FROM artifacts WHERE id=?", (artifact_id,),
-            ).fetchone()
-            if artifact is None or artifact["run_id"] != run_id or artifact["kind"] != "plan_suggestion":
-                raise ValueError("plan_suggestion_artifact_invalid")
-            db.execute(
-                "UPDATE plan_suggestion_jobs SET artifact_id=?,updated_at=? WHERE run_id=?",
-                (artifact_id, now(), run_id),
-            )
-            self.event(db, "plan_suggestion.artifact.bound", {
-                "request_id": row["request_id"], "artifact_id": artifact_id,
-            }, run_id, artifact_id)
+            self._set_plan_suggestion_artifact(db, run_id, artifact_id)
+
+    def _set_plan_suggestion_artifact(self, db, run_id: str, artifact_id: str):
+        row = db.execute(
+            "SELECT request_id FROM plan_suggestion_jobs WHERE run_id=?", (run_id,),
+        ).fetchone()
+        if row is None:
+            raise ValueError("plan_suggestion_job_unavailable")
+        artifact = db.execute(
+            "SELECT id,kind,run_id FROM artifacts WHERE id=?", (artifact_id,),
+        ).fetchone()
+        if artifact is None or artifact["run_id"] != run_id or artifact["kind"] != "plan_suggestion":
+            raise ValueError("plan_suggestion_artifact_invalid")
+        db.execute(
+            "UPDATE plan_suggestion_jobs SET artifact_id=?,updated_at=? WHERE run_id=?",
+            (artifact_id, now(), run_id),
+        )
+        self.event(db, "plan_suggestion.artifact.bound", {
+            "request_id": row["request_id"], "artifact_id": artifact_id,
+        }, run_id, artifact_id)
 
     def finish_run(self, identifier: str, status: str, error=None):
         with self.transaction() as db:
@@ -1888,23 +1916,16 @@ class Store:
                 self._settle_recovery_intent(
                     db, decode(row), "unknown", error_code="recovery_intent_interrupted_outcome_unknown",
                 )
-            db.execute(
-                "UPDATE plan_suggestion_jobs SET state='unknown',updated_at=? "
-                "WHERE state='applying'", (now(),),
-            )
-            db.execute(
-                "UPDATE plan_suggestion_jobs SET outcome_unknown=1,updated_at=? "
-                "WHERE state='applied' AND run_id IN ("
-                "SELECT id FROM runs WHERE status IN "
-                "('queued','running','pause_requested','cancel_requested','paused','interrupted')"
-                " AND EXISTS(SELECT 1 FROM calls WHERE calls.run_id=runs.id))",
-                (now(),),
-            )
+            from .plan_suggestions import recover as recover_suggestions
+            recover_suggestions(db)
             # Authorization stays applied; unknown execution is independent of its receipt.
             from .pi_tool_runs import job_unknown
             for job in db.execute("SELECT * FROM pi_tool_jobs WHERE state='applied'").fetchall():
                 run = decode(db.execute("SELECT * FROM runs WHERE id=?", (job["run_id"],)).fetchone())
                 started = db.execute("SELECT 1 FROM calls WHERE run_id=?", (job["run_id"],)).fetchone()
+                claimed = db.execute("SELECT 1 FROM agents WHERE run_id=?", (job["run_id"],)).fetchone()
+                published = db.execute("SELECT 1 FROM artifacts WHERE run_id=?", (job["run_id"],)).fetchone()
+                untouched = run["status"] == "queued" and not started and not claimed and not published
                 if job_unknown(db, job) or (started and run["status"] in ACTIVE) or db.execute(
                     "SELECT 1 FROM calls WHERE run_id=? AND status='running'", (job["run_id"],),
                 ).fetchone():
@@ -1918,10 +1939,15 @@ class Store:
                         "UPDATE runs SET status='failed',error='pi_tools_restart_replay_forbidden',ended_at=? WHERE id=?",
                         (now(), job["run_id"]),
                     )
-                elif not started and run["status"] in ACTIVE - {"queued"}:
+                elif not started and run["status"] in ACTIVE and not untouched:
                     db.execute(
                         "UPDATE runs SET status=?,error='pi_tools_interrupted_before_call',ended_at=? WHERE id=?",
                         ("canceled" if run["status"] == "cancel_requested" else "failed", now(), job["run_id"]),
+                    )
+                if not untouched and run["status"] in ACTIVE:
+                    db.execute(
+                        "UPDATE agents SET status='interrupted',ended_at=? "
+                        "WHERE run_id=? AND status IN ('pending','running')", (now(), job["run_id"]),
                     )
             worker_jobs = db.execute(
                 "SELECT * FROM worker_dispatch_jobs WHERE state='applied'"

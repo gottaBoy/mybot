@@ -1,5 +1,29 @@
 # 下次从这里继续
 
+最新交付：2026-12-04用户“给出方案，继续”，从干净`d333304`完成AI计划建议/Pi工具恢复首片。
+[分步方案](docs/CORE_RECOVERY_ROADMAP_2026-12-04.md)按建议/Pi→编码测试→普通研究→只读诊断，
+本轮落地[ADR-0049](docs/decisions/ADR-0049-suggestion-pi-crash-recovery.md)两个模式。
+建议Artifact/binding/Run与Pi报告/Agent/Run各自同事务，Engine不重复完成；
+模糊建议Call失败即时unknown、重复恢复不改时间/事件、已领取queued拒绝重放。
+不改v1/schema/UI/执行权限，不把后续候选作为扩大授权，19包不减。
+
+原源码两真实退出反例（Artifact已存而重启Run interrupted）已修复；
+93相关回归/20.11s、45进程专项/51.95s、最后全量2364pass/642.43s/1既有warning。
+6实现/测试摘要全量前后保持；原ADR-0048 Worker55测试文件保持。
+覆盖工具started/实际只读执行/completed/第二Call、不重放、恢复自身中断、unknown/known、
+非法建议JSON、取消与伪queued；独立fsync journal是确定性Adapter次数，
+不冒充真实Pi SDK进程丢失/外网送达/费用认证。建议仍不创建Task或发布计划。
+
+主4180从空闲3705196经新一致backup/Store副本演练/原列原行核对、优雅退出与lock释放，
+原command/cwd/env启用3907969；5173原进程保持且HTTP200。两次GET-only、6旧Run投影、
+v1/原ledger/quick_check/FK0与原Task两个未决blocker保持；
+原1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event、Workflow及所有准备/验收
+空表不变，无主模型/测试/候选/Run/Decision/迁移新增。私有backup
+`.runtime/backups/before-harness-recovery-20261203T170349Z/`为UTC目录名，
+本地Asia/Tokyo12月4日，目录700/文件600不入Git。PID-bound脚本不可盲重跑。
+无新frontend/build/browser验收声称。下一项候选为编码固定测试进程/副本清理，
+然后普通研究显式继续与只读诊断；C06软件验收依据已列入方案，整体仍部分。
+
 最新交付：2026-12-04用户继续，从干净`bd114b9`完成C06 Worker执行中断首片。
 [ADR-0048](docs/decisions/ADR-0048-worker-execution-crash-recovery.md)与
 [交付](docs/CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)限定真实子进程退出/重开验证、
