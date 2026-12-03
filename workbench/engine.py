@@ -195,7 +195,8 @@ class Engine:
                     self.checkpoint,
                     system=system,
                 )
-                self.store.finish_run(run["id"], "succeeded")
+                if mode != MODE_QUESTIONS:
+                    self.store.finish_run(run["id"], "succeeded")
         except Paused:
             self.store.finish_run(run["id"], "paused")
         except asyncio.CancelledError:

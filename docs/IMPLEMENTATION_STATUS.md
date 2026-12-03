@@ -1,5 +1,11 @@
 # 实现进度与平台范围
 
+2026-12-04继续C06：[ADR-0048](decisions/ADR-0048-worker-execution-crash-recovery.md)
+修复单Worker重启后Call仍running及问题已保存却读取409的两个中断窗口，
+结果/成功Run同事务、running Call终结/unknown保留，单/双Worker真实进程中断矩阵。
+实际测试及本机启用以[本批记录](CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)为准，
+没有新schema/UI/模型执行权限或历史自动修复，C06与19包仍部分。
+
 2026-12-03最新切片为[ADR-0047](decisions/ADR-0047-atomic-versioned-database-migrations.md)：
 C06数据库v1/校验ledger/单事务初始化、只读检查和私有副本迁移演练。
 本批验证与启用结果见[交付记录](CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md)，

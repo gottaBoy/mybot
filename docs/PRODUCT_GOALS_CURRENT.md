@@ -1,9 +1,17 @@
 # mybot 当前产品目标与交付任务
 
-更新：2026-12-03（America/New_York）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
+更新：2026-12-04（Asia/Tokyo）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
 这是产品优先级调整，不新增119项工程台账，也不把规划写成已实现。
 
 ## 最新产品反馈
+
+2026-12-04用户继续，C06推进Worker实际执行中断验证，
+见[ADR-0048](decisions/ADR-0048-worker-execution-crash-recovery.md)与
+[交付计划](CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)。
+真实进程退出复现单Worker残留running Call及已存问题读取409，
+修复为恢复结束Call/保留unknown、结果与成功Run同事务；测试覆盖单/双Worker、
+独立Adapter计数、部分成果和原ID门禁。不新增执行权限/UI/schema，
+原主数据和19包保持；具体测试和本机启用以交付记录为准。
 
 2026-12-03用户继续，从`7ed6434`推进C06数据库迁移与恢复准备首片，
 合同见[ADR-0047](decisions/ADR-0047-atomic-versioned-database-migrations.md)。

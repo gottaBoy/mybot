@@ -73,6 +73,23 @@ ledger/version、Workflow和commit；验证全回滚或完整新版本、并发�
 已登记v1缺对象应拒绝，不再用自动重建当作正常升级。
 操作说明：[数据库规程](../docs/DATABASE_RECOVERY.md)。
 
+Worker执行进程中断专项：
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:tests .venv/bin/python -m pytest \
+  -c /dev/null -p no:cacheprovider -q tests/test_execution_recovery_process.py
+```
+
+`execution_recovery_process.py`仅接受有marker的自有`/tmp/mybot-execution-recovery.*`目录。
+真实应用/HTTP/SQLite/Engine配合确定性本地Provider与独立fsync请求journal，
+在prepare/授权入队/claim/Call登记/Adapter入口/计量/Agent输出/成果发布等边界实际退出进程。
+重开同库，分别核对真实Adapter次数、原Call/usage/候选/成果、未知锁及跨模式准入；
+另在恢复事务提交前后退出，验证原子性和再次恢复不新增调用或事件。
+单Worker问题/报告发布与Run成功同事务，双Worker已有部分成果保持；
+回答Run原来源不变、已登记但未进入Adapter也仍保守unknown。
+这不是主数据故障注入、付费Provider效果或硬件断电认证。
+历史失败轮与最终结果分别记在[交付记录](../docs/CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)。
+
 ## 浏览器
 
 需要 Node.js、Playwright 和本机 Chrome。测试工具可安装在仓库之外：

@@ -1,5 +1,27 @@
 # 下次从这里继续
 
+最新交付：2026-12-04用户继续，从干净`bd114b9`完成C06 Worker执行中断首片。
+[ADR-0048](docs/decisions/ADR-0048-worker-execution-crash-recovery.md)与
+[交付](docs/CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)限定真实子进程退出/重开验证、
+单Worker running Call恢复结束和结果/Run成功同事务；不改schema/候选/回执/unknown权限。
+原源码两真实进程反例复现：重启Call仍running、已存问题读409；现均修复。
+55进程专项/63.91s、204既有跨域/63.73s、最终全量2319pass/583.13s/1既有warning，
+5实现/测试摘要全量前后保持。覆盖单/双Worker10边界、部分成果、不重放兄弟、
+恢复自身提交前后退出、单Worker回答来源、取消先入库与旧unknown残留Call整理。
+原两个产品失败、夹具预检/矩阵失败分别留证，不把preview可读当执行准入，也不混成通过。
+确定性Provider+独立fsync journal证明Adapter入口次数，不是Provider网络送达/付费效果认证。
+
+主4180从空闲3433244经新一致backup/Store副本演练/原列原行核对、优雅退出与lock释放，
+原command/cwd/env启用3705196；5173原进程保持且HTTP200。两次GET-only核对、
+6旧Run投影、v1/原ledger/quick_check/FK0通过；原1Project/1Task/6Run/1Model/
+18Agent/17Call/6Artifact/157Event、Workflow与所有准备/验收空表保持，无主模型/测试/
+Run/Decision/迁移新增。Task仍unreviewed/不能accept，原报告与未决操作两个阻塞保持。
+私有backup`.runtime/backups/before-execution-recovery-20261203T155210Z/`
+为UTC目录名（本批Asia/Tokyo12月4日），目录700/文件600不入Git；
+私有PID-bound activation不可盲重跑。无新frontend/build/browser验收声称。
+C06与19包仍部分；其他Harness/Adapter、Provider费用/结果、更广时序、多实例与硬件认证待。
+旧“问题已存而source未成功”的不完整历史不自动升为成功或猜结果，见恢复规程。
+
 最新交付：2026-12-03用户“继续”，从干净`7ed6434`完成C06数据库迁移与恢复准备首片。
 [ADR-0047](docs/decisions/ADR-0047-atomic-versioned-database-migrations.md)与
 [交付](docs/CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md)冻结原子v1/ledger、只读status、

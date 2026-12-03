@@ -48,6 +48,10 @@ ADR-0047 freezes Store.SCHEMA and additive definitions as migration v1. Future
 schema changes require a numbered migration; never delete the ledger or reset
 user_version to repair a versioned database. Offline status/rehearse do not run
 Engine recovery or replay requests. See docs/DATABASE_RECOVERY.md.
+ADR-0048 commits a single-question worker's validated result and successful Run
+in the same transaction. Engine must not finish it twice. Restarted running
+Calls become interrupted while original unknown locks, usage and IDs remain;
+no result is inferred from a Call and no request or queued sibling is replayed.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and

@@ -61,6 +61,38 @@ WAL在初始化提交后启用，失败重开不会重复登记迁移。
 本批仅证明schema初始化边界；不能据此保证所有Provider请求中断点或费用均可恢复。
 Engine启动时既有执行恢复是另外的过程，不由本工具触发。
 
+## Worker执行中断
+
+[ADR-0048](decisions/ADR-0048-worker-execution-crash-recovery.md)单独验证本机单Worker问答、
+双Worker报告和双Worker问答的有限执行边界。当前实施/验收/启用结果见
+[执行恢复交付](CORE_EXECUTION_RECOVERY_PLAN_2026-12-04.md)，不能用schema演练替代。
+
+| 持久事实 | 重启后的处理 |
+| --- | --- |
+| 只有prepared候选 | 保留原请求和候选；不调用模型，启动仍需fresh consent |
+| 已授权queued且尚未领取 | 既有授权可启动一次；浏览器不需重发execute |
+| 已领取、尚无Call | 明确已中断，不自动领取第二次或启动剩余兄弟 |
+| Call已开始但无完整结果 | Call结束为interrupted、原job保持unknown；没有usage就保持未知 |
+| 已计量成功Call但未发布结果 | 保存真实usage；缺失报告/问题仍缺失，不靠重发补齐 |
+| 双Worker第一个成果已提交 | 原成果及其身份保持，剩余Worker不因重启自动执行 |
+| 单Worker问题/报告已发布 | 新执行将结果与Run成功原子提交，避免问题存在却读不出 |
+| Run已结束 | 原候选/Call/成果/回执保持，不产生新调用 |
+
+“Call已登记”不证明外部Provider已收到请求；也不能据此证明没有收到。
+测试夹具可分别记录Adapter入口，但生产没有同等证明，仍须保留unknown。
+5xx、超时、进程消失都不能当作可无成本重试。当前没有自动Provider账单核对或解除锁入口。
+未知任务只按原ID读取；不能换模式、另建请求或编辑计划来绕开原锁。
+部分模式允许只读预览，真正prepare/publish/execute仍必须经过门禁。
+
+单Worker新结果与成功Run在同一个事务提交；取消先入库则不发布结果。
+这只表示一次模型阶段结束，不等于报告人审或Task验收。
+升级前已经存在的“问题已落盘、source Run未成功”的不完整记录不会被自动升为成功，
+也不会根据Call输出猜一条新问题。应保留私有备份及原记录调查，不能直接改状态使其可执行。
+旧unknown单Worker残留running Call会被结束为interrupted，原unknown与原Run记录仍保持。
+
+这些验证使用确定性本地Provider和真实进程退出，不是付费模型质量、硬件断电、
+远端/多实例租约或全部Harness/Adapter中断认证。
+
 ## 失败处理
 
 | 结果 | 处理 |

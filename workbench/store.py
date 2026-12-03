@@ -1750,31 +1750,34 @@ class Store:
 
     def finish_run(self, identifier: str, status: str, error=None):
         with self.transaction() as db:
-            current = db.execute("SELECT status FROM runs WHERE id=?", (identifier,)).fetchone()
-            if current["status"] == "cancel_requested":
-                status = "canceled"
-            worker_job = db.execute(
-                "SELECT request_id FROM worker_dispatch_jobs WHERE run_id=?", (identifier,),
-            ).fetchone()
-            if worker_job is not None and db.execute(
-                "SELECT 1 FROM worker_dispatch_attempts WHERE request_id=? AND outcome_unknown=1",
+            self._finish_run(db, identifier, status, error)
+
+    def _finish_run(self, db, identifier: str, status: str, error=None):
+        current = db.execute("SELECT status FROM runs WHERE id=?", (identifier,)).fetchone()
+        if current["status"] == "cancel_requested":
+            status = "canceled"
+        worker_job = db.execute(
+            "SELECT request_id FROM worker_dispatch_jobs WHERE run_id=?", (identifier,),
+        ).fetchone()
+        if worker_job is not None and db.execute(
+            "SELECT 1 FROM worker_dispatch_attempts WHERE request_id=? AND outcome_unknown=1",
+            (worker_job["request_id"],),
+        ).fetchone():
+            db.execute(
+                "UPDATE worker_dispatch_jobs SET outcome_unknown=1 WHERE request_id=?",
                 (worker_job["request_id"],),
-            ).fetchone():
-                db.execute(
-                    "UPDATE worker_dispatch_jobs SET outcome_unknown=1 WHERE request_id=?",
-                    (worker_job["request_id"],),
-                )
-            if worker_job is not None and status in TERMINAL | {"interrupted"}:
-                from .bounded_workers import settle_parent
-                settle_parent(db, identifier, status, error)
-            if status in TERMINAL | {"interrupted"}:
-                from .question_dispatch import settle_parent as settle_question_parent
-                settle_question_parent(db, identifier, status, error)
-            db.execute("UPDATE runs SET status=?,error=?,ended_at=? WHERE id=?",
-                       (status, error, now() if status in TERMINAL else None, identifier))
-            db.execute("UPDATE agents SET status=?,ended_at=? WHERE run_id=? AND status='running'",
-                       ("interrupted" if status == "interrupted" else status, now(), identifier))
-            self.event(db, f"run.{status}", {"error": error}, identifier)
+            )
+        if worker_job is not None and status in TERMINAL | {"interrupted"}:
+            from .bounded_workers import settle_parent
+            settle_parent(db, identifier, status, error)
+        if status in TERMINAL | {"interrupted"}:
+            from .question_dispatch import settle_parent as settle_question_parent
+            settle_question_parent(db, identifier, status, error)
+        db.execute("UPDATE runs SET status=?,error=?,ended_at=? WHERE id=?",
+                   (status, error, now() if status in TERMINAL else None, identifier))
+        db.execute("UPDATE agents SET status=?,ended_at=? WHERE run_id=? AND status='running'",
+                   ("interrupted" if status == "interrupted" else status, now(), identifier))
+        self.event(db, f"run.{status}", {"error": error}, identifier)
 
     def control(self, identifier: str, action: str, acknowledge=False) -> dict:
         with self.transaction() as db:
@@ -1974,7 +1977,7 @@ class Store:
                         "error": code, "outcome_unknown": uncertain,
                     }, run["id"])
             question_jobs = db.execute(
-                "SELECT * FROM question_run_jobs WHERE state='applied'"
+                "SELECT * FROM question_run_jobs WHERE state IN ('applied','unknown')"
             ).fetchall()
             from .worker_questions import _unknown_call as question_unknown_call
             for job in question_jobs:
@@ -1982,7 +1985,7 @@ class Store:
                     "SELECT * FROM runs WHERE id=?", (job["run_id"],)
                 ).fetchone())
                 calls = list(db.execute("SELECT * FROM calls WHERE run_id=?", (job["run_id"],)))
-                uncertain = bool(job["outcome_unknown"]) or any(
+                uncertain = bool(job["outcome_unknown"]) or job["state"] == "unknown" or any(
                     call["status"] == "running" or question_unknown_call(call) for call in calls
                 )
                 if uncertain:
@@ -1993,15 +1996,21 @@ class Store:
                 untouched = bool(
                     run and run["status"] == "queued" and not calls
                 )
+                db.execute(
+                    "UPDATE calls SET status='interrupted',error='server_interrupted',ended_at=? "
+                    "WHERE run_id=? AND status='running'", (now(), job["run_id"]),
+                )
+                if not untouched:
+                    db.execute(
+                        "UPDATE agents SET status='interrupted',ended_at=? "
+                        "WHERE run_id=? AND status IN ('pending','running')",
+                        (now(), job["run_id"]),
+                    )
                 if run and not untouched and run["status"] in ACTIVE:
                     code = "worker_question_restart_outcome_unknown" if uncertain else "worker_question_interrupted_before_call"
                     db.execute(
                         "UPDATE runs SET status='failed',error=?,ended_at=? WHERE id=?",
                         (code, now(), run["id"]),
-                    )
-                    db.execute(
-                        "UPDATE agents SET status='interrupted',ended_at=? WHERE run_id=? AND status IN ('pending','running')",
-                        (now(), run["id"]),
                     )
                     self.event(db, "run.recovered", {
                         "status": "failed", "automatic_replay": False,

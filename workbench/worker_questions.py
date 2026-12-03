@@ -1174,6 +1174,8 @@ class QuestionWorkerHarness:
             self.store.event(db, "worker_question.result", {
                 "request_id": request_id, "result": result, "call_id": call["id"],
             }, run["id"], request_id)
+            # A readable single-worker question requires its successful source Run.
+            self.store._finish_run(db, run["id"], "succeeded")
 
 
 def candidate_title(row):
