@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '../src/workbench/api'
 import { RunWorkspace } from '../src/workbench/RunWorkspace'
 import { executionDetail, type FixtureMode } from './execution-fixture'
+import { testHistoryDetail } from './coding-test-history-fixture'
 import { dispatchCandidate, dispatchDetail, dispatchGroup, dispatchJob, questionTask } from './question-dispatch-test-data'
 
 const m = vi.hoisted(() => ({
@@ -22,6 +23,7 @@ const m = vi.hoisted(() => ({
   api: vi.fn(),
   post: vi.fn(),
   groupRead: {} as any,
+  testHistory: undefined as any,
 }))
 vi.mock('react', async () => ({
   ...(await vi.importActual<typeof import('react')>('react')),
@@ -80,6 +82,12 @@ vi.mock('../src/components/ui', () => ({
   AppDialog: (props: any) => createElement('section', null, props.children),
 }))
 vi.mock('../src/components/ui/Avatars', () => ({ AppAvatarGroup: () => null }))
+vi.mock('../src/workbench/CodingTestHistory', () => ({
+  CodingTestHistory: (props: any) => {
+    m.testHistory = props
+    return createElement('section', null, 'Actual test history')
+  },
+}))
 vi.mock('../src/components/ui/Markdown', () => ({ AppMarkdown: () => null }))
 vi.mock('../src/workbench/api', async () => ({
   ...(await vi.importActual<typeof import('../src/workbench/api')>(
@@ -98,6 +106,7 @@ function render() {
   m.buttons = []
   m.checkboxes = []
   m.recovery = undefined
+  m.testHistory = undefined
   const html = renderToStaticMarkup(createElement(RunWorkspace, props))
   for (const fn of m.pending.splice(0)) fn()
   return html
@@ -169,6 +178,64 @@ describe('Task delivery evidence source links and acceptance locks', () => {
     expect(button('Request changes').disabled).toBe(true)
     button('Accept').onClick()
     expect(m.post).not.toHaveBeenCalled()
+  })
+})
+
+describe('Run actual test attempts', () => {
+  it('opens exact prefetched evidence without an API call or mutation', async () => {
+    m.api.mockResolvedValue(testHistoryDetail())
+    render(); await settle()
+    expect(m.testHistory.history.rows).toHaveLength(3)
+    const readCount = m.api.mock.calls.length
+    m.testHistory.onArtifact('test-artifact-1')
+    const html = render()
+    expect(html).toContain('Actual attempt 1')
+    expect(html).toContain('121')
+    expect(m.api.mock.calls).toHaveLength(readCount)
+    expect(m.post).not.toHaveBeenCalled()
+  })
+  it('discards stale evidence clicks after switching Run identity', async () => {
+    m.api.mockResolvedValue(testHistoryDetail())
+    render(); await settle()
+    const stale = m.testHistory.onArtifact
+    props.runId = 'run-b'
+    render()
+    const before = [...m.states]
+    stale('test-artifact-1')
+    expect(m.states).toEqual(before)
+  })
+  it('discards a stale click when the same Run refresh replaces the receipt with invalid evidence', async () => {
+    const detail = testHistoryDetail()
+    m.api.mockResolvedValue(detail)
+    render(); await settle()
+    const stale = m.testHistory.onArtifact
+    const next = structuredClone(detail)
+    next.artifacts[1].content = '{broken'
+    m.api.mockResolvedValue(next)
+    button('Refresh run').onClick()
+    await settle()
+    const before = [...m.states]
+    stale('test-artifact-1')
+    expect(m.states).toEqual(before)
+  })
+  it('shows the newest actual validator as testing rather than reusing an earlier result', async () => {
+    const detail = testHistoryDetail()
+    detail.run.status = 'running'
+    detail.agents[2].status = 'running'
+    detail.artifacts.pop()
+    m.api.mockResolvedValue(detail)
+    render(); await settle()
+    expect(render()).toContain('Testing')
+    expect(m.testHistory.history.rows.at(-1).result).toBeUndefined()
+  })
+  it('keeps invalid test evidence distinct from no tests', async () => {
+    const detail = testHistoryDetail()
+    detail.artifacts[2].agent_id = 'foreign-agent'
+    m.api.mockResolvedValue(detail)
+    render(); await settle()
+    expect(render()).toContain('Invalid evidence')
+    expect(m.testHistory.invalid).toBe(true)
+    expect(m.testHistory.history).toBeUndefined()
   })
 })
 

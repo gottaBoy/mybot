@@ -2,6 +2,31 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-12-02：实际编码测试过程可见性
+
+从3c2a4d2补ADR-0046的已有研发证据可观测性：Run直接展示实际baseline/逐轮validator、
+严格Run/Agent/round/profile/argv/test selection/receipt绑定、实际数值/耗时和精确成果入口。
+最近测试可以是running/awaiting/unavailable/timeout/output-limit/unverified，缺回执保留未知，
+重复轮次不相加为唯一测试数，损坏不会变成功空态。旧回调在Run切换或同Run受损刷新后拒绝。
+只消费原RunDetail，API/执行器/数据库不改；无新执行/文件删除/依赖/runtime权限。
+
+前端最终115文件/3306pass、typecheck/build通过；本片无新后端全量声称。
+实际Orca生产round09：6流程/12实际style-mode-locale-size/12PNG，两个隔离Run/三个fixture
+模型响应均为API-only setup，真实fail→fail→pass与新Run继承基线各自执行，原文件保持；
+历史/证据操作0POST，running/missing/corrupt/401读响应变体通过。桌面全列可见，
+手机Astryx原具名滚动区Tab移到证据按钮会自动滚入视野；移动方向键不稳定未认证。
+中间布局/外层焦点/resize等待/Orca焦点保护及窄通过轮次独立保留。最终hash前后相同，
+owned4198和拥有浏览器页关闭。fixture不是付费模型、真机或用户视觉认可。
+
+本机4180 PID3785175/5173 PID1305022保持，新前端模块GET与1440/390只读检查通过，
+原列原行再比一致：1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event，
+原Workflow保持，编码/验收表空；无正式模型/测试/Run或Decision。主旧Run为research，
+不插入示例或解除历史unknown来伪装新表。C05/C07整体和19包/历史台账口径不变。
+初始app245.73/76.11gzip、CSS39.89/7.50、lazyRun45.28/15.24kB，旧chunk warning保留。
+见[合同](decisions/ADR-0046-coding-test-history-projection.md)、
+[交付](CORE_TEST_HISTORY_PLAN_2026-12-02.md)及
+[最终证据](../frontend/evidence/coding-test-history-2026-12-02/round-09/README.md)。
+
 ## 2026-12-02：C05显式隔离新增文件首片
 
 ADR-0045从`44db251`交付显式new_files/原路径缺席核对、隔离副本创建、真实三profile测试、

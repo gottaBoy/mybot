@@ -3,7 +3,7 @@
 更新：2026-12-02，America/Los_Angeles。原审计基线`3027da7`；C01实施起点`63cd7ad`。
 本页区分已交付包与剩余范围，不因列入清单自动授予新能力。
 产品优先级以[当前目标](PRODUCT_GOALS_CURRENT.md)为准；最新实现合同为
-[ADR-0045](decisions/ADR-0045-explicit-isolated-new-files.md)。
+[ADR-0046](decisions/ADR-0046-coding-test-history-projection.md)。
 
 ## 数量与口径
 
@@ -51,6 +51,7 @@ ID、状态、标题、顺序全部一致。但后来的 ADR-0021–0039 已交�
 | 双Worker独立提问/续答、跨Run双报告依赖审查 | ADR-0043；[交付与启用](CORE_QUESTION_DISPATCH_PLAN_2026-11-30.md) | 最多2初始+2回答，分别授权；没有共享兄弟输入、自动汇总、Task自动验收或长期会话 |
 | source-bound Task人工接受/返工首片 | ADR-0044；[交付与启用](CORE_TASK_ACCEPTANCE_PLAN_2026-12-01.md) | revision/history/stale和真实coding test约束已实现；旧plan gate不变，C04整体仍部分 |
 | 显式隔离新增模块、new-file Diff与schema2普通接续 | ADR-0045；[交付与启用](CORE_NEW_FILES_PLAN_2026-12-02.md) | 只创建声明的缺席路径；不安装依赖/删除/rename/worktree，新增路径不走旧基线解决 |
+| 实际编码基线/逐轮测试历史与精确成果入口 | ADR-0046；[交付记录](CORE_TEST_HISTORY_PLAN_2026-12-02.md) | 只读现有validator/receipt；不是新执行权限、跨Run聚合、费用对账或完整C07 |
 
 上述证据主要使用本地受控模型响应。协议、HTTP、数据库、Worker、实际测试等可为真实，
 不等于真实付费模型能够稳定完成项目。代码交付、本机加载、真实环境认证分别计。
@@ -69,7 +70,7 @@ Node.js `node:test` 已交付，**不等于**原 092 的 Linux Rust 执行 Node 
 | C04 任务验收与交付状态 | 核心 P1 / 部分 | ADR-0044 source-bound人工accept/rework/history/stale、实际coding测试证据与列表/Task可见首片已验收启用；更广Task lifecycle/依赖criterion仍需评审，不绕旧准入 | 030/034/035/036/037/039/088 |
 | C05 真实项目隔离研发 | 核心 P1 / 部分 | ADR-0045新增显式隔离文件创建、真实三profile测试与schema2检查点普通继续并启用；项目依赖/构建环境、删除/rename及受控worktree仍分别定义权限 | 081/082/083/086/087/089 |
 | C06 数据与执行恢复 | 核心 P1 | 已有 additive schema、备份演练、重启 unknown 门禁；补正式迁移版本、跨中断点故障注入与恢复规程 | 025/090/112/114 |
-| C07 运行观测与费用解释 | 核心 P2 | 已有逐 Call 用量/延迟与 Pi 工具事件；补按 Agent/Model/Harness 聚合、阶段耗时下钻、跨 Adapter 脱敏和账单对账 | 047/048/049/052/053/055/111/118/119 |
+| C07 运行观测与费用解释 | 核心 P2 / 部分 | 已有逐Call用量/延迟、Pi工具事件和ADR-0046编码逐轮实际测试投影/证据入口；按Agent/Model/Harness聚合、跨Adapter脱敏和账单对账仍待 | 047/048/049/052/053/055/111/118/119 |
 | C08 增量读取与规模性能 | 核心 P2 | 多个查询已服务端分页；补 Bootstrap 剩余全量消费者、统一有界增量事件、背压与端到端负载证据 | 059/060/104/113 |
 | E01 更广多端接续与控制 | 扩展 P2 | 已有单 Task 配对/历史/一次委托；补更广未决请求、显式草稿同步、Presence、控制租约及双端冲突 | 056/057/058/061/062/063/065 |
 | E02 外部 Bot/会话适配 | 扩展 P3 | 已有连接配置、缓存与离线合同；补最小读取宿主、原生分页/事件/撤销及隐式调用计量门槛 | 006/008/009/010/011/012/013/014/015/016/017/018 |

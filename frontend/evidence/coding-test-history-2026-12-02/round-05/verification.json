@@ -1,0 +1,401 @@
+{
+  "status": "failed",
+  "checks": [
+    "Real confined baseline failure, repair failure and pass appear as separate attempts",
+    "Keyboard and pointer evidence actions open the exact prefetched test body with zero POSTs"
+  ],
+  "geometry": [
+    {
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "right": 1389,
+      "style": "neutral",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "right": 372,
+      "style": "neutral",
+      "tableScrollWidth": 908,
+      "tableWidth": 354,
+      "viewport": 390
+    },
+    {
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "right": 1389,
+      "style": "neutral",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "right": 372,
+      "style": "neutral",
+      "tableScrollWidth": 908,
+      "tableWidth": 354,
+      "viewport": 390
+    },
+    {
+      "color": "rgb(23, 43, 77)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "right": 1389,
+      "style": "zira",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    }
+  ],
+  "screenshots": [
+    "history-neutral-light-1440.png",
+    "history-neutral-light-390.png",
+    "history-neutral-dark-1440.png",
+    "history-neutral-dark-390.png",
+    "history-zira-light-1440.png"
+  ],
+  "errors": [
+    "Error: Timed out: Keyboard table scrolling\n    at wait (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:52:9)\n    at async file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:182:7"
+  ],
+  "hashesBefore": {
+    "source": "f6e5ac6204188fe32293d0ebb0511d5ab48e0924adc650279f440eef40a85e15",
+    "build": "e489804f3890d514a8f387fb9e5bc3e4ca13cf6641c93d5c833b85f3fb1e4d26",
+    "index": "7f2e208b1a1ad8a4fff8f3efef4ab0178bc8509d37c7b1cfcfd6c5485b417e4f",
+    "verifier": "6a23c19d3fef8405eb5ddd2687911db463fb630e7a345da8ad2ab15b4c0feb53"
+  },
+  "actualTests": [
+    {
+      "round": 0,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 1,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "tests_run": 2,
+      "exit_code": 0
+    }
+  ],
+  "lastSnapshot": {
+    "origin": "http://127.0.0.1:4198/#run/3ae300c6b8dc4e79837b2a89f435462b",
+    "refs": {
+      "e3036": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3037": {
+        "name": "跳到主要内容",
+        "role": "link"
+      },
+      "e3038": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3039": {
+        "name": "Switch to English",
+        "role": "button"
+      },
+      "e3040": {
+        "name": "切换深色",
+        "role": "button"
+      },
+      "e3042": {
+        "name": "退出登录",
+        "role": "button"
+      },
+      "e3043": {
+        "name": "Owned test history fixture",
+        "role": "link"
+      },
+      "e3044": {
+        "name": "Validate the addition module",
+        "role": "heading"
+      },
+      "e3045": {
+        "name": "刷新运行",
+        "role": "button"
+      },
+      "e3046": {
+        "name": "实际测试过程",
+        "role": "region"
+      },
+      "e3047": {
+        "name": "Agent 工作阶段",
+        "role": "region"
+      },
+      "e3048": {
+        "name": "打开导航",
+        "role": "button"
+      },
+      "e3049": {
+        "name": "快速查找",
+        "role": "button"
+      },
+      "e3050": {
+        "name": "还有 2 个",
+        "role": "button"
+      },
+      "e3051": {
+        "name": "实际测试过程",
+        "role": "heading"
+      },
+      "e3052": {
+        "name": "工作记录",
+        "role": "button"
+      },
+      "e3053": {
+        "name": "工作图",
+        "role": "button"
+      },
+      "e3054": {
+        "name": "对话",
+        "role": "button"
+      },
+      "e3055": {
+        "name": "成果 8",
+        "role": "button"
+      },
+      "e3056": {
+        "name": "调用 2",
+        "role": "button"
+      },
+      "e3057": {
+        "name": "审计",
+        "role": "button"
+      },
+      "e3063": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3064": {
+        "name": "Python tests · 0",
+        "role": "heading"
+      },
+      "e3065": {
+        "name": "代码实现 · 1",
+        "role": "heading"
+      },
+      "e3066": {
+        "name": "Python tests · 1",
+        "role": "heading"
+      },
+      "e3067": {
+        "name": "代码实现 · 2",
+        "role": "heading"
+      },
+      "e3068": {
+        "name": "Python tests · 2",
+        "role": "heading"
+      },
+      "e3071": {
+        "name": "原始基线",
+        "role": "cell"
+      },
+      "e3072": {
+        "name": "未通过",
+        "role": "cell"
+      },
+      "e3073": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3074": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3075": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3076": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3077": {
+        "name": "41 ms",
+        "role": "cell"
+      },
+      "e3078": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3079": {
+        "name": "查看测试证据：原始基线",
+        "role": "cell"
+      },
+      "e3080": {
+        "name": "修复后测试 · 1",
+        "role": "cell"
+      },
+      "e3081": {
+        "name": "未通过",
+        "role": "cell"
+      },
+      "e3082": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3083": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3084": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3085": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3086": {
+        "name": "33 ms",
+        "role": "cell"
+      },
+      "e3087": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3088": {
+        "name": "查看测试证据：修复后测试 · 1",
+        "role": "cell"
+      },
+      "e3089": {
+        "name": "修复后测试 · 2",
+        "role": "cell"
+      },
+      "e3090": {
+        "name": "通过",
+        "role": "cell"
+      },
+      "e3091": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3092": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3093": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3094": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3095": {
+        "name": "30 ms",
+        "role": "cell"
+      },
+      "e3096": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3097": {
+        "name": "查看测试证据：修复后测试 · 2",
+        "role": "cell"
+      },
+      "e3098": {
+        "name": "轮次",
+        "role": "columnheader"
+      },
+      "e3099": {
+        "name": "结果",
+        "role": "columnheader"
+      },
+      "e3100": {
+        "name": "测试数",
+        "role": "columnheader"
+      },
+      "e3101": {
+        "name": "失败",
+        "role": "columnheader"
+      },
+      "e3102": {
+        "name": "错误",
+        "role": "columnheader"
+      },
+      "e3103": {
+        "name": "跳过",
+        "role": "columnheader"
+      },
+      "e3104": {
+        "name": "耗时",
+        "role": "columnheader"
+      },
+      "e3105": {
+        "name": "退出码",
+        "role": "columnheader"
+      },
+      "e3106": {
+        "name": "证据",
+        "role": "columnheader"
+      },
+      "e3107": {
+        "name": "查看测试证据：原始基线",
+        "role": "button"
+      },
+      "e3108": {
+        "name": "查看测试证据：修复后测试 · 1",
+        "role": "button"
+      },
+      "e3109": {
+        "name": "查看测试证据：修复后测试 · 2",
+        "role": "button"
+      },
+      "e3110": {
+        "name": "逐轮测试结果",
+        "role": "group"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- generic [ref=e3036] clickable [onclick]\n  - link \"跳到主要内容\" [ref=e3037]\n  - banner\n    - generic [ref=e3038] clickable [onclick]\n      - button \"打开导航\" [ref=e3048]\n      - strong\n        - StaticText \"运行工作区\"\n    - button \"快速查找\" [ref=e3049]\n    - button \"Switch to English\" [ref=e3039]\n    - button \"切换深色\" [ref=e3040]\n    - button \"退出登录\" [ref=e3042]\n  - main\n    - link \"Owned test history fixture\" [ref=e3043]\n    - heading \"Validate the addition module\" [level=1, ref=e3044]\n    - paragraph\n      - StaticText \"Create helpers/addition.py for signed addition.\"\n    - button \"刷新运行\" [ref=e3045]\n    - group\n      - DisclosureTriangle \"isolated-coding v1 · 隔离测试\" [expanded=false]\n        - code\n          - StaticText \"isolated-coding v1\"\n        - StaticText \" · 隔离测试\"\n    - StaticText \"隔离实现与测试\"\n    - StaticText \"执行\"\n    - StaticText \"已完成\"\n    - StaticText \"最近测试\"\n    - StaticText \"通过\"\n    - StaticText \"Python unittest\"\n    - StaticText \"新增路径\"\n    - StaticText \": \"\n    - StaticText \"helpers/addition.py\"\n    - StaticText \"人工审查\"\n    - StaticText \"待审查\"\n    - group \"当前运行 Agent\"\n      - image \"Python tests · 2，已完成\"\n        - image \"已完成\"\n      - image \"代码实现 · 2，已完成\"\n        - image \"已完成\"\n      - image \"Python tests · 1，执行失败\"\n        - image \"执行失败\"\n      - button \"还有 2 个\" [ref=e3050]\n        - StaticText \"+2\"\n      - StaticText \"使用箭头键在头像之间移动\"\n    - code\n      - StaticText \"RUN 3ae300c6\"\n    - region \"实际测试过程\" [ref=e3046]\n      - heading \"实际测试过程\" [level=3, ref=e3051]\n      - group \"逐轮测试结果\" [ref=e3110] focusable [tabindex]\n        - generic [ref=e3063] clickable [onclick]\n          - table \"逐轮测试结果\"\n            - rowgroup\n              - row\n                - columnheader \"轮次\" [ref=e3098]\n                - columnheader \"结果\" [ref=e3099]\n                - columnheader \"测试数\" [ref=e3100]\n                - columnheader \"失败\" [ref=e3101]\n                - columnheader \"错误\" [ref=e3102]\n                - columnheader \"跳过\" [ref=e3103]\n                - columnheader \"耗时\" [ref=e3104]\n                - columnheader \"退出码\" [ref=e3105]\n                - columnheader \"证据\" [ref=e3106]\n            - row\n              - cell \"原始基线\" [ref=e3071]\n              - cell \"未通过\" [ref=e3072]\n                - StaticText \"未通过\"\n              - cell \"2\" [ref=e3073]\n              - cell \"0\" [ref=e3074]\n              - cell \"2\" [ref=e3075]\n              - cell \"0\" [ref=e3076]\n              - cell \"41 ms\" [ref=e3077]\n              - cell \"1\" [ref=e3078]\n              - cell \"查看测试证据：原始基线\" [ref=e3079]\n                - button \"查看测试证据：原始基线\" [ref=e3107]\n            - row\n              - cell \"修复后测试 · 1\" [ref=e3080]\n              - cell \"未通过\" [ref=e3081]\n                - StaticText \"未通过\"\n              - cell \"2\" [ref=e3082]\n              - cell \"2\" [ref=e3083]\n              - cell \"0\" [ref=e3084]\n              - cell \"0\" [ref=e3085]\n              - cell \"33 ms\" [ref=e3086]\n              - cell \"1\" [ref=e3087]\n              - cell \"查看测试证据：修复后测试 · 1\" [ref=e3088]\n                - button \"查看测试证据：修复后测试 · 1\" [ref=e3108]\n            - row\n              - cell \"修复后测试 · 2\" [ref=e3089]\n              - cell \"通过\" [ref=e3090]\n                - StaticText \"通过\"\n              - cell \"2\" [ref=e3091]\n              - cell \"0\" [ref=e3092]\n              - cell \"0\" [ref=e3093]\n              - cell \"0\" [ref=e3094]\n              - cell \"30 ms\" [ref=e3095]\n              - cell \"0\" [ref=e3096]\n              - cell \"查看测试证据：修复后测试 · 2\" [ref=e3097]\n                - button \"查看测试证据：修复后测试 · 2\" [ref=e3109]\n    - region \"Agent 工作阶段\" [ref=e3047]\n      - generic\n        - StaticText \"01\"\n        - strong\n          - StaticText \"基线测试\"\n        - StaticText \"执行失败\"\n        - generic\n          - StaticText \"1 Agent · 0 调用 · 1 成果\"\n      - generic\n        - strong\n          - StaticText \"代码实现 · 1\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 1 调用 · 2 成果\"\n      - generic\n        - StaticText \"03\"\n        - strong\n          - StaticText \"测试验证 · 1\"\n        - StaticText \"执行失败\"\n        - generic\n          - StaticText \"1 Agent · 0 调用 · 1 成果\"\n      - generic\n        - strong\n          - StaticText \"代码实现 · 2\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 1 调用 · 3 成果\"\n      - generic\n        - strong\n          - StaticText \"测试验证 · 2\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 0 调用 · 1 成果\"\n    - group \"运行视图\"\n      - button \"工作记录\" [ref=e3052]\n        - StaticText \"工作记录\"\n      - button \"工作图\" [ref=e3053]\n        - StaticText \"工作图\"\n      - button \"对话\" [ref=e3054]\n        - StaticText \"对话\"\n      - button \"成果 8\" [ref=e3055]\n        - StaticText \"成果 8\"\n      - button \"调用 2\" [ref=e3056]\n        - StaticText \"调用 2\"\n      - button \"审计\" [ref=e3057]\n        - StaticText \"审计\"\n    - generic\n      - group\n        - DisclosureTriangle \"已确认的上下文边界\" [expanded=false]\n          - StaticText \"已确认的上下文边界\"\n      - article\n        - strong\n          - StaticText \"本地测试\"\n        - StaticText \"执行失败\"\n        - heading \"Python tests · 0\" [level=2, ref=e3064]\n        - paragraph\n          - StaticText \"Run the immutable selected tests in the confined copy\"\n      - article\n        - strong\n          - StaticText \"实现 Agent\"\n        - StaticText \"已完成\"\n        - heading \"代码实现 · 1\" [level=2, ref=e3065]\n        - paragraph\n          - StaticText \"Create helpers/addition.py for signed addition.\"\n        - group\n          - DisclosureTriangle \"查看输出\" [expanded=false]\n            - StaticText \"查看输出\"\n      - article\n        - strong\n          - StaticText \"本地测试\"\n        - StaticText \"执行失败\"\n        - heading \"Python tests · 1\" [level=2, ref=e3066]\n        - paragraph\n          - StaticText \"Run the immutable selected tests in the confined copy\"\n      - article\n        - strong\n          - StaticText \"实现 Agent\"\n        - StaticText \"已完成\"\n        - heading \"代码实现 · 2\" [level=2, ref=e3067]\n        - paragraph\n          - StaticText \"Create helpers/addition.py for signed addition.\"\n        - group\n          - DisclosureTriangle \"查看输出\" [expanded=false]\n            - StaticText \"查看输出\"\n      - article\n        - strong\n          - StaticText \"本地测试\"\n        - StaticText \"已完成\"\n        - heading \"Python tests · 2\" [level=2, ref=e3068]\n        - paragraph\n          - StaticText \"Run the immutable selected tests in the confined copy\"",
+    "browserPageId": "fd5d91fa-cba0-4399-a298-4e9204706b04",
+    "url": "http://127.0.0.1:4198/#run/3ae300c6b8dc4e79837b2a89f435462b",
+    "title": "运行工作区 · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "f6e5ac6204188fe32293d0ebb0511d5ab48e0924adc650279f440eef40a85e15",
+    "build": "e489804f3890d514a8f387fb9e5bc3e4ca13cf6641c93d5c833b85f3fb1e4d26",
+    "index": "7f2e208b1a1ad8a4fff8f3efef4ab0178bc8509d37c7b1cfcfd6c5485b417e4f",
+    "verifier": "6a23c19d3fef8405eb5ddd2687911db463fb630e7a345da8ad2ab15b4c0feb53"
+  },
+  "hashesMatch": true
+}

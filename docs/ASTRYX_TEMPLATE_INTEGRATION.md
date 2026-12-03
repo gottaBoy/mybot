@@ -3,6 +3,12 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-12-02编码过程可见性沿同一Run树新增实际测试历史，复用AppDataTable/AppBadge/AppButton，
+精确列出真实validator/round/receipt和成果入口，不创建执行/数据写入/新主题分支。
+安装的Astryx Table自带具名可聚焦滚动容器，手机Tab移入右侧证据按钮会自动滚动；
+去掉外层重复焦点，未复制/修改vendor实现或依赖脆弱样式选择器。
+最终前端115文件/3306与build通过；生产浏览器证据见ADR-0046和本批交付记录。
+
 2026-12-02 C05沿原form-wizard/work-item-detail研发Dialog增加显式新增路径、多行本地草稿、
 冻结缺席路径和capability撤回门禁，Run/Artifact沿同一树呈现新增范围与schema2检查点。
 复用AppTextArea/原Dialog/Checkbox/Select/导航保护，无新vendor primitive或主题分支。

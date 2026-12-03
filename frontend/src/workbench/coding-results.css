@@ -27,3 +27,13 @@
   gap: 6px;
   min-width: 0;
 }
+.wb-coding-history {
+  min-width: 0;
+  margin-block: 16px;
+  padding-block: 12px;
+  border-block: 1px solid var(--wb-border);
+}
+.wb-coding-history h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}

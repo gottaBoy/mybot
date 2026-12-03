@@ -1,0 +1,276 @@
+{
+  "status": "passed",
+  "checks": [
+    "Real confined baseline failure, repair failure and pass appear as separate attempts",
+    "Keyboard and pointer evidence actions open the exact prefetched test body with zero POSTs",
+    "Three actual styles, two modes and Chinese mobile keep the wide table inside its own scroll area",
+    "A separate continuation shows its newly executed inherited baseline rather than old Run tests",
+    "Synthetic read responses distinguish in-flight, missing and malformed evidence without writes",
+    "Authentication failure clears the private test projection and read checks issue zero POSTs"
+  ],
+  "geometry": [
+    {
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "right": 1389,
+      "style": "neutral",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "right": 372,
+      "style": "neutral",
+      "tableScrollWidth": 972,
+      "tableWidth": 354,
+      "viewport": 390,
+      "keyboard": {
+        "inside": true,
+        "name": "查看测试证据：原始基线",
+        "scrollLeft": 618,
+        "visible": true
+      }
+    },
+    {
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "right": 1389,
+      "style": "neutral",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "right": 372,
+      "style": "neutral",
+      "tableScrollWidth": 972,
+      "tableWidth": 354,
+      "viewport": 390,
+      "keyboard": {
+        "inside": true,
+        "name": "查看测试证据：原始基线",
+        "scrollLeft": 618,
+        "visible": true
+      }
+    },
+    {
+      "color": "rgb(23, 43, 77)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "right": 1389,
+      "style": "zira",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(23, 43, 77)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "right": 372,
+      "style": "zira",
+      "tableScrollWidth": 972,
+      "tableWidth": 354,
+      "viewport": 390,
+      "keyboard": {
+        "inside": true,
+        "name": "查看测试证据：原始基线",
+        "scrollLeft": 618,
+        "visible": true
+      }
+    },
+    {
+      "color": "rgb(230, 233, 239)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "right": 1389,
+      "style": "zira",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(230, 233, 239)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "right": 372,
+      "style": "zira",
+      "tableScrollWidth": 972,
+      "tableWidth": 354,
+      "viewport": 390,
+      "keyboard": {
+        "inside": true,
+        "name": "查看测试证据：原始基线",
+        "scrollLeft": 618,
+        "visible": true
+      }
+    },
+    {
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "right": 1389,
+      "style": "gothic",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "right": 372,
+      "style": "gothic",
+      "tableScrollWidth": 972,
+      "tableWidth": 354,
+      "viewport": 390,
+      "keyboard": {
+        "inside": true,
+        "name": "查看测试证据：原始基线",
+        "scrollLeft": 618,
+        "visible": true
+      }
+    },
+    {
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "right": 1389,
+      "style": "gothic",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    },
+    {
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 390,
+      "evidenceButtons": 3,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "right": 372,
+      "style": "gothic",
+      "tableScrollWidth": 972,
+      "tableWidth": 354,
+      "viewport": 390,
+      "keyboard": {
+        "inside": true,
+        "name": "查看测试证据：原始基线",
+        "scrollLeft": 618,
+        "visible": true
+      }
+    }
+  ],
+  "screenshots": [
+    "history-neutral-light-1440.png",
+    "history-neutral-light-390.png",
+    "history-neutral-dark-1440.png",
+    "history-neutral-dark-390.png",
+    "history-zira-light-1440.png",
+    "history-zira-light-390.png",
+    "history-zira-dark-1440.png",
+    "history-zira-dark-390.png",
+    "history-gothic-light-1440.png",
+    "history-gothic-light-390.png",
+    "history-gothic-dark-1440.png",
+    "history-gothic-dark-390.png"
+  ],
+  "errors": [],
+  "hashesBefore": {
+    "source": "87167ee104cc0bedb03d1d03d45cb732cd6afb8ea7edb6a77e2b6c300c8bbbae",
+    "build": "309b877af511734fbc65b5217b1dfc08f5b0660ccefbac6eaa2caaa59e6fd4fc",
+    "index": "76268f65e18ba174eb9455bacc0e1f0904253ebfb76e0a6d4babc02ca769a141",
+    "verifier": "cfa37338a53dc12695fe01ae2e3c0f18e6f2bd2993212f3867ebb63b5b861d17"
+  },
+  "actualTests": [
+    {
+      "round": 0,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 1,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "tests_run": 2,
+      "exit_code": 0
+    }
+  ],
+  "runIds": [
+    "e653a5848f7c46a9921bb8712074e1a4",
+    "e3ac46998bf94f9c921b5e6877cbd078"
+  ],
+  "facts": {
+    "calls": 3,
+    "original_tests_unchanged": true,
+    "new_path_absent": true,
+    "build_hash": "76268f65e18ba174eb9455bacc0e1f0904253ebfb76e0a6d4babc02ca769a141"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "87167ee104cc0bedb03d1d03d45cb732cd6afb8ea7edb6a77e2b6c300c8bbbae",
+    "build": "309b877af511734fbc65b5217b1dfc08f5b0660ccefbac6eaa2caaa59e6fd4fc",
+    "index": "76268f65e18ba174eb9455bacc0e1f0904253ebfb76e0a6d4babc02ca769a141",
+    "verifier": "cfa37338a53dc12695fe01ae2e3c0f18e6f2bd2993212f3867ebb63b5b861d17"
+  },
+  "hashesMatch": true
+}

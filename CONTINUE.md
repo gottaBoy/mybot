@@ -1,5 +1,21 @@
 # 下次从这里继续
 
+最新交付：2026-12-02用户“继续”，从已push干净`3c2a4d2`补已有编码测试过程可见性。
+[ADR-0046](docs/decisions/ADR-0046-coding-test-history-projection.md)限定为已有RunDetail
+的只读基线/逐轮实际测试投影、诊断和精确成果入口。无新执行/文件操作/依赖权限；
+文件删除和新runtime仍是未授权提案，不能靠ADR/checkbox批准。实现/fixture验收完成，
+前端115文件/3306pass、typecheck/build通过，旧chunk warning保持，无后端源码/迁移改变。
+最终[round09](frontend/evidence/coding-test-history-2026-12-02/round-09/README.md)
+6流程/12theme-geometry/12PNG：实际baseline失败→修复失败→通过、新Run继承基线重新执行；
+两个Run/三个fixture响应为API-only setup，历史/证据查看0POST、running/missing/corrupt/401
+变体通过。desktop全列可见，mobile原Astryx滚动区Tab到证据按钮自动入视野；
+方向键移动模拟不稳定未认证，早失败/窄通过轮次独立保留，不拼图/计数。
+source/build/verifier前后hash相同，owned4198退出、两浏览器拥有页关闭。
+主4180 PID3785175/5173 PID1305022保持，新模块GET和1440/390只读通过；
+主原列原行不变1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event与原Workflow，
+编码/验收表空，无正式模型/测试/Run/Decision。真实6旧Run是research，没有为新表插入示例，
+不改Task unknown门禁或19包计数；详见[交付](docs/CORE_TEST_HISTORY_PLAN_2026-12-02.md)。
+
 最新交付：2026-12-02用户“继续”，从已push干净`44db251`完成C05显式新增文件首片。
 [ADR-0045](docs/decisions/ADR-0045-explicit-isolated-new-files.md)与
 [计划](docs/CORE_NEW_FILES_PLAN_2026-12-02.md)冻结显式new_files/原路径缺席、隔离创建、

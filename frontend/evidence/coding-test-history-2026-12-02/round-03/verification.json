@@ -1,0 +1,350 @@
+{
+  "status": "failed",
+  "checks": [
+    "Real confined baseline failure, repair failure and pass appear as separate attempts",
+    "Keyboard and pointer evidence actions open the exact prefetched test body with zero POSTs"
+  ],
+  "geometry": [
+    {
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 1425,
+      "evidenceButtons": 3,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "right": 1389,
+      "style": "neutral",
+      "tableScrollWidth": 1145,
+      "tableWidth": 1145,
+      "viewport": 1440
+    }
+  ],
+  "screenshots": [
+    "history-neutral-light-1440.png"
+  ],
+  "errors": [
+    "Error: Command failed: /home/my/.config/orca/linux-orca-cli-shim/orca eval --page fd5d91fa-cba0-4399-a298-4e9204706b04 --expression document.querySelector('[data-testid=\"coding-test-history\"] [role=\"group\"][tabindex=\"0\"]').focus();true --json\n    at genericNodeError (node:internal/errors:986:15)\n    at wrappedFn (node:internal/errors:540:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at execFileSync (node:child_process:978:15)\n    at command (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:32:28)\n    at evaluate (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:39:17)\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:173:7"
+  ],
+  "hashesBefore": {
+    "source": "f6e5ac6204188fe32293d0ebb0511d5ab48e0924adc650279f440eef40a85e15",
+    "build": "e489804f3890d514a8f387fb9e5bc3e4ca13cf6641c93d5c833b85f3fb1e4d26",
+    "index": "7f2e208b1a1ad8a4fff8f3efef4ab0178bc8509d37c7b1cfcfd6c5485b417e4f",
+    "verifier": "3cac1af83ef64c39ba3ce5110686a9bb782ad0764aee2372827c2f5c1fe7bc89"
+  },
+  "actualTests": [
+    {
+      "round": 0,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 1,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "tests_run": 2,
+      "exit_code": 0
+    }
+  ],
+  "lastSnapshot": {
+    "origin": "http://127.0.0.1:4198/#run/d27af6aa516040c7bc8605c2e0d4c693",
+    "refs": {
+      "e1923": {
+        "name": "",
+        "role": "generic"
+      },
+      "e1924": {
+        "name": "跳到主要内容",
+        "role": "link"
+      },
+      "e1925": {
+        "name": "",
+        "role": "generic"
+      },
+      "e1926": {
+        "name": "Switch to English",
+        "role": "button"
+      },
+      "e1927": {
+        "name": "切换深色",
+        "role": "button"
+      },
+      "e1929": {
+        "name": "退出登录",
+        "role": "button"
+      },
+      "e1930": {
+        "name": "Owned test history fixture",
+        "role": "link"
+      },
+      "e1931": {
+        "name": "Validate the addition module",
+        "role": "heading"
+      },
+      "e1932": {
+        "name": "刷新运行",
+        "role": "button"
+      },
+      "e1933": {
+        "name": "实际测试过程",
+        "role": "region"
+      },
+      "e1934": {
+        "name": "Agent 工作阶段",
+        "role": "region"
+      },
+      "e1935": {
+        "name": "打开导航",
+        "role": "button"
+      },
+      "e1936": {
+        "name": "快速查找",
+        "role": "button"
+      },
+      "e1937": {
+        "name": "还有 2 个",
+        "role": "button"
+      },
+      "e1938": {
+        "name": "实际测试过程",
+        "role": "heading"
+      },
+      "e1939": {
+        "name": "工作记录",
+        "role": "button"
+      },
+      "e1940": {
+        "name": "工作图",
+        "role": "button"
+      },
+      "e1941": {
+        "name": "对话",
+        "role": "button"
+      },
+      "e1942": {
+        "name": "成果 8",
+        "role": "button"
+      },
+      "e1943": {
+        "name": "调用 2",
+        "role": "button"
+      },
+      "e1944": {
+        "name": "审计",
+        "role": "button"
+      },
+      "e1950": {
+        "name": "",
+        "role": "generic"
+      },
+      "e1951": {
+        "name": "Python tests · 0",
+        "role": "heading"
+      },
+      "e1952": {
+        "name": "代码实现 · 1",
+        "role": "heading"
+      },
+      "e1953": {
+        "name": "Python tests · 1",
+        "role": "heading"
+      },
+      "e1954": {
+        "name": "代码实现 · 2",
+        "role": "heading"
+      },
+      "e1955": {
+        "name": "Python tests · 2",
+        "role": "heading"
+      },
+      "e1958": {
+        "name": "原始基线",
+        "role": "cell"
+      },
+      "e1959": {
+        "name": "未通过",
+        "role": "cell"
+      },
+      "e1960": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e1961": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1962": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e1963": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1964": {
+        "name": "31 ms",
+        "role": "cell"
+      },
+      "e1965": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e1966": {
+        "name": "查看测试证据：原始基线",
+        "role": "cell"
+      },
+      "e1967": {
+        "name": "修复后测试 · 1",
+        "role": "cell"
+      },
+      "e1968": {
+        "name": "未通过",
+        "role": "cell"
+      },
+      "e1969": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e1970": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e1971": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1972": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1973": {
+        "name": "30 ms",
+        "role": "cell"
+      },
+      "e1974": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e1975": {
+        "name": "查看测试证据：修复后测试 · 1",
+        "role": "cell"
+      },
+      "e1976": {
+        "name": "修复后测试 · 2",
+        "role": "cell"
+      },
+      "e1977": {
+        "name": "通过",
+        "role": "cell"
+      },
+      "e1978": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e1979": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1980": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1981": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1982": {
+        "name": "43 ms",
+        "role": "cell"
+      },
+      "e1983": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e1984": {
+        "name": "查看测试证据：修复后测试 · 2",
+        "role": "cell"
+      },
+      "e1985": {
+        "name": "轮次",
+        "role": "columnheader"
+      },
+      "e1986": {
+        "name": "结果",
+        "role": "columnheader"
+      },
+      "e1987": {
+        "name": "测试数",
+        "role": "columnheader"
+      },
+      "e1988": {
+        "name": "失败",
+        "role": "columnheader"
+      },
+      "e1989": {
+        "name": "错误",
+        "role": "columnheader"
+      },
+      "e1990": {
+        "name": "跳过",
+        "role": "columnheader"
+      },
+      "e1991": {
+        "name": "耗时",
+        "role": "columnheader"
+      },
+      "e1992": {
+        "name": "退出码",
+        "role": "columnheader"
+      },
+      "e1993": {
+        "name": "证据",
+        "role": "columnheader"
+      },
+      "e1994": {
+        "name": "查看测试证据：原始基线",
+        "role": "button"
+      },
+      "e1995": {
+        "name": "查看测试证据：修复后测试 · 1",
+        "role": "button"
+      },
+      "e1996": {
+        "name": "查看测试证据：修复后测试 · 2",
+        "role": "button"
+      },
+      "e1997": {
+        "name": "逐轮测试结果",
+        "role": "group"
+      }
+    },
+    "removedRefs": [
+      "@e1928",
+      "@e1945",
+      "@e1946",
+      "@e1947",
+      "@e1948",
+      "@e1949",
+      "@e1956",
+      "@e1957"
+    ],
+    "snapshot": "- generic [ref=e1923] clickable [onclick]\n  - link \"跳到主要内容\" [ref=e1924]\n  - banner\n    - generic [ref=e1925] clickable [onclick]\n      - button \"打开导航\" [ref=e1935]\n      - strong\n        - StaticText \"运行工作区\"\n    - button \"快速查找\" [ref=e1936]\n    - button \"Switch to English\" [ref=e1926]\n    - button \"切换深色\" [ref=e1927]\n    - button \"退出登录\" [ref=e1929]\n  - main\n    - link \"Owned test history fixture\" [ref=e1930]\n    - heading \"Validate the addition module\" [level=1, ref=e1931]\n    - paragraph\n      - StaticText \"Create helpers/addition.py for signed addition.\"\n    - button \"刷新运行\" [ref=e1932]\n    - group\n      - DisclosureTriangle \"isolated-coding v1 · 隔离测试\" [expanded=false]\n        - code\n          - StaticText \"isolated-coding v1\"\n        - StaticText \" · 隔离测试\"\n    - StaticText \"隔离实现与测试\"\n    - StaticText \"执行\"\n    - StaticText \"已完成\"\n    - StaticText \"最近测试\"\n    - StaticText \"通过\"\n    - StaticText \"Python unittest\"\n    - StaticText \"新增路径\"\n    - StaticText \": \"\n    - StaticText \"helpers/addition.py\"\n    - StaticText \"人工审查\"\n    - StaticText \"待审查\"\n    - group \"当前运行 Agent\"\n      - image \"Python tests · 2，已完成\"\n        - image \"已完成\"\n      - image \"代码实现 · 2，已完成\"\n        - image \"已完成\"\n      - image \"Python tests · 1，执行失败\"\n        - image \"执行失败\"\n      - button \"还有 2 个\" [ref=e1937]\n        - StaticText \"+2\"\n      - StaticText \"使用箭头键在头像之间移动\"\n    - code\n      - StaticText \"RUN d27af6aa\"\n    - region \"实际测试过程\" [ref=e1933]\n      - heading \"实际测试过程\" [level=3, ref=e1938]\n      - group \"逐轮测试结果\" [ref=e1997] focusable [tabindex]\n        - generic [ref=e1950] clickable [onclick]\n          - table \"逐轮测试结果\"\n            - rowgroup\n              - row\n                - columnheader \"轮次\" [ref=e1985]\n                - columnheader \"结果\" [ref=e1986]\n                - columnheader \"测试数\" [ref=e1987]\n                - columnheader \"失败\" [ref=e1988]\n                - columnheader \"错误\" [ref=e1989]\n                - columnheader \"跳过\" [ref=e1990]\n                - columnheader \"耗时\" [ref=e1991]\n                - columnheader \"退出码\" [ref=e1992]\n                - columnheader \"证据\" [ref=e1993]\n            - row\n              - cell \"原始基线\" [ref=e1958]\n              - cell \"未通过\" [ref=e1959]\n                - StaticText \"未通过\"\n              - cell \"2\" [ref=e1960]\n              - cell \"0\" [ref=e1961]\n              - cell \"2\" [ref=e1962]\n              - cell \"0\" [ref=e1963]\n              - cell \"31 ms\" [ref=e1964]\n              - cell \"1\" [ref=e1965]\n              - cell \"查看测试证据：原始基线\" [ref=e1966]\n                - button \"查看测试证据：原始基线\" [ref=e1994]\n            - row\n              - cell \"修复后测试 · 1\" [ref=e1967]\n              - cell \"未通过\" [ref=e1968]\n                - StaticText \"未通过\"\n              - cell \"2\" [ref=e1969]\n              - cell \"2\" [ref=e1970]\n              - cell \"0\" [ref=e1971]\n              - cell \"0\" [ref=e1972]\n              - cell \"30 ms\" [ref=e1973]\n              - cell \"1\" [ref=e1974]\n              - cell \"查看测试证据：修复后测试 · 1\" [ref=e1975]\n                - button \"查看测试证据：修复后测试 · 1\" [ref=e1995]\n            - row\n              - cell \"修复后测试 · 2\" [ref=e1976]\n              - cell \"通过\" [ref=e1977]\n                - StaticText \"通过\"\n              - cell \"2\" [ref=e1978]\n              - cell \"0\" [ref=e1979]\n              - cell \"0\" [ref=e1980]\n              - cell \"0\" [ref=e1981]\n              - cell \"43 ms\" [ref=e1982]\n              - cell \"0\" [ref=e1983]\n              - cell \"查看测试证据：修复后测试 · 2\" [ref=e1984]\n                - button \"查看测试证据：修复后测试 · 2\" [ref=e1996]\n    - region \"Agent 工作阶段\" [ref=e1934]\n      - generic\n        - StaticText \"01\"\n        - strong\n          - StaticText \"基线测试\"\n        - StaticText \"执行失败\"\n        - generic\n          - StaticText \"1 Agent · 0 调用 · 1 成果\"\n      - generic\n        - strong\n          - StaticText \"代码实现 · 1\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 1 调用 · 2 成果\"\n      - generic\n        - StaticText \"03\"\n        - strong\n          - StaticText \"测试验证 · 1\"\n        - StaticText \"执行失败\"\n        - generic\n          - StaticText \"1 Agent · 0 调用 · 1 成果\"\n      - generic\n        - strong\n          - StaticText \"代码实现 · 2\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 1 调用 · 3 成果\"\n      - generic\n        - strong\n          - StaticText \"测试验证 · 2\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 0 调用 · 1 成果\"\n    - group \"运行视图\"\n      - button \"工作记录\" [ref=e1939]\n        - StaticText \"工作记录\"\n      - button \"工作图\" [ref=e1940]\n        - StaticText \"工作图\"\n      - button \"对话\" [ref=e1941]\n        - StaticText \"对话\"\n      - button \"成果 8\" [ref=e1942]\n        - StaticText \"成果 8\"\n      - button \"调用 2\" [ref=e1943]\n        - StaticText \"调用 2\"\n      - button \"审计\" [ref=e1944]\n        - StaticText \"审计\"\n    - generic\n      - group\n        - DisclosureTriangle \"已确认的上下文边界\" [expanded=false]\n          - StaticText \"已确认的上下文边界\"\n      - article\n        - strong\n          - StaticText \"本地测试\"\n        - StaticText \"执行失败\"\n        - heading \"Python tests · 0\" [level=2, ref=e1951]\n        - paragraph\n          - StaticText \"Run the immutable selected tests in the confined copy\"\n      - article\n        - strong\n          - StaticText \"实现 Agent\"\n        - StaticText \"已完成\"\n        - heading \"代码实现 · 1\" [level=2, ref=e1952]\n        - paragraph\n          - StaticText \"Create helpers/addition.py for signed addition.\"\n        - group\n          - DisclosureTriangle \"查看输出\" [expanded=false]\n            - StaticText \"查看输出\"\n      - article\n        - strong\n          - StaticText \"本地测试\"\n        - StaticText \"执行失败\"\n        - heading \"Python tests · 1\" [level=2, ref=e1953]\n        - paragraph\n          - StaticText \"Run the immutable selected tests in the confined copy\"\n      - article\n        - strong\n          - StaticText \"实现 Agent\"\n        - StaticText \"已完成\"\n        - heading \"代码实现 · 2\" [level=2, ref=e1954]\n        - paragraph\n          - StaticText \"Create helpers/addition.py for signed addition.\"\n        - group\n          - DisclosureTriangle \"查看输出\" [expanded=false]\n            - StaticText \"查看输出\"\n      - article\n        - strong\n          - StaticText \"本地测试\"\n        - StaticText \"已完成\"\n        - heading \"Python tests · 2\" [level=2, ref=e1955]\n        - paragraph\n          - StaticText \"Run the immutable selected tests in the confined copy\"",
+    "browserPageId": "fd5d91fa-cba0-4399-a298-4e9204706b04",
+    "url": "http://127.0.0.1:4198/#run/d27af6aa516040c7bc8605c2e0d4c693",
+    "title": "运行工作区 · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "f6e5ac6204188fe32293d0ebb0511d5ab48e0924adc650279f440eef40a85e15",
+    "build": "e489804f3890d514a8f387fb9e5bc3e4ca13cf6641c93d5c833b85f3fb1e4d26",
+    "index": "7f2e208b1a1ad8a4fff8f3efef4ab0178bc8509d37c7b1cfcfd6c5485b417e4f",
+    "verifier": "3cac1af83ef64c39ba3ce5110686a9bb782ad0764aee2372827c2f5c1fe7bc89"
+  },
+  "hashesMatch": true
+}

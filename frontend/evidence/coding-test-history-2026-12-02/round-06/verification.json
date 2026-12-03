@@ -1,0 +1,343 @@
+{
+  "status": "failed",
+  "checks": [
+    "Real confined baseline failure, repair failure and pass appear as separate attempts"
+  ],
+  "geometry": [],
+  "screenshots": [],
+  "errors": [
+    "Error: Command failed: /home/my/.config/orca/linux-orca-cli-shim/orca click --page fd5d91fa-cba0-4399-a298-4e9204706b04 --element @e3203 --json\n    at genericNodeError (node:internal/errors:986:15)\n    at wrappedFn (node:internal/errors:540:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at execFileSync (node:child_process:978:15)\n    at command (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:32:28)\n    at click (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:67:10)\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-test-history.mjs:146:5"
+  ],
+  "hashesBefore": {
+    "source": "f6e5ac6204188fe32293d0ebb0511d5ab48e0924adc650279f440eef40a85e15",
+    "build": "e489804f3890d514a8f387fb9e5bc3e4ca13cf6641c93d5c833b85f3fb1e4d26",
+    "index": "7f2e208b1a1ad8a4fff8f3efef4ab0178bc8509d37c7b1cfcfd6c5485b417e4f",
+    "verifier": "b4db291a65bff7e78e482facb43fe10d488e6c4d8cd022b3ba48b79eb43b2ce8"
+  },
+  "actualTests": [
+    {
+      "round": 0,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 1,
+      "passed": false,
+      "tests_run": 2,
+      "exit_code": 1
+    },
+    {
+      "round": 2,
+      "passed": true,
+      "tests_run": 2,
+      "exit_code": 0
+    }
+  ],
+  "lastSnapshot": {
+    "origin": "http://127.0.0.1:4198/#run/ab1edffa66b143cfba950b0878a1bb6a",
+    "refs": {
+      "e3129": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3130": {
+        "name": "Skip to content",
+        "role": "link"
+      },
+      "e3131": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3132": {
+        "name": "切换为中文",
+        "role": "button"
+      },
+      "e3133": {
+        "name": "Dark mode",
+        "role": "button"
+      },
+      "e3134": {
+        "name": "Refresh",
+        "role": "button"
+      },
+      "e3135": {
+        "name": "Sign out",
+        "role": "button"
+      },
+      "e3136": {
+        "name": "Owned test history fixture",
+        "role": "link"
+      },
+      "e3137": {
+        "name": "Validate the addition module",
+        "role": "heading"
+      },
+      "e3138": {
+        "name": "Refresh run",
+        "role": "button"
+      },
+      "e3139": {
+        "name": "Actual test history",
+        "role": "region"
+      },
+      "e3140": {
+        "name": "Agent work stages",
+        "role": "region"
+      },
+      "e3141": {
+        "name": "Open navigation",
+        "role": "button"
+      },
+      "e3142": {
+        "name": "Quick find",
+        "role": "button"
+      },
+      "e3143": {
+        "name": "2 more",
+        "role": "button"
+      },
+      "e3144": {
+        "name": "Actual test history",
+        "role": "heading"
+      },
+      "e3145": {
+        "name": "Test attempt results",
+        "role": "group"
+      },
+      "e3146": {
+        "name": "Activity",
+        "role": "button"
+      },
+      "e3147": {
+        "name": "Work graph",
+        "role": "button"
+      },
+      "e3148": {
+        "name": "Conversation",
+        "role": "button"
+      },
+      "e3149": {
+        "name": "Artifacts 8",
+        "role": "button"
+      },
+      "e3150": {
+        "name": "Calls 2",
+        "role": "button"
+      },
+      "e3151": {
+        "name": "Audit",
+        "role": "button"
+      },
+      "e3157": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3165": {
+        "name": "Original baseline",
+        "role": "cell"
+      },
+      "e3166": {
+        "name": "Did not pass",
+        "role": "cell"
+      },
+      "e3167": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3168": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3169": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3170": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3171": {
+        "name": "48 ms",
+        "role": "cell"
+      },
+      "e3172": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3173": {
+        "name": "View test evidence: Original baseline",
+        "role": "cell"
+      },
+      "e3174": {
+        "name": "Validation · 1",
+        "role": "cell"
+      },
+      "e3175": {
+        "name": "Did not pass",
+        "role": "cell"
+      },
+      "e3176": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3177": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3178": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3179": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3180": {
+        "name": "19 ms",
+        "role": "cell"
+      },
+      "e3181": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3182": {
+        "name": "View test evidence: Validation · 1",
+        "role": "cell"
+      },
+      "e3183": {
+        "name": "Validation · 2",
+        "role": "cell"
+      },
+      "e3184": {
+        "name": "Passed",
+        "role": "cell"
+      },
+      "e3185": {
+        "name": "2",
+        "role": "cell"
+      },
+      "e3186": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3187": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3188": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3189": {
+        "name": "30 ms",
+        "role": "cell"
+      },
+      "e3190": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3191": {
+        "name": "View test evidence: Validation · 2",
+        "role": "cell"
+      },
+      "e3192": {
+        "name": "Attempt",
+        "role": "columnheader"
+      },
+      "e3193": {
+        "name": "Result",
+        "role": "columnheader"
+      },
+      "e3194": {
+        "name": "Tests",
+        "role": "columnheader"
+      },
+      "e3195": {
+        "name": "Failures",
+        "role": "columnheader"
+      },
+      "e3196": {
+        "name": "Errors",
+        "role": "columnheader"
+      },
+      "e3197": {
+        "name": "Skipped",
+        "role": "columnheader"
+      },
+      "e3198": {
+        "name": "Duration",
+        "role": "columnheader"
+      },
+      "e3199": {
+        "name": "Exit code",
+        "role": "columnheader"
+      },
+      "e3200": {
+        "name": "Evidence",
+        "role": "columnheader"
+      },
+      "e3201": {
+        "name": "View test evidence: Original baseline",
+        "role": "button"
+      },
+      "e3202": {
+        "name": "View test evidence: Validation · 1",
+        "role": "button"
+      },
+      "e3203": {
+        "name": "View test evidence: Validation · 2",
+        "role": "button"
+      },
+      "e3205": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e3206": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3207": {
+        "name": "Accept",
+        "role": "button"
+      },
+      "e3208": {
+        "name": "Request changes",
+        "role": "button"
+      },
+      "e3209": {
+        "name": "Download artifact",
+        "role": "button"
+      },
+      "e3210": {
+        "name": "Select artifact",
+        "role": "combobox"
+      },
+      "e3211": {
+        "name": "实际测试 · 1",
+        "role": "heading"
+      },
+      "e3212": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3213": {
+        "name": "View test evidence: Validation · 2",
+        "role": "tooltip"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- generic [ref=e3129] clickable [onclick]\n  - link \"Skip to content\" [ref=e3130]\n  - banner\n    - generic [ref=e3131] clickable [onclick]\n      - button \"Open navigation\" [ref=e3141]\n      - StaticText \"Workspace\"\n      - strong\n        - StaticText \"Run workspace\"\n    - button \"Quick find\" [ref=e3142]\n      - StaticText \"Quick find\"\n    - status\n      - StaticText \"Synced\"\n    - button \"切换为中文\" [ref=e3132]\n    - button \"Dark mode\" [ref=e3133]\n    - button \"Refresh\" [ref=e3134]\n    - button \"Sign out\" [ref=e3135]\n  - main\n    - link \"Owned test history fixture\" [ref=e3136]\n    - heading \"Validate the addition module\" [level=1, ref=e3137]\n    - paragraph\n      - StaticText \"Create helpers/addition.py for signed addition.\"\n    - button \"Refresh run\" [ref=e3138]\n    - group\n      - DisclosureTriangle \"isolated-coding v1 · Isolated tests\" [expanded=false]\n        - code\n          - StaticText \"isolated-coding v1\"\n        - StaticText \" · Isolated tests\"\n    - StaticText \"Isolated implementation & tests\"\n    - StaticText \"Execution\"\n    - StaticText \"Completed\"\n    - StaticText \"Latest tests\"\n    - StaticText \"Passed\"\n    - StaticText \"Python unittest\"\n    - StaticText \"New paths\"\n    - StaticText \": \"\n    - StaticText \"helpers/addition.py\"\n    - StaticText \"Human review\"\n    - StaticText \"Awaiting review\"\n    - group \"Run agents\"\n      - image \"Python tests · 2, Completed\"\n        - image \"Completed\"\n      - image \"代码实现 · 2, Completed\"\n        - image \"Completed\"\n      - image \"Python tests · 1, Failed\"\n        - image \"Failed\"\n      - button \"2 more\" [ref=e3143]\n        - StaticText \"+2\"\n      - StaticText \"Use arrow keys to move between avatars\"\n    - code\n      - StaticText \"RUN ab1edffa\"\n    - region \"Actual test history\" [ref=e3139]\n      - heading \"Actual test history\" [level=3, ref=e3144]\n      - group \"Test attempt results\" [ref=e3145] focusable [tabindex]\n        - generic [ref=e3157] clickable [onclick]\n          - table \"Test attempt results\"\n            - rowgroup\n              - row\n                - columnheader \"Attempt\" [ref=e3192]\n                - columnheader \"Result\" [ref=e3193]\n                - columnheader \"Tests\" [ref=e3194]\n                - columnheader \"Failures\" [ref=e3195]\n                - columnheader \"Errors\" [ref=e3196]\n                - columnheader \"Skipped\" [ref=e3197]\n                - columnheader \"Duration\" [ref=e3198]\n                - columnheader \"Exit code\" [ref=e3199]\n                - columnheader \"Evidence\" [ref=e3200]\n            - row\n              - cell \"Original baseline\" [ref=e3165]\n              - cell \"Did not pass\" [ref=e3166]\n                - StaticText \"Did not pass\"\n              - cell \"2\" [ref=e3167]\n              - cell \"0\" [ref=e3168]\n              - cell \"2\" [ref=e3169]\n              - cell \"0\" [ref=e3170]\n              - cell \"48 ms\" [ref=e3171]\n              - cell \"1\" [ref=e3172]\n              - cell \"View test evidence: Original baseline\" [ref=e3173]\n                - button \"View test evidence: Original baseline\" [ref=e3201]\n            - row\n              - cell \"Validation · 1\" [ref=e3174]\n              - cell \"Did not pass\" [ref=e3175]\n                - StaticText \"Did not pass\"\n              - cell \"2\" [ref=e3176]\n              - cell \"2\" [ref=e3177]\n              - cell \"0\" [ref=e3178]\n              - cell \"0\" [ref=e3179]\n              - cell \"19 ms\" [ref=e3180]\n              - cell \"1\" [ref=e3181]\n              - cell \"View test evidence: Validation · 1\" [ref=e3182]\n                - button \"View test evidence: Validation · 1\" [ref=e3202]\n            - row\n              - cell \"Validation · 2\" [ref=e3183]\n              - cell \"Passed\" [ref=e3184]\n                - StaticText \"Passed\"\n              - cell \"2\" [ref=e3185]\n              - cell \"0\" [ref=e3186]\n              - cell \"0\" [ref=e3187]\n              - cell \"0\" [ref=e3188]\n              - cell \"30 ms\" [ref=e3189]\n              - cell \"0\" [ref=e3190]\n              - cell \"View test evidence: Validation · 2\" [ref=e3191]\n                - button \"View test evidence: Validation · 2\" [ref=e3203]\n          - tooltip \"View test evidence: Validation · 2\" [ref=e3213] clickable [onclick]\n            - StaticText \"View test evidence: Validation · 2\"\n    - region \"Agent work stages\" [ref=e3140]\n      - generic\n        - StaticText \"01\"\n        - strong\n          - StaticText \"Baseline tests\"\n        - StaticText \"Failed\"\n        - generic\n          - StaticText \"1 Agent · 0 calls · 1 artifacts\"\n      - generic\n        - strong\n          - StaticText \"Implementation · 1\"\n        - StaticText \"Completed\"\n        - generic\n          - StaticText \"1 Agent · 1 calls · 2 artifacts\"\n      - generic\n        - StaticText \"03\"\n        - strong\n          - StaticText \"Test verification · 1\"\n        - StaticText \"Failed\"\n        - generic\n          - StaticText \"1 Agent · 0 calls · 1 artifacts\"\n      - generic\n        - strong\n          - StaticText \"Implementation · 2\"\n        - StaticText \"Completed\"\n        - generic\n          - StaticText \"1 Agent · 1 calls · 3 artifacts\"\n      - generic\n        - strong\n          - StaticText \"Test verification · 2\"\n        - StaticText \"Completed\"\n        - generic\n          - StaticText \"1 Agent · 0 calls · 1 artifacts\"\n    - group \"Run view\"\n      - button \"Activity\" [ref=e3146]\n        - StaticText \"Activity\"\n      - button \"Work graph\" [ref=e3147]\n        - StaticText \"Work graph\"\n      - button \"Conversation\" [ref=e3148]\n        - StaticText \"Conversation\"\n      - button \"Artifacts 8\" [ref=e3149]\n        - StaticText \"Artifacts 8\"\n      - button \"Calls 2\" [ref=e3150]\n        - StaticText \"Calls 2\"\n      - button \"Audit\" [ref=e3151]\n        - StaticText \"Audit\"\n      - generic\n        - StaticText \"2 / 2 calls\"\n    - strong\n      - StaticText \"Artifacts\"\n    - StaticText \"8\"\n    - LabelText [ref=e3205] clickable [cursor:pointer]\n      - StaticText \"Select artifact\"\n    - generic [ref=e3206] clickable [cursor:pointer, onclick]\n      - combobox \"Select artifact\" [expanded=false, ref=e3210]: 实际测试 · 1\n        - StaticText \"实际测试 · 1\"\n    - article\n      - StaticText \"Awaiting review\"\n      - StaticText \"test_result\"\n      - heading \"实际测试 · 1\" [level=2, ref=e3211]\n      - paragraph\n        - StaticText \"Dec 3, 10:06:21 AM\"\n      - DescriptionList\n        - term \"Test profile\"\n        - definition\n          - StaticText \"Python unittest\"\n        - term \"Test result\"\n        - definition\n          - StaticText \"Did not pass\"\n        - term \"Tests run\"\n        - definition\n          - StaticText \"2\"\n        - term \"Exit code\"\n        - definition\n          - StaticText \"1\"\n        - term \"Actual command arguments\"\n        - definition\n          - code\n            - StaticText \"[\\\"/home/my/workspace/ainfra/mywork/mybot/.venv/bin/python\\\",\\\"-I\\\",\\\"-B\\\",\\\"/home/my/workspace/ainfra/mywork/mybot/workbench/test_sandbox.py\\\",\\\"/tmp/mybot-coding-work-g_arlikf\\\",\\\"[\\\\\\\"test_addition.py\\\\\\\"]\\\"]\"\n        - term \"Duration\"\n        - definition\n          - StaticText \"19 ms\"\n        - term \"Attempt\"\n        - definition\n          - StaticText \"1\"\n      - generic [ref=e3212] focusable [tabindex]\n        - StaticText \"test_negative (_mybot_selected_test_0.Addition.test_negative) ... FAIL\\ntest_positive (_mybot_selected_test_0.Addition.test_positive) ... FAIL\\n\\n======================================================================\\nFAIL: test_negative (_mybot_selected_test_0.Addition.test_negative)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \\\"/tmp/mybot-coding-work-g_arlikf/test_addition.py\\\", line 8, in test_negative\\n    self.assertEqual(add(-2,3),1)\\nAssertionError: -6 != 1\\n\\n======================================================================\\nFAIL: test_positive (_mybot_selected_test_0.Addition.test_positive)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \\\"/tmp/mybot-coding-work-g_arlikf/test_addition.py\\\", line 5, in test_positive\\n    self.assertEqual(add(2,3),5)\\nAssertionError: 6 != 5\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.000s\\n\\nFAILED (failures=2)\\n\\nMYBOT_TEST_RESULT={\\\"tests_run\\\": 2, \\\"failures\\\": 2, \\\"errors\\\": 0, \\\"skipped\\\": 0, \\\"success\\\": false}\\n\"\n    - button \"Accept\" [ref=e3207]\n      - StaticText \"Accept\"\n    - button \"Request changes\" [ref=e3208]\n      - StaticText \"Request changes\"\n    - button \"Download artifact\" [ref=e3209]",
+    "browserPageId": "fd5d91fa-cba0-4399-a298-4e9204706b04",
+    "url": "http://127.0.0.1:4198/#run/ab1edffa66b143cfba950b0878a1bb6a",
+    "title": "Run workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "f6e5ac6204188fe32293d0ebb0511d5ab48e0924adc650279f440eef40a85e15",
+    "build": "e489804f3890d514a8f387fb9e5bc3e4ca13cf6641c93d5c833b85f3fb1e4d26",
+    "index": "7f2e208b1a1ad8a4fff8f3efef4ab0178bc8509d37c7b1cfcfd6c5485b417e4f",
+    "verifier": "b4db291a65bff7e78e482facb43fe10d488e6c4d8cd022b3ba48b79eb43b2ce8"
+  },
+  "hashesMatch": true
+}

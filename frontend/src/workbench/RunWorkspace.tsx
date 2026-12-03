@@ -44,6 +44,12 @@ import {
   type CodingTest,
 } from './coding'
 import './coding-results.css'
+import { CodingTestHistory } from './CodingTestHistory'
+import {
+  codingTestHistory,
+  codingTestStateLabel,
+  type CodingTestHistory as TestHistory,
+} from './coding-test-history'
 import { runStageTitle } from './run-stages'
 import { parseArtifactSources } from './task-artifacts'
 import { parseAnyDependencyGate } from './task-plans'
@@ -391,23 +397,12 @@ export function RunWorkspace({
   const codingCandidate = recordedCodingCandidate(run.context, task.id)
   let codeCheckpoint: ReturnType<typeof parseCodeCheckpoint> | undefined
   let checkpointError = false
-  let latestTest: CodingTest | undefined
+  let testHistory: TestHistory | undefined
   let selectedTest: CodingTest | undefined
   let testError = false
   if (coding) {
     try {
-      const results = artifacts
-        .filter((item) => item.kind === 'test_result')
-        .map((item) => {
-          const result = parseCodingTest(item.content)
-          if (
-            codingCandidate &&
-            result.profile !== codingCandidate.snapshot.profile
-          )
-            throw new Error('coding_test_profile_mismatch')
-          return result
-        })
-      latestTest = results.sort((a, b) => b.round - a.round)[0]
+      testHistory = codingTestHistory(detail)
     } catch {
       testError = true
     }
@@ -419,7 +414,10 @@ export function RunWorkspace({
     preferredArtifact(artifacts)
   if (artifact?.kind === 'test_result') {
     try {
-      const result = parseCodingTest(artifact.content)
+      const result = coding
+        ? testHistory?.rows.find((row) => row.artifactId === artifact.id)?.result
+        : parseCodingTest(artifact.content)
+      if (!result) throw new Error('coding_test_source_unavailable')
       if (
         codingCandidate &&
         result.profile !== codingCandidate.snapshot.profile
@@ -891,14 +889,12 @@ export function RunWorkspace({
           {badge(run.status)}
         </div>
         <div>
-          <small>{t('测试', 'Tests')}</small>
+          <small>{coding ? t('最近测试', 'Latest tests') : t('测试', 'Tests')}</small>
           <span data-testid="run-test-state">
             {testError
               ? t('证据无效', 'Invalid evidence')
-              : latestTest
-                ? latestTest.passed
-                  ? t('通过', 'Passed')
-                  : t('未通过', 'Did not pass')
+              : testHistory?.rows.length
+                ? codingTestStateLabel(testHistory.rows.at(-1)!.state, t)
                 : t('未执行', 'Not run')}
           </span>
           {codingCandidate && (
@@ -932,6 +928,30 @@ export function RunWorkspace({
         />
         <code>RUN {run.id.slice(0, 8)}</code>
       </div>
+      {coding && (
+        <CodingTestHistory
+          history={testHistory}
+          invalid={testError}
+          t={t}
+          onArtifact={(id) => {
+            const current = admission.current
+            if (
+              current.runId !== run.id || current.detail?.run.id !== run.id ||
+              !current.detail.artifacts.some((item) => item.id === id &&
+                item.run_id === run.id && item.kind === 'test_result')
+            )
+              return
+            try {
+              if (!codingTestHistory(current.detail)?.rows.some((row) => row.artifactId === id))
+                return
+            } catch {
+              return
+            }
+            setArtifactId(id)
+            setTab('artifacts')
+          }}
+        />
+      )}
       {run.error && (
         <div className="wb-error wb-run-warning" role="status">
           <strong>{errorText(run.error, t)}</strong>

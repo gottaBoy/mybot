@@ -5,6 +5,13 @@
 
 ## 最新产品反馈
 
+2026-12-02用户继续，当前补已有研发过程的可见测试证据，合同见
+[ADR-0046](decisions/ADR-0046-coding-test-history-projection.md)与
+[交付记录](CORE_TEST_HISTORY_PLAN_2026-12-02.md)。Run直接列出真实基线/逐轮测试、诊断、
+耗时和精确成果入口，最近测试可以是运行中/缺证据/未验证而非沿用旧通过。
+只消费现有RunDetail，不新增执行/API/迁移/文件操作；删除与新runtime仍待用户明确授权，
+不能靠新增ADR、勾选确认或待办清单获得权限。C05/C07更广范围和19包口径保持。
+
 2026-12-02用户“继续”，C05显式隔离新增文件首片已验收并本机启用。
 [ADR-0045](decisions/ADR-0045-explicit-isolated-new-files.md)及
 [交付](CORE_NEW_FILES_PLAN_2026-12-02.md)允许预先声明缺席路径、私有副本创建、

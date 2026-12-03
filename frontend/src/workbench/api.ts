@@ -163,6 +163,7 @@ export type RunDetail = {
     id: string
     run_id?: string
     role: string
+    step_key?: string
     title: string
     objective: string
     status: string
