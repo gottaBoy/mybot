@@ -4,6 +4,11 @@
 
 **下次继续先读 [CONTINUE.md](CONTINUE.md)**。这里记录最新要求、证据、待办和禁止误用的旧方案。
 
+数据库更新增加v1版本/校验记录和单事务迁移。可离线只读检查，
+或在新私有目录演练迁移并比较原表原列原行，不启动模型/执行恢复；
+见[数据库恢复规程](docs/DATABASE_RECOVERY.md)。本批验收与本机启用状态以
+[交付记录](docs/CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md)为准。
+
 最新核心交付：真实Task计划可修订和查看历史，变更要求创建新Task并重新验收；
 新增Pi SDK受限文本执行，可参与既有研究和隔离编码/pytest流程。
 [深度分析与实施计划](docs/CORE_DELIVERY_PLAN_2026-11-27.md)、

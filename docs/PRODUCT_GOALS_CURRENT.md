@@ -1,9 +1,16 @@
 # mybot 当前产品目标与交付任务
 
-更新：2026-12-02（America/Los_Angeles）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
+更新：2026-12-03（America/New_York）。优先级源于用户反馈：“看着没什么变化，目标呢，任务呢”。
 这是产品优先级调整，不新增119项工程台账，也不把规划写成已实现。
 
 ## 最新产品反馈
+
+2026-12-03用户继续，从`7ed6434`推进C06数据库迁移与恢复准备首片，
+合同见[ADR-0047](decisions/ADR-0047-atomic-versioned-database-migrations.md)。
+替换可能提前提交的初始化script，新增原子v1/ledger、离线只读status与私有副本rehearse，
+要求中断旧或完整新状态、原候选/回执/unknown不变。
+[交付记录](CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md)单独记实际测试和启用结果；
+不改UI、不重放模型、不自动恢复或降级库，不增加新执行权限。C06整体及19包仍保持。
 
 2026-12-02用户继续，当前补已有研发过程的可见测试证据，合同见
 [ADR-0046](decisions/ADR-0046-coding-test-history-projection.md)与

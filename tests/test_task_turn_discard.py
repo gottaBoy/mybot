@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
+from database_fixtures import unversion
 from test_devices import DEVICE_SECRET, device_case
 from test_device_execution import setup as setup_device, grant, start
 from test_task_turns import turn_case, path, save, prepare, prepare_body, execute, rows
@@ -227,6 +228,7 @@ def test_discard_archive_migration_preserves_all_legacy_columns_rows_and_prepare
     client, app, provider, settings, _, model, task = turn_case
     turn = prepare(client, task, save(client, task), model)
     with app.state.store.transaction() as db:
+        unversion(db)
         tables = [row[0] for row in db.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
         )]

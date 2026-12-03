@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from fastapi.testclient import TestClient
 
+from database_fixtures import unversion
 from test_task_plans import (
     plan_case, create, endpoint, source_run, succeed_and_review, child_run,
 )
@@ -64,6 +65,7 @@ def test_v1_and_legacy_rows_remain_exact_after_additive_store_migration(plan_cas
     created = create(plan_case)
     before = rows(app.state.store, (*LEGACY, "tasks", "events"))
     with app.state.store.transaction() as db:
+        unversion(db)
         columns = {table: [dict(row) for row in db.execute(f"PRAGMA table_info({table})")] for table in before}
         for table in reversed(TABLES):
             db.execute(f"DROP TABLE {table}")

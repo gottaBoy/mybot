@@ -58,6 +58,21 @@ Pi测试使用真实锁定SDK和仅localhost HTTP/SSE mock，不使用fake CLI�
 
 本轮存在一条 Starlette TestClient/httpx 迁移警告，非测试失败；尚未迁移 httpx2。
 
+数据库迁移与离线恢复准备专项：
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:tests .venv/bin/python -m pytest \
+  -c /dev/null -p no:cacheprovider -q \
+  tests/test_database_migrations.py tests/test_database_operations.py
+```
+
+在临时空库/旧库及DELETE/WAL两种日志模式下，实际子进程中断DDL、加列、
+ledger/version、Workflow和commit；验证全回滚或完整新版本、并发只登记一次、
+未来/损坏版本拒绝、原记录/候选/未知状态保持和私有副本演练。
+不运行主环境模型或执行恢复。旧迁移测试显式构造无ledger的旧库；
+已登记v1缺对象应拒绝，不再用自动重建当作正常升级。
+操作说明：[数据库规程](../docs/DATABASE_RECOVERY.md)。
+
 ## 浏览器
 
 需要 Node.js、Playwright 和本机 Chrome。测试工具可安装在仓库之外：

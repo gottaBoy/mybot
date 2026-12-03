@@ -7,6 +7,7 @@ from contextlib import closing
 import pytest
 from fastapi.testclient import TestClient
 
+from database_fixtures import unversion
 from test_workbench import FakeProvider, HEADERS, post, seed
 from workbench.app import create_app
 from workbench.config import Settings
@@ -148,6 +149,7 @@ def test_pair_receipt_exact_hash_no_secrets_and_default_migration_preserves_reco
     owner, companion, app, provider, settings, _, _, task = device_case
     store = app.state.store
     with store.transaction() as db:
+        unversion(db)
         original_tables = [row[0] for row in db.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
         ) if row[0] not in TABLES]

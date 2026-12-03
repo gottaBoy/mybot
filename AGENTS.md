@@ -44,6 +44,10 @@ including Pi's public snapshot/private durable-job model identity split. Control
 need both supported capability and legal state; local cancel does not prove
 upstream termination or cost settlement. This is not independent worker dispatch,
 long-lived sessions, new tools or arbitrary DAG execution.
+ADR-0047 freezes Store.SCHEMA and additive definitions as migration v1. Future
+schema changes require a numbered migration; never delete the ledger or reset
+user_version to repair a versioned database. Offline status/rehearse do not run
+Engine recovery or replay requests. See docs/DATABASE_RECOVERY.md.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and

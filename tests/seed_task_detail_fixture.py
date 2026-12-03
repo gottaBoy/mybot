@@ -16,6 +16,18 @@ TASK = "detail-fixture-history"
 EMPTY_TASK = "detail-fixture-empty"
 
 
+def require_current_schema(db):
+    from workbench.migrations import MigrationError, inspect_schema
+    from workbench.store import SCHEMA
+
+    try:
+        state = inspect_schema(db, SCHEMA)
+    except MigrationError:
+        raise ValueError("The fixture migration identity is invalid") from None
+    if state["state"] != "current":
+        raise ValueError("The fixture must have the current migration identity")
+
+
 def seed(directory: str):
     root = Path(directory)
     if (
@@ -60,12 +72,14 @@ def seed(directory: str):
                 "question_dispatch_jobs", "question_dispatch_attempts",
                 "dispatch_questions", "dispatch_question_dismissals",
                 "task_acceptance_operations", "task_acceptance_decisions",
+                "schema_migrations",
             }
             if tables != required:
                 raise ValueError("The fixture schema does not match the expected workbench")
+            require_current_schema(db)
             if any(
                 db.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0]
-                for table in sorted(required - {"workflow_drafts"})
+                for table in sorted(required - {"workflow_drafts", "schema_migrations"})
             ):
                 raise ValueError("The disposable fixture must contain no business records")
             from workbench.workflows import builtin_definition, fingerprint

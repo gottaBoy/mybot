@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from fastapi.testclient import TestClient
 
+from database_fixtures import unversion
 from test_devices import create_pair, claim
 from test_task_plans import plan_case, create, source_run, child_run
 from test_task_turns import save, prepare_body, path as turn_path
@@ -482,6 +483,7 @@ def test_marker_migration_preserves_legacy_rows_and_nested_receipts_replay_once(
     value, case = nested_case, nested_case["case"]
     store = case[1].state.store
     with store.transaction() as db:
+        unversion(db)
         names = [row[0] for row in db.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
         ) if row[0] != "task_plan_nested_roots"]

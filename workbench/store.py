@@ -21,6 +21,7 @@ from .saved_views import (
 from .task_plans import dependency_state, require_dependencies, TaskPlanError
 from .task_plan_scope import current_scope, require_scope as require_task_plan_scope, require_run_scope
 from .execution_contracts import ExecutionContractError, recorded_mode, resolve_execution
+from .migrations import initialize_database
 
 
 def now() -> str:
@@ -49,6 +50,7 @@ def decode(row) -> dict | None:
     return value
 
 
+# Frozen v1 migration input. Add future schema changes as numbered migrations.
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS projects (
  id TEXT PRIMARY KEY, name TEXT NOT NULL, goal TEXT NOT NULL,
@@ -490,46 +492,7 @@ class Store:
         os.chmod(directory, 0o700)
         self.path = directory / "workbench.sqlite3"
         self.lock = threading.RLock()
-        with self.transaction() as db:
-            db.executescript(SCHEMA)
-            from .workflows import initialize_workflow
-            initialize_workflow(db)
-            columns = {row["name"] for row in db.execute("PRAGMA table_info(models)").fetchall()}
-            if "kind" not in columns:
-                db.execute("ALTER TABLE models ADD COLUMN kind TEXT NOT NULL DEFAULT 'chat_completions'")
-            call_columns = {row["name"] for row in db.execute("PRAGMA table_info(calls)").fetchall()}
-            if "error_detail" not in call_columns:
-                db.execute("ALTER TABLE calls ADD COLUMN error_detail TEXT NOT NULL DEFAULT '{}'")
-            for table, column, reference in (
-                ("runs", "source_run_id", "runs"),
-                ("agents", "source_agent_id", "agents"),
-                ("artifacts", "source_artifact_id", "artifacts"),
-            ):
-                names = {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
-                if column not in names:
-                    db.execute(f"ALTER TABLE {table} ADD COLUMN {column} TEXT REFERENCES {reference}(id)")
-            run_columns = {row["name"] for row in db.execute("PRAGMA table_info(runs)")}
-            if "run_kind" not in run_columns:
-                db.execute("ALTER TABLE runs ADD COLUMN run_kind TEXT NOT NULL DEFAULT 'execution'")
-            db.execute(
-                "CREATE INDEX IF NOT EXISTS runs_task_kind_created "
-                "ON runs(task_id,run_kind,created_at DESC)"
-            )
-            backend_columns = {row["name"] for row in db.execute("PRAGMA table_info(backend_connections)")}
-            for column in ("tested_at", "test_status"):
-                if column not in backend_columns:
-                    db.execute(f"ALTER TABLE backend_connections ADD COLUMN {column} TEXT")
-            ref_columns = {row["name"] for row in db.execute("PRAGMA table_info(conversation_refs)")}
-            for column, kind in (("messages_checked_at", "TEXT"), ("messages_has_more", "INTEGER")):
-                if column not in ref_columns:
-                    db.execute(f"ALTER TABLE conversation_refs ADD COLUMN {column} {kind}")
-            turn_columns = {row["name"] for row in db.execute("PRAGMA table_info(task_turns)")}
-            for column in ("discarded_at", "discarded_candidate"):
-                if column not in turn_columns:
-                    db.execute(f"ALTER TABLE task_turns ADD COLUMN {column} TEXT")
-            suggestion_columns = {row["name"] for row in db.execute("PRAGMA table_info(plan_suggestion_jobs)")}
-            if "outcome_unknown" not in suggestion_columns:
-                db.execute("ALTER TABLE plan_suggestion_jobs ADD COLUMN outcome_unknown INTEGER NOT NULL DEFAULT 0")
+        initialize_database(self.path, SCHEMA)
         os.chmod(self.path, 0o600)
 
     @contextmanager

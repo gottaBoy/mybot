@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from fastapi.testclient import TestClient
 
+from database_fixtures import unversion
 from test_workbench import FakeProvider, HEADERS, post, run_body, seed, wait_status
 from test_task_turns import path as turn_path, prepare_body, save as save_turn
 from workbench.app import create_app
@@ -81,6 +82,7 @@ def test_default_draft_migration_only_adds_new_tables_and_no_old_rows_or_events(
     client, app, provider, settings, _, _, _ = workflow_case
     store = app.state.store
     with store.transaction() as db:
+        unversion(db)
         names = [row[0] for row in db.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
         ) if row[0] not in TABLES]

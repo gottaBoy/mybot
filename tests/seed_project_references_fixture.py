@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import sqlite3
 
-from seed_task_detail_fixture import MARKER
+from seed_task_detail_fixture import MARKER, require_current_schema
 
 
 def seed(directory: str):
@@ -56,12 +56,14 @@ def seed(directory: str):
                 "question_dispatch_jobs", "question_dispatch_attempts",
                 "dispatch_questions", "dispatch_question_dismissals",
                 "task_acceptance_operations", "task_acceptance_decisions",
+                "schema_migrations",
             }
             if tables != required:
                 raise ValueError("The fixture schema does not match the expected workbench")
+            require_current_schema(db)
             if any(
                 db.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0]
-                for table in sorted(required - {"workflow_drafts"})
+                for table in sorted(required - {"workflow_drafts", "schema_migrations"})
             ):
                 raise ValueError("The disposable fixture must contain no business records")
             from workbench.workflows import builtin_definition, fingerprint

@@ -1,5 +1,28 @@
 # 下次从这里继续
 
+最新交付：2026-12-03用户“继续”，从干净`7ed6434`完成C06数据库迁移与恢复准备首片。
+[ADR-0047](docs/decisions/ADR-0047-atomic-versioned-database-migrations.md)与
+[交付](docs/CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md)冻结原子v1/ledger、只读status、
+新私有副本rehearse与实际进程中断验证。替换事务内会提前commit的executescript，
+schema/additive/ledger/version/默认Workflow同事务；未来/不一致/缺损版本拒绝，不自动补损坏表。
+新操作说明[DATABASE_RECOVERY](docs/DATABASE_RECOVERY.md)；不改执行恢复语义、
+原候选/回执/unknown或前端，不扩新权限。
+
+最终Python全量2264pass/1既有warning/517.36s，含57数据库专项、22 DELETE/WAL进程退出/
+异常场景及4独立进程准入；13实现/测试源码摘要保持。首全量2242pass/19fail均为
+旧browser seed表清单不认识ledger，已补精确v1校验且仍拒业务非空；失败轮独立保留。
+修后194定向通过，最后全量完整重跑，不拼接成通过。无新前端/build/browser验收声称。
+
+主4180从空闲3785175经新一致backup/Store副本/原列原行/身份核对、优雅退出与lock释放，
+原command/cwd/env启用3433244；5173保持且HTTP200。两次GET-only原行核对、6旧Run投影、
+v1/quick_check/FK0通过。原1Project/1Task/6Run/1Model/18Agent/17Call/6Artifact/157Event、
+Workflow及准备/验收空表保持，只新增一个迁移ledger记录；未执行主模型/测试/Run/Decision。
+Task仍unreviewed/不能accept，原报告未接受与操作未决两个blocker保持。
+私有`.runtime/backups/before-database-recovery-20261203T141524Z/`700/文件600不入Git；
+新CLI主库演练另存`.runtime/backups/database-rehearsal-20261203-v1/`，48原表保持。
+原PID activation脚本不可盲目重跑。19包不减；C06 prepare/claim/Call/结果落盘
+跨执行中断与更广恢复认证仍待，schema成功不表示Provider结果或费用已知。
+
 最新交付：2026-12-02用户“继续”，从已push干净`3c2a4d2`补已有编码测试过程可见性。
 [ADR-0046](docs/decisions/ADR-0046-coding-test-history-projection.md)限定为已有RunDetail
 的只读基线/逐轮实际测试投影、诊断和精确成果入口。无新执行/文件操作/依赖权限；

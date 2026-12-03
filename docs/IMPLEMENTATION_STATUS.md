@@ -1,5 +1,11 @@
 # 实现进度与平台范围
 
+2026-12-03最新切片为[ADR-0047](decisions/ADR-0047-atomic-versioned-database-migrations.md)：
+C06数据库v1/校验ledger/单事务初始化、只读检查和私有副本迁移演练。
+本批验证与启用结果见[交付记录](CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md)，
+操作见[恢复规程](DATABASE_RECOVERY.md)。不改前端或模型执行/unknown恢复合同。
+C02–C05等后续交付以CONTINUE和当前待办审计为准，以下C01“下一步”为历史记录。
+
 更新日期：2026-11-30（Asia/Singapore），C01起点`63cd7ad`。
 
 **当前交付ADR-0040/C01：** 现有四Harness/三Provider走真实Port，冻结binding、

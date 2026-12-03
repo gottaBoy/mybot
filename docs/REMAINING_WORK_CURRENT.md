@@ -1,9 +1,9 @@
 # mybot 当前剩余工作与 Orca 借鉴计划
 
-更新：2026-12-02，America/Los_Angeles。原审计基线`3027da7`；C01实施起点`63cd7ad`。
+更新：2026-12-03，America/New_York。原审计基线`3027da7`；C01实施起点`63cd7ad`。
 本页区分已交付包与剩余范围，不因列入清单自动授予新能力。
 产品优先级以[当前目标](PRODUCT_GOALS_CURRENT.md)为准；最新实现合同为
-[ADR-0046](decisions/ADR-0046-coding-test-history-projection.md)。
+[ADR-0047](decisions/ADR-0047-atomic-versioned-database-migrations.md)。
 
 ## 数量与口径
 
@@ -52,6 +52,7 @@ ID、状态、标题、顺序全部一致。但后来的 ADR-0021–0039 已交�
 | source-bound Task人工接受/返工首片 | ADR-0044；[交付与启用](CORE_TASK_ACCEPTANCE_PLAN_2026-12-01.md) | revision/history/stale和真实coding test约束已实现；旧plan gate不变，C04整体仍部分 |
 | 显式隔离新增模块、new-file Diff与schema2普通接续 | ADR-0045；[交付与启用](CORE_NEW_FILES_PLAN_2026-12-02.md) | 只创建声明的缺席路径；不安装依赖/删除/rename/worktree，新增路径不走旧基线解决 |
 | 实际编码基线/逐轮测试历史与精确成果入口 | ADR-0046；[交付记录](CORE_TEST_HISTORY_PLAN_2026-12-02.md) | 只读现有validator/receipt；不是新执行权限、跨Run聚合、费用对账或完整C07 |
+| 原子v1/迁移ledger、只读检查/私有副本演练及schema中断恢复 | ADR-0047；[交付与启用](CORE_DATABASE_RECOVERY_PLAN_2026-12-03.md) | 保留旧候选/原行/unknown；不是任意版本恢复、Provider重放或完整C06 |
 
 上述证据主要使用本地受控模型响应。协议、HTTP、数据库、Worker、实际测试等可为真实，
 不等于真实付费模型能够稳定完成项目。代码交付、本机加载、真实环境认证分别计。
@@ -69,7 +70,7 @@ Node.js `node:test` 已交付，**不等于**原 092 的 Linux Rust 执行 Node 
 | C03 Agent 提问与人工决定 | 核心 P1 / 部分 | ADR-0042单Worker与ADR-0043双Worker独立提问/人答新Run/原ID回执/双报告依赖已启用；更多决定类型与长期交互仍待独立合同 | 026/027/031/033 |
 | C04 任务验收与交付状态 | 核心 P1 / 部分 | ADR-0044 source-bound人工accept/rework/history/stale、实际coding测试证据与列表/Task可见首片已验收启用；更广Task lifecycle/依赖criterion仍需评审，不绕旧准入 | 030/034/035/036/037/039/088 |
 | C05 真实项目隔离研发 | 核心 P1 / 部分 | ADR-0045新增显式隔离文件创建、真实三profile测试与schema2检查点普通继续并启用；项目依赖/构建环境、删除/rename及受控worktree仍分别定义权限 | 081/082/083/086/087/089 |
-| C06 数据与执行恢复 | 核心 P1 | 已有 additive schema、备份演练、重启 unknown 门禁；补正式迁移版本、跨中断点故障注入与恢复规程 | 025/090/112/114 |
+| C06 数据与执行恢复 | 核心 P1 / 部分 | ADR-0047首片新增原子v1/ledger、旧库保留、只读检查/私有副本演练及DDL到commit实际进程中断验证；实际交付/启用见本批记录。更广执行中断点、后续版本演进和恢复认证仍待 | 025/090/112/114 |
 | C07 运行观测与费用解释 | 核心 P2 / 部分 | 已有逐Call用量/延迟、Pi工具事件和ADR-0046编码逐轮实际测试投影/证据入口；按Agent/Model/Harness聚合、跨Adapter脱敏和账单对账仍待 | 047/048/049/052/053/055/111/118/119 |
 | C08 增量读取与规模性能 | 核心 P2 | 多个查询已服务端分页；补 Bootstrap 剩余全量消费者、统一有界增量事件、背压与端到端负载证据 | 059/060/104/113 |
 | E01 更广多端接续与控制 | 扩展 P2 | 已有单 Task 配对/历史/一次委托；补更广未决请求、显式草稿同步、Presence、控制租约及双端冲突 | 056/057/058/061/062/063/065 |
@@ -143,7 +144,7 @@ C04整体与C02/C03更广范围仍是部分交付，不因首片关闭或测试�
 | --- | --- | --- |
 | C04 | 最新 Run 成功/报告接受不等于满足完整需求，修订后不能沿用旧接受 | 首片已交付：精确绑定当前来源/报告/Diff/test/scope，人工accept/rework、history/stale；未来若改变依赖准入criterion，须单独定义兼容合同，不绕旧门禁 |
 | C05 | 项目依赖/写 fixture/构建工具易扩张权限；worktree不限制宿主访问 | 先选一个真实仓库与固定已备依赖 profile，明示可读写路径和命令；实际 fail→fix→pass/Diff/清理，原项目不写 |
-| C06 | schema演进与“模型请求已送出但回执未落盘”不可能仅靠重试解决 | 增加迁移编号与旧库副本演练，再对 prepare/claim/Call开始/结果落盘逐点中断；证明不双发、未知不解锁 |
+| C06 | schema演进与“模型请求已送出但回执未落盘”不可能仅靠重试解决 | ADR-0047先完成原子版本/ledger、只读检查和副本演练，详见交付记录；接下来独立验证prepare/claim/Call开始/结果落盘各中断点，不因schema通过就宣称不双发或未知可解锁 |
 | C07 | 数据分母、缓存 Token、未知费用与跨 Adapter 数据不齐 | 先做只读聚合 API与下钻，区分排队/模型/工具/等待，缺失保持未知；账单无来源不生成金额 |
 | C08 | 单页有界不代表整链有界；事件恢复与状态刷新易重复 | 列出剩余Bootstrap消费者，逐个改按需；cursor补齐有界事件并验证断线/慢读；报告实际请求字节、时延、内存与负载条件 |
 
