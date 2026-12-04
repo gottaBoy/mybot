@@ -1,0 +1,224 @@
+{
+  "status": "failed",
+  "checks": [
+    "Real HTTP/SQLite Run shows 125 reported tokens with cache subsets, a real zero and partial unknown usage",
+    "Keyboard Agent filtering, frozen Model/Harness groups and exact Call dialog preserve focus and issue zero POSTs"
+  ],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "Error: Command failed: /home/my/.config/orca/linux-orca-cli-shim/orca eval --page 45120eaa-3628-4b9f-b340-8bd32919871b --expression document.querySelector('[data-testid=\"run-observability\"] [role=\"alert\"]') --json\n    at genericNodeError (node:internal/errors:986:15)\n    at wrappedFn (node:internal/errors:540:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at execFileSync (node:child_process:978:15)\n    at command (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:32:28)\n    at evaluate (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:39:17)\n    at wait (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:45:9)\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:171:9"
+  ],
+  "hashesBefore": {
+    "source": "e60cc39737c796d673d31942822d0eca23d19d9b6caa24e1f5bb6b60fb0eaf37",
+    "build": "b91aa4e1a28b61f02ff7845efc434c3fa3cf6bc361456c0386acaca42ab5e7fa",
+    "index": "2550c5c9b8550ff5d18e4a5ddbe6e61553e47c02052c2257e5fce40739dc159d",
+    "verifier": "6537123c6598401d74731c819796f3ec9ba4e9797077afe30c047633d7961a74"
+  },
+  "fixtureUsage": [
+    {
+      "input_tokens": null,
+      "output_tokens": 5
+    },
+    {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  ],
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#run/e943bb3462d34623a88a81ea3d4dd1e0",
+    "refs": {
+      "e297": {
+        "name": "",
+        "role": "generic"
+      },
+      "e298": {
+        "name": "Skip to content",
+        "role": "link"
+      },
+      "e299": {
+        "name": "",
+        "role": "generic"
+      },
+      "e300": {
+        "name": "切换为中文",
+        "role": "button"
+      },
+      "e301": {
+        "name": "Dark mode",
+        "role": "button"
+      },
+      "e302": {
+        "name": "Refresh",
+        "role": "button"
+      },
+      "e303": {
+        "name": "Sign out",
+        "role": "button"
+      },
+      "e304": {
+        "name": "Owned observability fixture",
+        "role": "link"
+      },
+      "e305": {
+        "name": "Inspect local usage",
+        "role": "heading"
+      },
+      "e306": {
+        "name": "Refresh run",
+        "role": "button"
+      },
+      "e307": {
+        "name": "Recovery request history",
+        "role": "button"
+      },
+      "e308": {
+        "name": "Agent work stages",
+        "role": "region"
+      },
+      "e310": {
+        "name": "Quick find",
+        "role": "button"
+      },
+      "e311": {
+        "name": "Activity",
+        "role": "button"
+      },
+      "e312": {
+        "name": "Work graph",
+        "role": "button"
+      },
+      "e313": {
+        "name": "Conversation",
+        "role": "button"
+      },
+      "e314": {
+        "name": "Artifacts 2",
+        "role": "button"
+      },
+      "e315": {
+        "name": "Calls 3",
+        "role": "button"
+      },
+      "e316": {
+        "name": "Audit",
+        "role": "button"
+      },
+      "e327": {
+        "name": "mybot WORKSPACE",
+        "role": "link"
+      },
+      "e328": {
+        "name": "New task",
+        "role": "button"
+      },
+      "e329": {
+        "name": "Main navigation",
+        "role": "navigation"
+      },
+      "e330": {
+        "name": "Create project",
+        "role": "button"
+      },
+      "e331": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e332": {
+        "name": "",
+        "role": "generic"
+      },
+      "e333": {
+        "name": "Search project directory",
+        "role": "button"
+      },
+      "e334": {
+        "name": "Owned observability fixture",
+        "role": "button"
+      },
+      "e335": {
+        "name": "Preferences",
+        "role": "button"
+      },
+      "e336": {
+        "name": "Component lab",
+        "role": "link"
+      },
+      "e337": {
+        "name": "Classic workbench",
+        "role": "link"
+      },
+      "e338": {
+        "name": "Overview",
+        "role": "link"
+      },
+      "e339": {
+        "name": "Workbench",
+        "role": "link"
+      },
+      "e340": {
+        "name": "Inbox",
+        "role": "link"
+      },
+      "e341": {
+        "name": "Projects",
+        "role": "link"
+      },
+      "e342": {
+        "name": "Documents",
+        "role": "link"
+      },
+      "e343": {
+        "name": "Workflows",
+        "role": "link"
+      },
+      "e344": {
+        "name": "Device continuation",
+        "role": "link"
+      },
+      "e345": {
+        "name": "Models & resources",
+        "role": "link"
+      },
+      "e346": {
+        "name": "Conversation backends",
+        "role": "link"
+      },
+      "e347": {
+        "name": "Search projects",
+        "role": "textbox"
+      },
+      "e348": {
+        "name": "Previous project page",
+        "role": "button"
+      },
+      "e349": {
+        "name": "Next project page",
+        "role": "button"
+      },
+      "e350": {
+        "name": "Usage and calls",
+        "role": "region"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- generic [ref=e297] clickable [onclick]\n  - link \"Skip to content\" [ref=e298]\n  - complementary\n    - link \"mybot WORKSPACE\" [ref=e327]\n      - strong\n        - StaticText \"mybot\"\n      - StaticText \"WORKSPACE\"\n    - strong\n      - StaticText \"R&D workspace\"\n    - StaticText \"Local · Single user\"\n    - button \"New task\" [ref=e328]\n      - StaticText \"New task\"\n    - navigation \"Main navigation\" [ref=e329]\n      - link \"Overview\" [ref=e338]\n        - StaticText \"Overview\"\n      - link \"Workbench\" [ref=e339]\n        - StaticText \"Workbench\"\n      - link \"Inbox\" [ref=e340]\n        - StaticText \"Inbox\"\n      - link \"Projects\" [ref=e341]\n        - StaticText \"Projects\"\n      - link \"Documents\" [ref=e342]\n        - StaticText \"Documents\"\n      - link \"Workflows\" [ref=e343]\n        - StaticText \"Workflows\"\n      - link \"Device continuation\" [ref=e344]\n        - StaticText \"Device continuation\"\n      - link \"Models & resources\" [ref=e345]\n        - StaticText \"Models & resources\"\n      - link \"Conversation backends\" [ref=e346]\n        - StaticText \"Conversation backends\"\n    - StaticText \"PROJECTS\"\n    - button \"Create project\" [ref=e330]\n    - LabelText [ref=e331] clickable [cursor:pointer]\n      - StaticText \"Search projects\"\n    - generic [ref=e332] clickable [onclick]\n      - textbox \"Search projects\" [ref=e347]\n    - button \"Search project directory\" [ref=e333]\n    - button \"Owned observability fixture\" [ref=e334]\n      - StaticText \"Owned observability fixture\"\n      - StaticText \"1\"\n    - status\n      - StaticText \"1-1 / 1\"\n    - generic \"Project directory pages\"\n      - button \"Previous project page\" [disabled, ref=e348]\n      - button \"Next project page\" [disabled, ref=e349]\n    - button \"Preferences\" [ref=e335]\n      - StaticText \"Preferences\"\n    - link \"Component lab\" [ref=e336]\n    - link \"Classic workbench\" [ref=e337]\n    - StaticText \"Controlled R&D\"\n  - banner\n    - generic [ref=e299] clickable [onclick]\n      - StaticText \"Workspace\"\n      - strong\n        - StaticText \"Run workspace\"\n    - button \"Quick find\" [ref=e310]\n      - StaticText \"Quick find\"\n    - status\n      - StaticText \"Synced\"\n    - button \"切换为中文\" [ref=e300]\n    - button \"Dark mode\" [ref=e301]\n    - button \"Refresh\" [ref=e302]\n    - button \"Sign out\" [ref=e303]\n  - main\n    - link \"Owned observability fixture\" [ref=e304]\n    - heading \"Inspect local usage\" [level=1, ref=e305]\n    - paragraph\n      - StaticText \"Research the selected source.\"\n    - button \"Refresh run\" [ref=e306]\n    - button \"Recovery request history\" [ref=e307]\n      - StaticText \"Recovery request history\"\n    - group\n      - DisclosureTriangle \"local-superagent v1 · No tools\" [expanded=false]\n        - code\n          - StaticText \"local-superagent v1\"\n        - StaticText \" · No tools\"\n    - StaticText \"Built-in workflow snapshot\"\n    - group\n      - DisclosureTriangle \"Local research\" [expanded=false]\n        - StaticText \"Local research\"\n    - StaticText \"Execution\"\n    - StaticText \"Completed\"\n    - StaticText \"Tests\"\n    - StaticText \"Not run\"\n    - StaticText \"Human review\"\n    - StaticText \"Awaiting review\"\n    - group \"Run agents\"\n      - image \"汇总与检查, Completed\"\n        - image \"Completed\"\n      - image \"分析边界, Completed\"\n        - image \"Completed\"\n      - image \"Super-agent · 制定计划, Completed\"\n        - image \"Completed\"\n    - code\n      - StaticText \"RUN e943bb34\"\n    - region \"Agent work stages\" [ref=e308]\n      - generic\n        - strong\n          - StaticText \"Planning\"\n        - StaticText \"Completed\"\n        - generic\n          - StaticText \"1 Agent · 1 calls · 0 artifacts\"\n      - generic\n        - strong\n          - StaticText \"Research\"\n        - StaticText \"Completed\"\n        - generic\n          - StaticText \"1 Agent · 1 calls · 1 artifacts\"\n      - generic\n        - strong\n          - StaticText \"Synthesis\"\n        - StaticText \"Completed\"\n        - generic\n          - StaticText \"1 Agent · 1 calls · 1 artifacts\"\n    - group \"Run view\"\n      - button \"Activity\" [ref=e311]\n        - StaticText \"Activity\"\n      - button \"Work graph\" [ref=e312]\n        - StaticText \"Work graph\"\n      - button \"Conversation\" [ref=e313]\n        - StaticText \"Conversation\"\n      - button \"Artifacts 2\" [ref=e314]\n        - StaticText \"Artifacts 2\"\n      - button \"Calls 3\" [ref=e315]\n        - StaticText \"Calls 3\"\n      - button \"Audit\" [ref=e316]\n        - StaticText \"Audit\"\n      - generic\n        - StaticText \"3 / 3 calls\"\n    - region \"Usage and calls\" [ref=e350]\n      - alert\n        - StaticText \"Call identities or metrics could not be verified. Resync the Run record.\"",
+    "browserPageId": "45120eaa-3628-4b9f-b340-8bd32919871b",
+    "url": "http://localhost:4199/#run/e943bb3462d34623a88a81ea3d4dd1e0",
+    "title": "Run workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "e60cc39737c796d673d31942822d0eca23d19d9b6caa24e1f5bb6b60fb0eaf37",
+    "build": "b91aa4e1a28b61f02ff7845efc434c3fa3cf6bc361456c0386acaca42ab5e7fa",
+    "index": "2550c5c9b8550ff5d18e4a5ddbe6e61553e47c02052c2257e5fce40739dc159d",
+    "verifier": "6537123c6598401d74731c819796f3ec9ba4e9797077afe30c047633d7961a74"
+  },
+  "hashesMatch": true
+}

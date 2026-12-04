@@ -77,7 +77,6 @@ import {
   preferredArtifact,
   statusText,
   statusTone,
-  usageSummary,
   type Copy,
   type Locale,
 } from './state'
@@ -92,6 +91,9 @@ const AppTranscript = lazy(() =>
 )
 const RunRecovery = lazy(() =>
   import('./RunRecovery').then((module) => ({ default: module.RunRecovery })),
+)
+const RunObservability = lazy(() =>
+  import('./RunObservability').then((module) => ({ default: module.RunObservability })),
 )
 
 export function RunWorkspace({
@@ -428,7 +430,6 @@ export function RunWorkspace({
       testError = true
     }
   }
-  const summary = usageSummary(calls)
   if (artifact?.kind === 'code_checkpoint') {
     try {
       codeCheckpoint = parseCodeCheckpoint(artifact.content, task.id, run.id)
@@ -1294,95 +1295,9 @@ export function RunWorkspace({
       ) : tab === 'artifacts' ? (
         <div className="wb-artifact-full">{artifactView}</div>
       ) : tab === 'calls' ? (
-        <section>
-          <div className="wb-usage-strip">
-            <div>
-              <small>{t('已返回 Token', 'Reported tokens')}</small>
-              <strong>
-                {calls.length &&
-                summary.incomplete === calls.length &&
-                summary.knownTokens === 0
-                  ? t('未知', 'Unknown')
-                  : summary.knownTokens.toLocaleString()}
-              </strong>
-              <span>
-                {summary.incomplete}{' '}
-                {t('次用量不完整', 'calls with incomplete usage')}
-              </span>
-            </div>
-            <div>
-              <small>{t('金额', 'Cost')}</small>
-              <strong>{t('未知', 'Unknown')}</strong>
-              <span>{t('未配置价格快照', 'No pricing snapshot')}</span>
-            </div>
-            <div>
-              <small>
-                {t('研究实际并行上限', 'Effective research concurrency')}
-              </small>
-              <strong>{harness.parallel_limit}</strong>
-            </div>
-          </div>
-          <div
-            className="wb-table-scroll"
-            tabIndex={0}
-            role="region"
-            aria-label={t('模型调用', 'Model calls')}
-          >
-            <table className="wb-table">
-              <thead>
-                <tr>
-                  {[
-                    t('调用', 'Call'),
-                    'Agent',
-                    t('模型', 'Model'),
-                    t('状态', 'Status'),
-                    t('耗时', 'Duration'),
-                    t('输入', 'Input'),
-                    t('输出', 'Output'),
-                    t('尝试', 'Attempt'),
-                  ].map((title) => (
-                    <th key={title}>{title}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {calls.map((item) => (
-                  <tr key={item.id}>
-                    <td>
-                      <AppButton
-                        label={item.id.slice(0, 7)}
-                        tone="ghost"
-                        size="sm"
-                        onClick={() => setCallId(item.id)}
-                      />
-                    </td>
-                    <td>
-                      {agents.find((agent) => agent.id === item.agent_id)
-                        ?.title ?? 'Agent'}
-                    </td>
-                    <td>
-                      <code>{item.requested_model}</code>
-                    </td>
-                    <td>{badge(item.status)}</td>
-                    <td>
-                      {item.duration_ms == null
-                        ? t('未知', 'Unknown')
-                        : `${(item.duration_ms / 1000).toFixed(1)}s`}
-                    </td>
-                    <td>{item.input_tokens ?? t('未知', 'Unknown')}</td>
-                    <td>{item.output_tokens ?? t('未知', 'Unknown')}</td>
-                    <td>{item.attempt}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {!calls.length && (
-              <div className="wb-empty">
-                <h2>{t('尚无模型调用', 'No model calls')}</h2>
-              </div>
-            )}
-          </div>
-        </section>
+        <Suspense fallback={<p role="status">{t('读取调用指标…', 'Loading call metrics…')}</p>}>
+          <RunObservability key={run.id} detail={detail} onCall={setCallId} t={t} />
+        </Suspense>
       ) : (
         <section className="wb-audit">
           {[...events].reverse().map((event) => (

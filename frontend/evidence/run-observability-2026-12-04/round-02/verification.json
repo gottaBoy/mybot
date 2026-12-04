@@ -1,0 +1,63 @@
+{
+  "status": "failed",
+  "checks": [
+    "Real HTTP/SQLite Run shows 125 reported tokens with cache subsets, a real zero and partial unknown usage"
+  ],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "Error: Timed out: Exact Call details\n    at wait (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:48:9)\n    at async file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:152:3"
+  ],
+  "hashesBefore": {
+    "source": "e60cc39737c796d673d31942822d0eca23d19d9b6caa24e1f5bb6b60fb0eaf37",
+    "build": "b91aa4e1a28b61f02ff7845efc434c3fa3cf6bc361456c0386acaca42ab5e7fa",
+    "index": "2550c5c9b8550ff5d18e4a5ddbe6e61553e47c02052c2257e5fce40739dc159d",
+    "verifier": "5fdc1d6496d1e9a3fbac770308066382225a4cb31a846e0e151f3cd1597f66e5"
+  },
+  "fixtureUsage": [
+    {
+      "input_tokens": null,
+      "output_tokens": 5
+    },
+    {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  ],
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#run/2c537f05b25842af9c1f4841813eff54",
+    "refs": {
+      "e146": {
+        "name": "Call details · 7cc67e0",
+        "role": "dialog"
+      },
+      "e147": {
+        "name": "Call details · 7cc67e0",
+        "role": "heading"
+      },
+      "e148": {
+        "name": "Close",
+        "role": "button"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- dialog \"Call details · 7cc67e0\" [ref=e146] clickable [onclick]\n  - heading \"Call details · 7cc67e0\" [level=2, ref=e147]\n  - button \"Close\" [ref=e148]\n  - StaticText \"Completed\"\n  - code\n    - StaticText \"fixture-a\"\n  - paragraph\n    - StaticText \"No recorded error\"\n  - StaticText \"{\\n  \\\"id\\\": \\\"7cc67e08be29406cba3fd02939b580b8\\\",\\n  \\\"run_id\\\": \\\"2c537f05b25842af9c1f4841813eff54\\\",\\n  \\\"agent_id\\\": \\\"38d8fe6804d348db9d0e7b4de82e8b6f\\\",\\n  \\\"model_id\\\": \\\"9881fbdfb5be4529b9cfa5c323996ca1\\\",\\n  \\\"attempt\\\": 1,\\n  \\\"status\\\": \\\"succeeded\\\",\\n  \\\"requested_model\\\": \\\"fixture-a\\\",\\n  \\\"returned_model\\\": \\\"fixture-a\\\",\\n  \\\"input_tokens\\\": null,\\n  \\\"output_tokens\\\": 5,\\n  \\\"duration_ms\\\": 12,\\n  \\\"error\\\": null,\\n  \\\"error_detail\\\": {},\\n  \\\"started_at\\\": \\\"2026-12-04T13:26:40.996925+00:00\\\",\\n  \\\"ended_at\\\": \\\"2026-12-04T13:26:41.028203+00:00\\\"\\n}\"",
+    "browserPageId": "45120eaa-3628-4b9f-b340-8bd32919871b",
+    "url": "http://localhost:4199/#run/2c537f05b25842af9c1f4841813eff54",
+    "title": "Run workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "e60cc39737c796d673d31942822d0eca23d19d9b6caa24e1f5bb6b60fb0eaf37",
+    "build": "b91aa4e1a28b61f02ff7845efc434c3fa3cf6bc361456c0386acaca42ab5e7fa",
+    "index": "2550c5c9b8550ff5d18e4a5ddbe6e61553e47c02052c2257e5fce40739dc159d",
+    "verifier": "5fdc1d6496d1e9a3fbac770308066382225a4cb31a846e0e151f3cd1597f66e5"
+  },
+  "hashesMatch": true
+}

@@ -61,6 +61,11 @@ to the same fixed test profiles, grouped coding evidence, atomic coding/research
 reports and metadata-only recovery diagnostics. Never clean arbitrary /tmp
 prefixes or bypass an invalid scratch marker. Diagnostic GET/CLI is observation,
 not execution consent, lock release, process liveness or Task acceptance.
+ADR-0051 adds this-Run usage grouping and exact Call drilldown over the existing
+RunDetail response. Preserve missing metrics and reporting denominators; public
+input already includes cache subsets. Recorded Call time sums are not Run wall
+time or phase timing. This is not a bounded aggregation API, billing evidence,
+new execution permission or authority to release unknown outcomes.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and

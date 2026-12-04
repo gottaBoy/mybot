@@ -1,0 +1,71 @@
+{
+  "status": "failed",
+  "checks": [],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "Error: Command failed: /home/my/.config/orca/linux-orca-cli-shim/orca eval --page 45120eaa-3628-4b9f-b340-8bd32919871b --expression (async()=>{\n  const r=await fetch(\"/api/tasks/f4a965e968864317a317858f16bb331c/runs\",{\n    method:\"POST\",body:JSON.stringify({\"coordinator_model\":\"e2a5c2f5a4234c6b91d3abf23ecad04d\",\"researcher_model\":\"729827bc00ad4db69c5800bbc0c2f4e5\",\"reviewer_model\":\"e2a5c2f5a4234c6b91d3abf23ecad04d\",\"max_calls\":3,\"parallel\":1,\"minutes\":5,\"max_output_tokens\":2000,\"call_timeout_seconds\":30,\"consent\":true,\"request_id\":\"observation-fixture-run\",\"context_hash\":\"b8ca741d01c7f0e66142d32de6291cfa20099f316a4ec815ea114c53ef3ec8c7\"}),\n    headers:{\"Content-Type\":\"application/json\",\"X-Workbench-Request\":\"1\"}});\n  const v=await r.json();if(!r.ok)throw Error(JSON.stringify(v));return v;\n})() --json\n    at genericNodeError (node:internal/errors:986:15)\n    at wrappedFn (node:internal/errors:540:14)\n    at checkExecSyncError (node:child_process:942:11)\n    at execFileSync (node:child_process:978:15)\n    at command (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:32:28)\n    at evaluate (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:39:17)\n    at api (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:59:30)\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:105:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  ],
+  "hashesBefore": {
+    "source": "00464e781fced509188f821926f5b54d3c72582bbd2ed05c8b97eaa58be57ccc",
+    "build": "8faa50f7071ae4d67cee4b793fa956c459360491c8b681ca904c77cca5a25eba",
+    "index": "a98a1377d1f768125c2fe6713579fb6206c7fad02459b2f880b61819e6b5347f",
+    "verifier": "bf558314863a41609d9b1249d44dfe5dc8325c63169167ca30c735226c220505"
+  },
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/",
+    "refs": {
+      "e1": {
+        "name": "",
+        "role": "generic"
+      },
+      "e2": {
+        "name": "mybot",
+        "role": "link"
+      },
+      "e3": {
+        "name": "Switch to English",
+        "role": "button"
+      },
+      "e4": {
+        "name": "切换深色",
+        "role": "button"
+      },
+      "e5": {
+        "name": "登录工作空间",
+        "role": "heading"
+      },
+      "e6": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e7": {
+        "name": "",
+        "role": "generic"
+      },
+      "e8": {
+        "name": "登录",
+        "role": "button"
+      },
+      "e9": {
+        "name": "访问令牌 必填",
+        "role": "textbox"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- generic [ref=e1] clickable [onclick]\n  - banner\n    - link \"mybot\" [ref=e2]\n      - strong\n        - StaticText \"mybot\"\n    - button \"Switch to English\" [ref=e3]\n    - button \"切换深色\" [ref=e4]\n  - main\n    - heading \"登录工作空间\" [level=1, ref=e5]\n    - paragraph\n      - StaticText \"研发工作空间\"\n    - form\n      - strong\n        - StaticText \"访问令牌\"\n      - StaticText \"本机 / 私有部署\"\n      - LabelText [ref=e6] clickable [cursor:pointer]\n        - StaticText \"访问令牌\"\n        - StaticText \"必填\"\n      - generic [ref=e7] clickable [onclick]\n        - textbox \"访问令牌 必填\" [required, ref=e9]\n      - button \"登录\" [disabled, ref=e8]\n        - StaticText \"登录\"\n      - paragraph\n        - StaticText \"令牌仅用于本次登录，不保存在浏览器存储中。\"\n    - StaticText \"企业单点登录\"\n    - StaticText \"未配置\"\n  - contentinfo\n    - StaticText \"mybot\"\n    - StaticText \"单用户工作空间\"",
+    "browserPageId": "45120eaa-3628-4b9f-b340-8bd32919871b",
+    "url": "http://localhost:4199/",
+    "title": "工作台 · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "00464e781fced509188f821926f5b54d3c72582bbd2ed05c8b97eaa58be57ccc",
+    "build": "8faa50f7071ae4d67cee4b793fa956c459360491c8b681ca904c77cca5a25eba",
+    "index": "a98a1377d1f768125c2fe6713579fb6206c7fad02459b2f880b61819e6b5347f",
+    "verifier": "bf558314863a41609d9b1249d44dfe5dc8325c63169167ca30c735226c220505"
+  },
+  "hashesMatch": true
+}

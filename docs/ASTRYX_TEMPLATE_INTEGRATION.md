@@ -3,6 +3,13 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-12-04沿work-item-detail原调用页增加lazy RunObservability领域组件：
+AppSegments切Agent/模型/Harness，AppDataTable汇总和逐Call，原AppDialog承担详情。
+继续AppButton/AppBadge及同一语义Token，不新增vendor primitive、模板副本或主题分支。
+3370前端/typecheck/build、生产5流程/12实际主题尺寸/12PNG通过；手机沿Astryx原具名滚动区
+Tab到右侧动作会自动入视野，桌面完整表头和短ID可见。见ADR-0051及本批交付记录，
+不把三fixture响应和只读聚合当付费效果、完整C07或新的模板采用计数。
+
 2026-12-02编码过程可见性沿同一Run树新增实际测试历史，复用AppDataTable/AppBadge/AppButton，
 精确列出真实validator/round/receipt和成果入口，不创建执行/数据写入/新主题分支。
 安装的Astryx Table自带具名可聚焦滚动容器，手机Tab移入右侧证据按钮会自动滚动；

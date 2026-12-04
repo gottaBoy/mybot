@@ -1,0 +1,359 @@
+{
+  "status": "passed",
+  "checks": [
+    "Real HTTP/SQLite Run shows 125 reported tokens with cache subsets, a real zero and partial unknown usage",
+    "Keyboard Agent filtering, frozen Model/Harness groups and exact Call dialog preserve focus and issue zero POSTs",
+    "Corrupt, truly empty and removed Call read responses stay distinct without model execution",
+    "401 clears the private projection without write retries",
+    "Three applied styles, two modes, reduced motion and English desktop/Chinese mobile retain fit and keyboard access to offscreen group actions"
+  ],
+  "geometry": [
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(28, 31, 34)",
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(28, 31, 34)",
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(23, 43, 77)",
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "iconsFit": true,
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(23, 43, 77)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(22, 26, 34)",
+      "color": "rgb(230, 233, 239)",
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "iconsFit": true,
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(22, 26, 34)",
+      "color": "rgb(230, 233, 239)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "gothic",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "gothic",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "gothic",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "iconsFit": true,
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "gothic",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    }
+  ],
+  "screenshots": [
+    "usage-neutral-light-1440.png",
+    "usage-neutral-light-390.png",
+    "usage-neutral-dark-1440.png",
+    "usage-neutral-dark-390.png",
+    "usage-zira-light-1440.png",
+    "usage-zira-light-390.png",
+    "usage-zira-dark-1440.png",
+    "usage-zira-dark-390.png",
+    "usage-gothic-light-1440.png",
+    "usage-gothic-light-390.png",
+    "usage-gothic-dark-1440.png",
+    "usage-gothic-dark-390.png"
+  ],
+  "errors": [],
+  "hashesBefore": {
+    "source": "3914386c5fce398f343d64f233a00cdeb4bf8bdfec2be4568c3f53ff5988ea92",
+    "build": "bfd76a907442619a34c868caf372951d1414c8a8bc93b8ad7f27003734ad1263",
+    "index": "a237c840404086ca5efa395e42af47fe137a5627c2d251eb66aeef4c7ce09bd3",
+    "verifier": "c70c3d6fd441c635a6ae14e9b26cb2e5ca1d31825253c1845521d26fce881538"
+  },
+  "fixtureUsage": [
+    {
+      "input_tokens": null,
+      "output_tokens": 5
+    },
+    {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  ],
+  "facts": {
+    "provider_requests": 3,
+    "build_hash": "a237c840404086ca5efa395e42af47fe137a5627c2d251eb66aeef4c7ce09bd3"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "3914386c5fce398f343d64f233a00cdeb4bf8bdfec2be4568c3f53ff5988ea92",
+    "build": "bfd76a907442619a34c868caf372951d1414c8a8bc93b8ad7f27003734ad1263",
+    "index": "a237c840404086ca5efa395e42af47fe137a5627c2d251eb66aeef4c7ce09bd3",
+    "verifier": "c70c3d6fd441c635a6ae14e9b26cb2e5ca1d31825253c1845521d26fce881538"
+  },
+  "hashesMatch": true
+}

@@ -1,0 +1,708 @@
+{
+  "status": "failed",
+  "checks": [
+    "Real HTTP/SQLite Run shows 125 reported tokens with cache subsets, a real zero and partial unknown usage",
+    "Keyboard Agent filtering, frozen Model/Harness groups and exact Call dialog preserve focus and issue zero POSTs",
+    "Corrupt, truly empty and removed Call read responses stay distinct without model execution",
+    "401 clears the private projection without write retries"
+  ],
+  "geometry": [
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(28, 31, 34)",
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(28, 31, 34)",
+      "color": "rgb(255, 255, 255)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "neutral",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(23, 43, 77)",
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(23, 43, 77)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(22, 26, 34)",
+      "color": "rgb(230, 233, 239)",
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(22, 26, 34)",
+      "color": "rgb(230, 233, 239)",
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "zira",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "gothic",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 18,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 372,
+      "style": "gothic",
+      "tables": [
+        {
+          "scroll": 871,
+          "width": 354
+        },
+        {
+          "scroll": 1005,
+          "width": 354
+        }
+      ],
+      "textFits": true,
+      "viewport": 390
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "color": "rgb(232, 241, 246)",
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "left": 244,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1389,
+      "style": "gothic",
+      "tables": [
+        {
+          "scroll": 1145,
+          "width": 1145
+        },
+        {
+          "scroll": 1145,
+          "width": 1145
+        }
+      ],
+      "textFits": true,
+      "viewport": 1440
+    }
+  ],
+  "screenshots": [
+    "usage-neutral-light-1440.png",
+    "usage-neutral-light-390.png",
+    "usage-neutral-dark-1440.png",
+    "usage-neutral-dark-390.png",
+    "usage-zira-light-1440.png",
+    "usage-zira-light-390.png",
+    "usage-zira-dark-1440.png",
+    "usage-zira-dark-390.png",
+    "usage-gothic-light-1440.png",
+    "usage-gothic-light-390.png",
+    "usage-gothic-dark-1440.png",
+    "failure.png"
+  ],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: {\"background\":\"rgb(16, 19, 20)\",\"color\":\"rgb(232, 241, 246)\",\"documentWidth\":390,\"font\":\"Fustat, -apple-system, BlinkMacSystemFont, \\\"Segoe UI\\\", Roboto, Helvetica, Arial, sans-serif\",\"left\":18,\"locale\":\"zh-CN\",\"mode\":\"dark\",\"reducedMotion\":true,\"right\":372,\"style\":\"gothic\",\"tables\":[{\"scroll\":871,\"width\":354},{\"scroll\":1005,\"width\":354}],\"textFits\":false,\"viewport\":390}\n\nfalse !== true\n\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:229:12"
+  ],
+  "hashesBefore": {
+    "source": "3914386c5fce398f343d64f233a00cdeb4bf8bdfec2be4568c3f53ff5988ea92",
+    "build": "bfd76a907442619a34c868caf372951d1414c8a8bc93b8ad7f27003734ad1263",
+    "index": "a237c840404086ca5efa395e42af47fe137a5627c2d251eb66aeef4c7ce09bd3",
+    "verifier": "f37358a58204517b567b59dd46f753dbcec24ef4d012027b6327478ddc383905"
+  },
+  "fixtureUsage": [
+    {
+      "input_tokens": null,
+      "output_tokens": 5
+    },
+    {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  ],
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#run/358dd364b3094e238027c4bc6f440912",
+    "refs": {
+      "e3612": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3613": {
+        "name": "跳到主要内容",
+        "role": "link"
+      },
+      "e3614": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3615": {
+        "name": "Switch to English",
+        "role": "button"
+      },
+      "e3616": {
+        "name": "切换浅色",
+        "role": "button"
+      },
+      "e3618": {
+        "name": "退出登录",
+        "role": "button"
+      },
+      "e3619": {
+        "name": "Owned observability fixture",
+        "role": "link"
+      },
+      "e3620": {
+        "name": "Inspect local usage",
+        "role": "heading"
+      },
+      "e3621": {
+        "name": "刷新运行",
+        "role": "button"
+      },
+      "e3622": {
+        "name": "恢复请求记录",
+        "role": "button"
+      },
+      "e3623": {
+        "name": "Agent 工作阶段",
+        "role": "region"
+      },
+      "e3624": {
+        "name": "打开导航",
+        "role": "button"
+      },
+      "e3625": {
+        "name": "快速查找",
+        "role": "button"
+      },
+      "e3626": {
+        "name": "工作记录",
+        "role": "button"
+      },
+      "e3627": {
+        "name": "工作图",
+        "role": "button"
+      },
+      "e3628": {
+        "name": "对话",
+        "role": "button"
+      },
+      "e3629": {
+        "name": "成果 2",
+        "role": "button"
+      },
+      "e3630": {
+        "name": "调用 3",
+        "role": "button"
+      },
+      "e3631": {
+        "name": "审计",
+        "role": "button"
+      },
+      "e3642": {
+        "name": "用量与调用",
+        "role": "region"
+      },
+      "e3643": {
+        "name": "本次运行汇总",
+        "role": "heading"
+      },
+      "e3644": {
+        "name": "运行用量分组",
+        "role": "group"
+      },
+      "e3645": {
+        "name": "全部调用 · 3",
+        "role": "heading"
+      },
+      "e3646": {
+        "name": "模型调用",
+        "role": "group"
+      },
+      "e3647": {
+        "name": "Agent",
+        "role": "radio"
+      },
+      "e3648": {
+        "name": "模型",
+        "role": "radio"
+      },
+      "e3649": {
+        "name": "Harness",
+        "role": "radio"
+      },
+      "e3650": {
+        "name": "",
+        "role": "generic"
+      },
+      "e3651": {
+        "name": "查看调用 13db9ca545c14d99a4f8bb12ea7c09a7",
+        "role": "cell"
+      },
+      "e3652": {
+        "name": "汇总与检查",
+        "role": "cell"
+      },
+      "e3653": {
+        "name": "fixture-a",
+        "role": "cell"
+      },
+      "e3654": {
+        "name": "已完成",
+        "role": "cell"
+      },
+      "e3655": {
+        "name": "12 ms",
+        "role": "cell"
+      },
+      "e3656": {
+        "name": "未知",
+        "role": "cell"
+      },
+      "e3657": {
+        "name": "5",
+        "role": "cell"
+      },
+      "e3658": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3659": {
+        "name": "查看调用 0858fac56c2248e2943d478e93a885d2",
+        "role": "cell"
+      },
+      "e3660": {
+        "name": "分析边界",
+        "role": "cell"
+      },
+      "e3661": {
+        "name": "fixture-b",
+        "role": "cell"
+      },
+      "e3662": {
+        "name": "已完成",
+        "role": "cell"
+      },
+      "e3663": {
+        "name": "10 ms",
+        "role": "cell"
+      },
+      "e3664": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3665": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3666": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3667": {
+        "name": "查看调用 f48ca35af5814cd3ba2cde1935708dfc",
+        "role": "cell"
+      },
+      "e3668": {
+        "name": "Super-agent · 制定计划",
+        "role": "cell"
+      },
+      "e3669": {
+        "name": "fixture-a",
+        "role": "cell"
+      },
+      "e3670": {
+        "name": "已完成",
+        "role": "cell"
+      },
+      "e3671": {
+        "name": "10 ms",
+        "role": "cell"
+      },
+      "e3672": {
+        "name": "100",
+        "role": "cell"
+      },
+      "e3673": {
+        "name": "20",
+        "role": "cell"
+      },
+      "e3674": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3675": {
+        "name": "汇总与检查 08fff739ed4e4723a76cc739b84ee631",
+        "role": "cell"
+      },
+      "e3676": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3677": {
+        "name": "未知 已记录 0/1",
+        "role": "cell"
+      },
+      "e3678": {
+        "name": "5 已记录 1/1",
+        "role": "cell"
+      },
+      "e3679": {
+        "name": "12 ms 已记录 1/1",
+        "role": "cell"
+      },
+      "e3680": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3681": {
+        "name": "查看调用：汇总与检查",
+        "role": "cell"
+      },
+      "e3682": {
+        "name": "分析边界 d1565a1852e44613a564772349ca3478",
+        "role": "cell"
+      },
+      "e3683": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3684": {
+        "name": "0 已记录 1/1",
+        "role": "cell"
+      },
+      "e3685": {
+        "name": "0 已记录 1/1",
+        "role": "cell"
+      },
+      "e3686": {
+        "name": "10 ms 已记录 1/1",
+        "role": "cell"
+      },
+      "e3687": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3688": {
+        "name": "查看调用：分析边界",
+        "role": "cell"
+      },
+      "e3689": {
+        "name": "Super-agent · 制定计划 961c3043476545ebb4e09e0cd5f8dfbf",
+        "role": "cell"
+      },
+      "e3690": {
+        "name": "1",
+        "role": "cell"
+      },
+      "e3691": {
+        "name": "100 已记录 1/1",
+        "role": "cell"
+      },
+      "e3692": {
+        "name": "20 已记录 1/1",
+        "role": "cell"
+      },
+      "e3693": {
+        "name": "10 ms 已记录 1/1",
+        "role": "cell"
+      },
+      "e3694": {
+        "name": "0",
+        "role": "cell"
+      },
+      "e3695": {
+        "name": "查看调用：Super-agent · 制定计划",
+        "role": "cell"
+      },
+      "e3696": {
+        "name": "调用",
+        "role": "columnheader"
+      },
+      "e3697": {
+        "name": "Agent",
+        "role": "columnheader"
+      },
+      "e3698": {
+        "name": "模型",
+        "role": "columnheader"
+      },
+      "e3699": {
+        "name": "状态",
+        "role": "columnheader"
+      },
+      "e3700": {
+        "name": "耗时",
+        "role": "columnheader"
+      },
+      "e3701": {
+        "name": "输入",
+        "role": "columnheader"
+      },
+      "e3702": {
+        "name": "输出",
+        "role": "columnheader"
+      },
+      "e3703": {
+        "name": "尝试",
+        "role": "columnheader"
+      },
+      "e3704": {
+        "name": "查看调用 13db9ca545c14d99a4f8bb12ea7c09a7",
+        "role": "button"
+      },
+      "e3705": {
+        "name": "查看调用 0858fac56c2248e2943d478e93a885d2",
+        "role": "button"
+      },
+      "e3706": {
+        "name": "查看调用 f48ca35af5814cd3ba2cde1935708dfc",
+        "role": "button"
+      },
+      "e3707": {
+        "name": "来源",
+        "role": "columnheader"
+      },
+      "e3708": {
+        "name": "调用数",
+        "role": "columnheader"
+      },
+      "e3709": {
+        "name": "输入",
+        "role": "columnheader"
+      },
+      "e3710": {
+        "name": "输出",
+        "role": "columnheader"
+      },
+      "e3711": {
+        "name": "调用耗时合计",
+        "role": "columnheader"
+      },
+      "e3712": {
+        "name": "结果不确定",
+        "role": "columnheader"
+      },
+      "e3713": {
+        "name": "查看",
+        "role": "columnheader"
+      },
+      "e3714": {
+        "name": "查看调用：汇总与检查",
+        "role": "button"
+      },
+      "e3715": {
+        "name": "查看调用：分析边界",
+        "role": "button"
+      },
+      "e3716": {
+        "name": "查看调用：Super-agent · 制定计划",
+        "role": "button"
+      }
+    },
+    "removedRefs": [
+      "@e3717"
+    ],
+    "snapshot": "- generic [ref=e3612] clickable [onclick]\n  - link \"跳到主要内容\" [ref=e3613]\n  - banner\n    - generic [ref=e3614] clickable [onclick]\n      - button \"打开导航\" [ref=e3624]\n      - strong\n        - StaticText \"运行工作区\"\n    - button \"快速查找\" [ref=e3625]\n    - button \"Switch to English\" [ref=e3615]\n    - button \"切换浅色\" [ref=e3616]\n    - button \"退出登录\" [ref=e3618]\n  - main\n    - link \"Owned observability fixture\" [ref=e3619]\n    - heading \"Inspect local usage\" [level=1, ref=e3620]\n    - paragraph\n      - StaticText \"Research the selected source.\"\n    - button \"刷新运行\" [ref=e3621]\n    - button \"恢复请求记录\" [ref=e3622]\n      - StaticText \"恢复请求记录\"\n    - group\n      - DisclosureTriangle \"local-superagent v1 · 无工具\" [expanded=false]\n        - code\n          - StaticText \"local-superagent v1\"\n        - StaticText \" · 无工具\"\n    - StaticText \"内置流程快照\"\n    - group\n      - DisclosureTriangle \"Local research\" [expanded=false]\n        - StaticText \"Local research\"\n    - StaticText \"执行\"\n    - StaticText \"已完成\"\n    - StaticText \"测试\"\n    - StaticText \"未执行\"\n    - StaticText \"人工审查\"\n    - StaticText \"待审查\"\n    - group \"当前运行 Agent\"\n      - image \"汇总与检查，已完成\"\n        - image \"已完成\"\n      - image \"分析边界，已完成\"\n        - image \"已完成\"\n      - image \"Super-agent · 制定计划，已完成\"\n        - image \"已完成\"\n    - code\n      - StaticText \"RUN 358dd364\"\n    - region \"Agent 工作阶段\" [ref=e3623]\n      - generic\n        - strong\n          - StaticText \"规划\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 1 调用 · 0 成果\"\n      - generic\n        - strong\n          - StaticText \"研究\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 1 调用 · 1 成果\"\n      - generic\n        - strong\n          - StaticText \"汇总\"\n        - StaticText \"已完成\"\n        - generic\n          - StaticText \"1 Agent · 1 调用 · 1 成果\"\n    - group \"运行视图\"\n      - button \"工作记录\" [ref=e3626]\n        - StaticText \"工作记录\"\n      - button \"工作图\" [ref=e3627]\n        - StaticText \"工作图\"\n      - button \"对话\" [ref=e3628]\n        - StaticText \"对话\"\n      - button \"成果 2\" [ref=e3629]\n        - StaticText \"成果 2\"\n      - button \"调用 3\" [ref=e3630]\n        - StaticText \"调用 3\"\n      - button \"审计\" [ref=e3631]\n        - StaticText \"审计\"\n    - region \"用量与调用\" [ref=e3642]\n      - StaticText \"已返回 Token\"\n      - strong\n        - StaticText \"125\"\n      - StaticText \"1\"\n      - StaticText \"次用量不完整\"\n      - StaticText \"调用耗时合计\"\n      - StaticText \"32 ms\"\n      - StaticText \"已记录 3/3\"\n      - StaticText \"缓存读／写（已包含在输入）\"\n      - StaticText \"70\"\n      - StaticText \"已记录 1/3\"\n      - StaticText \"/\"\n      - StaticText \"10\"\n      - StaticText \"已记录 1/3\"\n      - StaticText \"金额\"\n      - strong\n        - StaticText \"未知\"\n      - StaticText \"未配置价格快照\"\n      - heading \"本次运行汇总\" [level=3, ref=e3643]\n      - radiogroup \"汇总维度\"\n        - radio \"Agent\" [checked=true, ref=e3647]\n          - StaticText \"Agent\"\n        - radio \"模型\" [checked=false, ref=e3648]\n          - StaticText \"模型\"\n        - radio \"Harness\" [checked=false, ref=e3649]\n          - StaticText \"Harness\"\n      - group \"运行用量分组\" [ref=e3644] focusable [tabindex]\n        - generic [ref=e3650] clickable [onclick]\n          - table \"运行用量分组\"\n            - rowgroup\n              - row\n                - columnheader \"来源\" [ref=e3707]\n                - columnheader \"调用数\" [ref=e3708]\n                - columnheader \"输入\" [ref=e3709]\n                - columnheader \"输出\" [ref=e3710]\n                - columnheader \"调用耗时合计\" [ref=e3711]\n                - columnheader \"结果不确定\" [ref=e3712]\n                - columnheader \"查看\" [ref=e3713]\n            - row\n              - cell \"汇总与检查 08fff739ed4e4723a76cc739b84ee631\" [ref=e3675]\n                - StaticText \"汇总与检查\"\n                - StaticText \"08fff739ed4e4723a76cc739b84ee631\"\n              - cell \"1\" [ref=e3676]\n              - cell \"未知 已记录 0/1\" [ref=e3677]\n                - StaticText \"未知\"\n                - StaticText \"已记录 0/1\"\n              - cell \"5 已记录 1/1\" [ref=e3678]\n                - StaticText \"5\"\n                - StaticText \"已记录 1/1\"\n              - cell \"12 ms 已记录 1/1\" [ref=e3679]\n                - StaticText \"12 ms\"\n                - StaticText \"已记录 1/1\"\n              - cell \"0\" [ref=e3680]\n              - cell \"查看调用：汇总与检查\" [ref=e3681]\n                - button \"查看调用：汇总与检查\" [ref=e3714]\n            - row\n              - cell \"分析边界 d1565a1852e44613a564772349ca3478\" [ref=e3682]\n                - StaticText \"分析边界\"\n                - StaticText \"d1565a1852e44613a564772349ca3478\"\n              - cell \"1\" [ref=e3683]\n              - cell \"0 已记录 1/1\" [ref=e3684]\n                - StaticText \"0\"\n                - StaticText \"已记录 1/1\"\n              - cell \"0 已记录 1/1\" [ref=e3685]\n                - StaticText \"0\"\n                - StaticText \"已记录 1/1\"\n              - cell \"10 ms 已记录 1/1\" [ref=e3686]\n                - StaticText \"10 ms\"\n                - StaticText \"已记录 1/1\"\n              - cell \"0\" [ref=e3687]\n              - cell \"查看调用：分析边界\" [ref=e3688]\n                - button \"查看调用：分析边界\" [ref=e3715]\n            - row\n              - cell \"Super-agent · 制定计划 961c3043476545ebb4e09e0cd5f8dfbf\" [ref=e3689]\n                - StaticText \"Super-agent · 制定计划\"\n                - StaticText \"961c3043476545ebb4e09e0cd5f8dfbf\"\n              - cell \"1\" [ref=e3690]\n              - cell \"100 已记录 1/1\" [ref=e3691]\n                - StaticText \"100\"\n                - StaticText \"已记录 1/1\"\n              - cell \"20 已记录 1/1\" [ref=e3692]\n                - StaticText \"20\"\n                - StaticText \"已记录 1/1\"\n              - cell \"10 ms 已记录 1/1\" [ref=e3693]\n                - StaticText \"10 ms\"\n                - StaticText \"已记录 1/1\"\n              - cell \"0\" [ref=e3694]\n              - cell \"查看调用：Super-agent · 制定计划\" [ref=e3695]\n                - button \"查看调用：Super-agent · 制定计划\" [ref=e3716]\n      - heading \"全部调用 · 3\" [level=3, ref=e3645]\n        - StaticText \"全部调用 · 3\"\n      - group \"模型调用\" [ref=e3646] focusable [tabindex]\n        - table \"模型调用\"\n          - rowgroup\n            - row\n              - columnheader \"调用\" [ref=e3696]\n              - columnheader \"Agent\" [ref=e3697]\n              - columnheader \"模型\" [ref=e3698]\n              - columnheader \"状态\" [ref=e3699]\n              - columnheader \"耗时\" [ref=e3700]\n              - columnheader \"输入\" [ref=e3701]\n              - columnheader \"输出\" [ref=e3702]\n              - columnheader \"尝试\" [ref=e3703]\n          - row\n            - cell \"查看调用 13db9ca545c14d99a4f8bb12ea7c09a7\" [ref=e3651]\n              - button \"查看调用 13db9ca545c14d99a4f8bb12ea7c09a7\" [ref=e3704]\n                - StaticText \"13db9ca\"\n            - cell \"汇总与检查\" [ref=e3652]\n              - StaticText \"汇总与检查\"\n            - cell \"fixture-a\" [ref=e3653]\n              - code\n                - StaticText \"fixture-a\"\n            - cell \"已完成\" [ref=e3654]\n              - StaticText \"已完成\"\n            - cell \"12 ms\" [ref=e3655]\n            - cell \"未知\" [ref=e3656]\n            - cell \"5\" [ref=e3657]\n            - cell \"1\" [ref=e3658]\n          - row\n            - cell \"查看调用 0858fac56c2248e2943d478e93a885d2\" [ref=e3659]\n              - button \"查看调用 0858fac56c2248e2943d478e93a885d2\" [ref=e3705]\n                - StaticText \"0858fac\"\n            - cell \"分析边界\" [ref=e3660]\n              - StaticText \"分析边界\"\n            - cell \"fixture-b\" [ref=e3661]\n              - code\n                - StaticText \"fixture-b\"\n            - cell \"已完成\" [ref=e3662]\n              - StaticText \"已完成\"\n            - cell \"10 ms\" [ref=e3663]\n            - cell \"0\" [ref=e3664]\n            - cell \"0\" [ref=e3665]\n            - cell \"1\" [ref=e3666]\n          - row\n            - cell \"查看调用 f48ca35af5814cd3ba2cde1935708dfc\" [ref=e3667]\n              - button \"查看调用 f48ca35af5814cd3ba2cde1935708dfc\" [ref=e3706]\n                - StaticText \"f48ca35\"\n            - cell \"Super-agent · 制定计划\" [ref=e3668]\n              - StaticText \"Super-agent · 制定计划\"\n            - cell \"fixture-a\" [ref=e3669]\n              - code\n                - StaticText \"fixture-a\"\n            - cell \"已完成\" [ref=e3670]\n              - StaticText \"已完成\"\n            - cell \"10 ms\" [ref=e3671]\n            - cell \"100\" [ref=e3672]\n            - cell \"20\" [ref=e3673]\n            - cell \"1\" [ref=e3674]",
+    "browserPageId": "45120eaa-3628-4b9f-b340-8bd32919871b",
+    "url": "http://localhost:4199/#run/358dd364b3094e238027c4bc6f440912",
+    "title": "运行工作区 · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "3914386c5fce398f343d64f233a00cdeb4bf8bdfec2be4568c3f53ff5988ea92",
+    "build": "bfd76a907442619a34c868caf372951d1414c8a8bc93b8ad7f27003734ad1263",
+    "index": "a237c840404086ca5efa395e42af47fe137a5627c2d251eb66aeef4c7ce09bd3",
+    "verifier": "f37358a58204517b567b59dd46f753dbcec24ef4d012027b6327478ddc383905"
+  },
+  "hashesMatch": true
+}

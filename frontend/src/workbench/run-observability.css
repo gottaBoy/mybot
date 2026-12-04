@@ -1,0 +1,36 @@
+.wb-observation {
+  min-width: 0;
+}
+.wb-observation-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 14px;
+}
+.wb-observation-toolbar h3 {
+  margin: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.wb-observation-metric,
+.wb-observation-source {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wb-observation-metric small,
+.wb-observation-source small {
+  color: var(--wb-muted);
+  font-size: 11px;
+}
+.wb-observation-cache {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.wb-observation .wb-usage-strip {
+  gap: 24px;
+}

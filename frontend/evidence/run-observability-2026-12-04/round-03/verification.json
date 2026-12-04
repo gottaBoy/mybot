@@ -1,0 +1,63 @@
+{
+  "status": "failed",
+  "checks": [
+    "Real HTTP/SQLite Run shows 125 reported tokens with cache subsets, a real zero and partial unknown usage"
+  ],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type object ({\n  id: '26de7ecc4d424d60a60af5bf3af592ee',\n  run_id: '4957c4bfc2694b7ba38a13a6ee4958c1',\n  agent_id: 'f9aefcfd5c2e444dbb6756a771773e6d',\n  model_id: 'ae6e5dc6fdd94eb9a444dfa4d5200433',\n  attempt: 1,\n  status: 'succeeded',\n  requested_model: 'fixture-a',\n  returned_model: 'fixture-a',\n  input_tokens: null,\n  output_tokens: 5,\n  duration_ms: 11,\n  error: null,\n  error_detail: {},\n  started_at: '2026-12-04T13:28:24.567062+00:00',\n  ended_at: '2026-12-04T13:28:24.598389+00:00'\n})\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-run-observability.mjs:154:10"
+  ],
+  "hashesBefore": {
+    "source": "e60cc39737c796d673d31942822d0eca23d19d9b6caa24e1f5bb6b60fb0eaf37",
+    "build": "b91aa4e1a28b61f02ff7845efc434c3fa3cf6bc361456c0386acaca42ab5e7fa",
+    "index": "2550c5c9b8550ff5d18e4a5ddbe6e61553e47c02052c2257e5fce40739dc159d",
+    "verifier": "da4abc79f504b5c7e930e535c6e2103ec615f01f03b0c39c7f1763de5314711c"
+  },
+  "fixtureUsage": [
+    {
+      "input_tokens": null,
+      "output_tokens": 5
+    },
+    {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    {
+      "input_tokens": 100,
+      "output_tokens": 20
+    }
+  ],
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#run/4957c4bfc2694b7ba38a13a6ee4958c1",
+    "refs": {
+      "e285": {
+        "name": "Call details · 26de7ec",
+        "role": "dialog"
+      },
+      "e286": {
+        "name": "Call details · 26de7ec",
+        "role": "heading"
+      },
+      "e287": {
+        "name": "Close",
+        "role": "button"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- dialog \"Call details · 26de7ec\" [ref=e285] clickable [onclick]\n  - heading \"Call details · 26de7ec\" [level=2, ref=e286]\n  - button \"Close\" [ref=e287]\n  - StaticText \"Completed\"\n  - code\n    - StaticText \"fixture-a\"\n  - paragraph\n    - StaticText \"No recorded error\"\n  - StaticText \"{\\n  \\\"id\\\": \\\"26de7ecc4d424d60a60af5bf3af592ee\\\",\\n  \\\"run_id\\\": \\\"4957c4bfc2694b7ba38a13a6ee4958c1\\\",\\n  \\\"agent_id\\\": \\\"f9aefcfd5c2e444dbb6756a771773e6d\\\",\\n  \\\"model_id\\\": \\\"ae6e5dc6fdd94eb9a444dfa4d5200433\\\",\\n  \\\"attempt\\\": 1,\\n  \\\"status\\\": \\\"succeeded\\\",\\n  \\\"requested_model\\\": \\\"fixture-a\\\",\\n  \\\"returned_model\\\": \\\"fixture-a\\\",\\n  \\\"input_tokens\\\": null,\\n  \\\"output_tokens\\\": 5,\\n  \\\"duration_ms\\\": 11,\\n  \\\"error\\\": null,\\n  \\\"error_detail\\\": {},\\n  \\\"started_at\\\": \\\"2026-12-04T13:28:24.567062+00:00\\\",\\n  \\\"ended_at\\\": \\\"2026-12-04T13:28:24.598389+00:00\\\"\\n}\"",
+    "browserPageId": "45120eaa-3628-4b9f-b340-8bd32919871b",
+    "url": "http://localhost:4199/#run/4957c4bfc2694b7ba38a13a6ee4958c1",
+    "title": "Run workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "e60cc39737c796d673d31942822d0eca23d19d9b6caa24e1f5bb6b60fb0eaf37",
+    "build": "b91aa4e1a28b61f02ff7845efc434c3fa3cf6bc361456c0386acaca42ab5e7fa",
+    "index": "2550c5c9b8550ff5d18e4a5ddbe6e61553e47c02052c2257e5fce40739dc159d",
+    "verifier": "da4abc79f504b5c7e930e535c6e2103ec615f01f03b0c39c7f1763de5314711c"
+  },
+  "hashesMatch": true
+}

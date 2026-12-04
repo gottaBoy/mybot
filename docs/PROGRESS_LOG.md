@@ -2,6 +2,29 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-12-04：本Run用量汇总与精确Call下钻
+
+ADR-0051从`f0c45b7`实现原Run调用页的Agent／原请求模型／Harness汇总、
+报告分母、未知/真实零、cache输入子集、已记录毫秒合计与精确Call筛选。
+同一RunDetail响应内聚合，不读当前模型配置、不导入前轮Agent消耗、不猜阶段／价格。
+原CallDialog复用，旧点击、分组失效、损坏、空和401分开；无新API/迁移/执行权限。
+
+最终117文件/3370pass（新57投影+7视图）、typecheck/build通过；
+app245.61/76.07gzip、CSS39.89/7.50、lazy观测JS10.18/4.00及CSS0.54/0.27kB，
+旧大chunk warning保留。生产round07五流程/12实际主题尺寸/12PNG，
+3个确定性Provider响应经真实HTTP/SQLite/Engine，125已返回Token含真实零/部分未知；
+交互0POST、请求计数保持3，身份/metric/401与键盘/focus/手机Tab局部滚动通过。
+三style双mode/中英1440/390/reducedmotion、完整桌面文字和图标边界均验；
+source/build/verifier摘要前后相同，owned4199关闭。早失败和旧布局通过独立保留。
+
+主4180 PID1159735/5173 PID1305022保持，6旧Run/17Call通过新投影，1440/390实际可见、
+0写请求，两次原列原行/旧Run/diagnostic核对保持原Workflow/v1/ledger及所有空准备/验收表。
+无正式模型/测试/Run/Decision新增；旧Task门禁不解除。
+本轮无后端源码修改或新后端全量声称，fixture不是真实付费模型/账单/实体手机认证。
+C07仍部分、18包不减，后续有界API/跨Run／阶段埋点与费用另行定义。
+见[交付](CORE_RUN_OBSERVABILITY_2026-12-04.md)、
+[最终证据](../frontend/evidence/run-observability-2026-12-04/README.md)。
+
 ## 2026-12-02：实际编码测试过程可见性
 
 从3c2a4d2补ADR-0046的已有研发证据可观测性：Run直接展示实际baseline/逐轮validator、

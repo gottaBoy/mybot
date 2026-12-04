@@ -5,6 +5,14 @@
 
 ## 最新产品反馈
 
+2026-12-04（America/New_York）用户“继续”，交付
+[ADR-0051](decisions/ADR-0051-run-observability.md)的C07可见首片：
+原Run调用页按Agent/原请求模型/Harness汇总，保留未知/真实零/报告分母及cache输入子集，
+精确筛选下钻与旧点击校验；不新增接口、执行权限或阶段数据猜测。
+最终3370前端测试/typecheck/build、生产5流程/12主题尺寸/12PNG及主6Run只读核对通过，
+两次主原行不变，主进程保持；[交付](CORE_RUN_OBSERVABILITY_2026-12-04.md)记录口径和局限。
+C07仍部分，当前18包不减；下一片为服务端有界聚合/Call分页合同，不把本片当账单对账。
+
 2026-12-04（Asia/Tokyo）用户“完成推进”，按
 [ADR-0050](decisions/ADR-0050-coding-research-recovery-diagnostics.md)补恢复方案剩余软件范围：
 三固定profile测试parent death/私有副本清理、编码证据分组提交、普通研究原ID显式接续、

@@ -1,5 +1,22 @@
 # 下次从这里继续
 
+最新交付：2026-12-04（America/New_York）从干净`f0c45b7`完成
+[ADR-0051](docs/decisions/ADR-0051-run-observability.md)的C07可见首片。
+原Run调用页复用RunDetail加入Agent/冻结请求模型/Harness汇总与精确Call下钻；
+不加API/迁移/执行权限。公开input已含cache，未知/真实零/覆盖分母分别处理，
+Call耗时合计不当作Run墙钟或阶段分解。C07仍部分，18包与119历史口径不减。
+最终前端117文件/3370pass及typecheck/build通过；生产round07为5流程/12实际主题尺寸/
+12PNG，三style双mode、英文1440/中文390/reducedmotion和手机Tab滚入右侧动作通过。
+真实HTTP/SQLite夹具3模型响应、125已返回Token含零和部分未知，交互0POST；
+损坏/空/移除/401及精确Call/focus通过，source/build/verifier前后hash一致，owned4199退出。
+早夹具/序列化失败和round06无文字图标按钮被误判溢出独立保留，不拼通过；
+round05旧布局通过不替代最终证据。见[交付](docs/CORE_RUN_OBSERVABILITY_2026-12-04.md)与
+[证据](frontend/evidence/run-observability-2026-12-04/README.md)。
+主4180 PID1159735/5173 PID1305022保持，6旧Run/17Call通过新投影，1440/390只读实际可见、
+0写请求；两次原列原行/旧Run/diagnostic核对不变，无正式模型/测试/Run/Decision新增。
+Task原unknown与报告阻塞保持；本轮无后端生产源码修改/重启或新后端全量声称。
+下一优先C07服务端有界聚合/Call分页，再按可拿到的数据独立定义阶段耗时；不自动扩C05权限。
+
 最新交付：2026-12-04（Asia/Tokyo）用户“完成推进”，从干净`cb8753a`
 完成恢复方案剩余软件范围：[ADR-0050](docs/decisions/ADR-0050-coding-research-recovery-diagnostics.md)
 限定编码固定测试/私有副本清理、普通研究显式接续、owner只读API/CLI诊断。
