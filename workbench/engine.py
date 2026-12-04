@@ -9,10 +9,11 @@ from .harness import LocalSuperagentHarness, Paused, parse_plan
 from .store import Store
 from .coding import CodingHarness, CODING_SYSTEM
 from .coding_runner import PythonTestRunner, CodingError
+from .coding_scratch import CodingScratch
 from .plan_suggestions import PlanSuggestionHarness
 from .pi_tool_runs import PiToolRunHarness
 from .execution_contracts import (
-    MODE_PI, MODE_SUGGESTION, MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH, ExecutionContractError, recorded_mode, resolve_execution,
+    DEFAULT_MODE, MODE_CODING, MODE_PI, MODE_SUGGESTION, MODE_WORKERS, MODE_QUESTIONS, MODE_QUESTION_DISPATCH, ExecutionContractError, recorded_mode, resolve_execution,
 )
 from .execution_ports import ModelPortRegistry, mode_ports
 from .bounded_workers import (
@@ -40,7 +41,8 @@ class Engine:
         self.current = None
         self.loop_task = None
         self.harness = LocalSuperagentHarness(store)
-        self.coding = CodingHarness(store, PythonTestRunner())
+        self.scratch = CodingScratch(store.path.parent)
+        self.coding = CodingHarness(store, PythonTestRunner(self.scratch))
         self.plan_suggestions = PlanSuggestionHarness(store)
         pi_provider = getattr(self.provider, "pi_tools", None)
         self.pi_tools = PiToolRunHarness(store, pi_provider)
@@ -61,6 +63,7 @@ class Engine:
         self.pi_tools.model_port = self.model_ports.pi_native
 
     def start(self):
+        self.scratch.recover()
         self.store.recover()
         self.loop_task = asyncio.create_task(self.loop())
 
@@ -195,7 +198,7 @@ class Engine:
                     self.checkpoint,
                     system=system,
                 )
-                if mode not in {MODE_QUESTIONS, MODE_SUGGESTION, MODE_PI}:
+                if mode not in {DEFAULT_MODE, MODE_CODING, MODE_QUESTIONS, MODE_SUGGESTION, MODE_PI}:
                     self.store.finish_run(run["id"], "succeeded")
         except Paused:
             self.store.finish_run(run["id"], "paused")

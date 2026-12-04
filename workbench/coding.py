@@ -4,7 +4,6 @@ from contextlib import closing, contextmanager
 import json
 from pathlib import Path, PurePosixPath
 import sqlite3
-import tempfile
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -407,7 +406,7 @@ class CodingHarness:
         original = file_records(candidate["snapshot"].get("origin_files", candidate["snapshot"]["files"]))
         current = dict(baseline)
         await self.runner.probe(config.test_profile)
-        with tempfile.TemporaryDirectory(prefix="mybot-coding-work-") as directory:
+        with self.runner.workspace() as directory:
             root = Path(directory)
             def write_copy():
                 for name, content in current.items():
@@ -424,10 +423,10 @@ class CodingHarness:
                 )
                 self.store.agent_status(agent["id"], "running")
                 result = await self.runner.run(root, config.tests, config.test_timeout, profile=config.test_profile)
-                self.store.agent_status(agent["id"], "succeeded" if result["passed"] else "failed")
-                self.store.artifact(run["id"], agent["id"], f"实际测试 · {round_number}", "test_result",
-                                    dump({**result, "round": round_number, "test_files": config.tests}))
                 with self.store.transaction() as db:
+                    self.store._agent_status(db, agent["id"], "succeeded" if result["passed"] else "failed")
+                    self.store._artifact(db, run["id"], agent["id"], f"实际测试 · {round_number}", "test_result",
+                                         dump({**result, "round": round_number, "test_files": config.tests}))
                     self.store.event(db, "coding.tests.completed", {
                         "round": round_number, "exit_code": result["exit_code"],
                         "tests_run": result["tests_run"], "passed": result["passed"],
@@ -479,17 +478,24 @@ class CodingHarness:
                 diff = code_diff(original, current)
                 if not diff:
                     raise CodingError("coding_no_change")
-                self.store.artifact(run["id"], agent["id"], f"补丁 Diff · {number}", "diff", diff)
-                if config.continuation is not None:
-                    self.store.artifact(run["id"], agent["id"], f"本轮增量 · {number}", "incremental_diff",
-                                        code_diff(baseline, current))
-                self.store.artifact(run["id"], agent["id"], f"代码检查点 · {number}", "code_checkpoint",
-                                    dump(checkpoint_content(run, number, current)))
+                checkpoint(run["id"])
+                with self.store.transaction() as db:
+                    self.store._artifact(db, run["id"], agent["id"], f"补丁 Diff · {number}", "diff", diff)
+                    if config.continuation is not None:
+                        self.store._artifact(db, run["id"], agent["id"], f"本轮增量 · {number}", "incremental_diff",
+                                             code_diff(baseline, current))
+                    self.store._artifact(db, run["id"], agent["id"], f"代码检查点 · {number}", "code_checkpoint",
+                                         dump(checkpoint_content(run, number, current)))
                 result = await test(number)
                 if result["passed"]:
-                    self.store.artifact(run["id"], agent["id"], "研发实现与验证", "report",
-                                        f"{parsed.summary}\n\n实际测试：{result['tests_run']} 项，退出码 0。\n"
-                                        "修改仅在隔离副本中。原项目未写入、未合并、未提交，等待人工审查。")
+                    checkpoint(run["id"])
+                    with self.store.transaction() as db:
+                        if db.execute("SELECT status FROM runs WHERE id=?", (run["id"],)).fetchone()["status"] != "running":
+                            raise CodingError("coding_publication_not_running")
+                        self.store._artifact(db, run["id"], agent["id"], "研发实现与验证", "report",
+                                             f"{parsed.summary}\n\n实际测试：{result['tests_run']} 项，退出码 0。\n"
+                                             "修改仅在隔离副本中。原项目未写入、未合并、未提交，等待人工审查。")
+                        self.store._finish_run(db, run["id"], "succeeded")
                     return
             raise CodingError("coding_tests_failed")
 

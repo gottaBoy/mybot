@@ -119,6 +119,57 @@ Pi若在工具started、实际只读执行、completed或第二Call期间退出�
 不创建新Run，不代表模型成功、可重新执行或费用已结算。
 既有unknown不会自动解除，升级前残留的部分成果不自动补全或将旧Run改为成功。
 
+## 编码与普通研究
+
+[ADR-0050](decisions/ADR-0050-coding-research-recovery-diagnostics.md)补剩余两个模式，
+实际回归和启用结果见[软件交付](CORE_C06_SOFTWARE_DELIVERY_2026-12-04.md)。
+编码的测试收据/validator/完成事件、每轮Diff/增量Diff/checkpoint、最终报告/Run成功分别
+同事务提交。中断时缺的证据仍缺，不从报告文字补造测试或把旧通过沿用到新Run。
+原编码Run不原地resume；继续仍须显式选择合法checkpoint并冻结新候选/确认。
+
+新编码工作/probe副本仅在私有data目录的`coding-scratch/<随机ID>/source`。
+父目录700、marker600；重启在已有worker lock内先验证全部目录的归属/marker，
+再用descriptor-relative、symlink-resistant删除。未知名称、错误marker/权限或不安全路径
+停止清理并保留，不能凭`mybot-*`前缀删除任意文件；旧`/tmp`遗留不会被扫描。
+这不授权写/删原项目或一般宿主目录。
+
+可信Python/Node入口在运行选中源码之前安装parent-death SIGKILL并核对父进程，
+固定seccomp禁止选中代码更改prctl保护。正常取消/timeout仍wait/reap；
+宿主突然退出后的孤儿zombie最终回收由系统init负责，不能宣称另一个进程已waitpid。
+Node可信addon源码改变后需按原固定profile流程显式重建；不自动下载依赖或更换Node版本。
+
+普通研究中断不会自动继续；原prepared recovery intent、原请求ID、资料/预算、新确认与
+重放确认保持。成功研究步骤可以复制到明确授权的child Run，原source不改。
+只保存synthesis模型文字而缺最终报告，不算整个汇总完成；预览保留至少一个需要重做的步骤，
+避免所有步骤被错误reuse而无法继续。新最终报告与成功Run原子提交。
+
+## 只读诊断
+
+owner可读取：
+
+```text
+GET /api/tasks/{TASK_ID}/recovery-diagnostic?run_id={RUN_ID}
+GET /api/tasks/{TASK_ID}/recovery-diagnostic?request_id={ORIGINAL_REQUEST_ID}
+```
+
+offline使用已有SQLite文件，不实例化Store/Engine或进行执行恢复：
+
+```bash
+PYTHONPATH=. .venv/bin/python -m workbench.database diagnose \
+  --database .runtime/workbench.sqlite3 --task-id TASK_ID --run-id RUN_ID
+```
+
+`--request-id`与`--run-id`互斥，不自动选择latest。响应含实际mode/持久阶段、Call及已知/未知
+usage、成果metadata、最后事件metadata和同Task未决原请求，所有清单最多64项并标has_more。
+当前成功Run也可能有旧请求未决，历史unknown Call不会被当前成功遮蔽。
+没有prompt、源文件/报告正文、endpoint/key或原始错误文字；诊断不等于人工验收或授权。
+
+坏参数422、未授权401/403、缺对象404、损坏身份409、暂时读取失败503分别表达，
+失败不伪造空结果。截断Call没有充分证据时processing_unknown为null，
+usage缺失保持unknown。设备cookie不回退owner。GET不清锁、不创建candidate/Call/Run，
+返回内容是单次SQLite快照，之后执行仍需原业务入口重新准入。
+本批未增加前端面板；API/命令行是实际诊断入口。
+
 ## 失败处理
 
 | 结果 | 处理 |

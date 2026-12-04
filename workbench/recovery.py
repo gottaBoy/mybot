@@ -46,7 +46,10 @@ def retry_preview(run: dict, agents: list[dict], calls: list[dict], artifacts: l
         })
     reuse_synthesis = keep_plan and all(
         f"research-{index}" in reusable for index in range(len(run["plan"]))
-    ) and completed("synthesis")
+    ) and completed("synthesis") and any(
+        artifact["kind"] == "report" and artifact["agent_id"] == by_step["synthesis"]["id"]
+        for artifact in artifacts
+    )
     if reuse_synthesis:
         reusable.append("synthesis")
     steps.append({

@@ -5,6 +5,14 @@
 
 ## 最新产品反馈
 
+2026-12-04（Asia/Tokyo）用户“完成推进”，按
+[ADR-0050](decisions/ADR-0050-coding-research-recovery-diagnostics.md)补恢复方案剩余软件范围：
+三固定profile测试parent death/私有副本清理、编码证据分组提交、普通研究原ID显式接续、
+七模式owner只读API/CLI诊断。最后2458后端全量和受控本机启用/原行复验已通过，结果见
+[交付记录](CORE_C06_SOFTWARE_DELIVERY_2026-12-04.md)。
+C06五条有界软件验收条件完成，当前目录剩18包（6核心/8扩展/2认证/2暂缓），
+排除暂缓16；原119历史台账不改。真实Provider/费用/远端设备认证仍独立。
+
 2026-12-04用户“给出方案，继续”，形成[恢复分步方案](CORE_RECOVERY_ROADMAP_2026-12-04.md)：
 本轮计划建议/Pi工具→随后编码测试与普通研究→统一只读诊断。
 [ADR-0049](decisions/ADR-0049-suggestion-pi-crash-recovery.md)限定本轮两个模式，

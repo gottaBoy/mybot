@@ -49,6 +49,7 @@ from .project_resources import (
     read_project_detail, read_project_query,
 )
 from .recovery import MODEL_FIELDS
+from .recovery_diagnostics import DiagnosticError, read_diagnostic
 from .schemas import (
     ArtifactDecision, BackendCheck, BackendCreate, DefaultModel, Login, ModelCreate, ModelTest, ProjectCreate,
     RecoveryIntentCreate, RecoveryIntentExecute, Resume, RunCreate, RunRetry, TaskCreate,
@@ -300,6 +301,10 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     @app.exception_handler(ExecutionContractError)
     async def execution_contract_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=409)
+
+    @app.exception_handler(DiagnosticError)
+    async def recovery_diagnostic_error(request, exc):
+        return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
 
     @app.exception_handler(TaskTurnError)
     async def task_turn_error(request, exc):
@@ -1349,6 +1354,17 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
             raise RunQueryError("run_query_parameters_invalid")
         candidate = parse_run_query(query, sorts, scope_project_id, page, page_size)
         return read_run_page(store.path, candidate)
+
+    @app.get("/api/tasks/{identifier}/recovery-diagnostic")
+    def recovery_diagnostic(identifier: str, request: Request):
+        if (
+            any(key not in {"run_id", "request_id"} or len(request.query_params.getlist(key)) != 1
+                for key in request.query_params)
+        ):
+            raise DiagnosticError("recovery_diagnostic_parameters_invalid", 422)
+        return read_diagnostic(
+            store.path, identifier, request.query_params.get("run_id"), request.query_params.get("request_id"),
+        )
 
     @app.get("/api/runs/{identifier}")
     async def run_detail(identifier: str):

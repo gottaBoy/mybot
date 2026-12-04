@@ -1,5 +1,11 @@
 # 实现进度与平台范围
 
+2026-12-04（Asia/Tokyo）按[ADR-0050](decisions/ADR-0050-coding-research-recovery-diagnostics.md)
+推进编码/普通研究恢复和七模式只读诊断；三固定测试parent death/私有副本清理、
+成组证据与最终原子提交、原ID/fresh consent接续。最后2458全量/本机启用1159735/
+原行与诊断复验通过；五条软件验收依据见[交付](CORE_C06_SOFTWARE_DELIVERY_2026-12-04.md)。
+C06有界软件关闭、当前剩18包，真实环境另列，不假称前端面板。
+
 2026-12-04用户“给出方案，继续”，按[恢复方案](CORE_RECOVERY_ROADMAP_2026-12-04.md)
 和[ADR-0049](decisions/ADR-0049-suggestion-pi-crash-recovery.md)补计划建议/Pi工具中断：
 建议Artifact/绑定/Run、Pi报告/Agent/Run原子完成，unknown即时持久、重复恢复幂等、

@@ -1,5 +1,33 @@
 # 下次从这里继续
 
+最新交付：2026-12-04（Asia/Tokyo）用户“完成推进”，从干净`cb8753a`
+完成恢复方案剩余软件范围：[ADR-0050](docs/decisions/ADR-0050-coding-research-recovery-diagnostics.md)
+限定编码固定测试/私有副本清理、普通研究显式接续、owner只读API/CLI诊断。
+[交付](docs/CORE_C06_SOFTWARE_DELIVERY_2026-12-04.md)按五条件关闭有界C06软件包，
+当前20目录已关C01/C06、剩18：6核心/8扩展/2认证/2暂缓；排除暂缓16（开发14/认证2）。
+119/9/110历史不改，不代表完整产品或真实环境认证。下一核心以当前目标和剩余目录为准。
+
+三固定profile实际test parent death/正常wait-reap、私有coding-scratch归属标记与安全重启清理，
+不扫描旧/tmp、不写原项目。测试收据/validator/event、每轮Diff/checkpoint、
+最终coding/research report/Run分别同事务。普通研究original-ID prepared recovery/
+fresh consent/重放确认child仅执行未完成步骤，缺报告synthesis不能误判全部reuse。
+owner新GET recovery-diagnostic与database diagnose只读7mode元数据、usage未知、
+当前/历史原请求锁；无正文/endpoint/secret、无新模型/清锁，503/409/404等分开。
+
+最后全量2458pass/740.70s/1既有warning，含67编码研究scratch+27诊断新增及原100进程；
+18源码/测试/Node可信addon摘要前后保持。Node同固定版本本机显式重建，无依赖安装。
+早进程51pass/15fixture fail已修后66pass，合并192pass；两早全量为诊断收紧手动中止，
+不冒充完整pass。无新frontend/build/browser验收。
+
+主4180从idle3907969经新一致backup/Store副本/原列原行比对、优雅退出及worker lock释放，
+原command/cwd/env启用1159735；5173保持HTTP200。两次GET-only原行、6Run投影/
+新诊断、v1/原ledger/quick_check/FK0通过；正式1Project/1Task/6Run/1Model/18Agent/
+17Call/6Artifact/157Event与Workflow、空准备/验收表不变，无模型/测试/候选/Run/Decision/
+迁移新增。Task仍unreviewed/can_accept=false，原报告与未决操作blocker保持。
+私有backup`.runtime/backups/before-c06-software-20261204T020743Z/`700/文件600，
+新空scratch700不入Git，PID-bound activation不可盲重跑。
+真实Provider/SDK丢失、外部费用、远端多实例及设备/硬件认证保持C02/E03/V01/V02范围。
+
 最新交付：2026-12-04用户“给出方案，继续”，从干净`d333304`完成AI计划建议/Pi工具恢复首片。
 [分步方案](docs/CORE_RECOVERY_ROADMAP_2026-12-04.md)按建议/Pi→编码测试→普通研究→只读诊断，
 本轮落地[ADR-0049](docs/decisions/ADR-0049-suggestion-pi-crash-recovery.md)两个模式。

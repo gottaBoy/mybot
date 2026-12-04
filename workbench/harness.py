@@ -261,5 +261,10 @@ class LocalSuperagentHarness:
 {reports}
 给出最终研发方案，包含结论、引用与依据、分歧、风险、待验证项和具体下一步。
 明确区分资料事实与推断，不能声称测试通过或代码已经修改。""")
-        if not any(item["kind"] == "report" for item in self.store.list("artifacts", run["id"])):
-            self.store.artifact(run["id"], synthesis["id"], "研发调研方案", "report", answer)
+        checkpoint(run["id"])
+        with self.store.transaction() as db:
+            if db.execute("SELECT status FROM runs WHERE id=?", (run["id"],)).fetchone()["status"] != "running":
+                raise asyncio.CancelledError()
+            if not db.execute("SELECT 1 FROM artifacts WHERE run_id=? AND kind='report'", (run["id"],)).fetchone():
+                self.store._artifact(db, run["id"], synthesis["id"], "研发调研方案", "report", answer)
+            self.store._finish_run(db, run["id"], "succeeded")

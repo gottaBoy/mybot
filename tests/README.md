@@ -103,6 +103,23 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:tests .venv/bin/python -m pytest \
 不启动真实Pi SDK子进程或付费模型；原Worker55专项保持原文件。
 见[方案与本批结果](../docs/CORE_RECOVERY_ROADMAP_2026-12-04.md)。
 
+编码/普通研究与只读诊断：
+
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=.:tests .venv/bin/python -m pytest \
+  -c /dev/null -p no:cacheprovider -q \
+  tests/test_coding_research_recovery.py tests/test_recovery_diagnostics.py
+```
+
+三固定profile实际baseline失败/修复通过、test/Diff/checkpoint/report提交前后中断、
+宿主退出后的真实测试parent death、owned scratch重启清理与symlink反例；
+普通研究经prepared recovery intent/fresh consent/重放确认创建child，核对源Run不变。
+诊断实际HTTP/CLI/read-only SQLite，覆盖七模式、历史unknown、正文隔离、
+错误状态/权限/边界/truncation；不运行主库或付费模型。
+Node可信模块须因新增prctl限制显式本机重建，命令仍为`runtime/node-test/build.py`，
+不自动安装依赖。原100项Worker/建议/Pi进程测试保持。
+失败轮、最终全量和主启用见[交付记录](../docs/CORE_C06_SOFTWARE_DELIVERY_2026-12-04.md)。
+
 ## 浏览器
 
 需要 Node.js、Playwright 和本机 Chrome。测试工具可安装在仓库之外：

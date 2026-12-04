@@ -22,8 +22,12 @@ class CodingError(Exception):
 
 
 class PythonTestRunner:
-    def __init__(self):
+    def __init__(self, scratch=None):
         self.entry = Path(__file__).with_name("test_sandbox.py").resolve()
+        self.scratch = scratch
+
+    def workspace(self, prefix="mybot-coding-work-"):
+        return self.scratch.workspace() if self.scratch else tempfile.TemporaryDirectory(prefix=prefix)
 
     async def command(self, workspace, mode, timeout, canary=None, profile="python-unittest"):
         if profile not in PROFILES:
@@ -42,6 +46,7 @@ class PythonTestRunner:
             *argv, cwd=workspace, env={
                 "LANG": "C.UTF-8", "PYTHONHASHSEED": "0",
                 "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+                "MYBOT_TEST_PARENT_PID": str(os.getpid()),
             },
             stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.STDOUT, start_new_session=True,
@@ -93,7 +98,7 @@ class PythonTestRunner:
             raise CodingError("coding_profile_invalid", 422)
         if profile == "node-test":
             node_runtime()
-            with tempfile.TemporaryDirectory(prefix="mybot-node-probe-") as directory:
+            with self.workspace("mybot-node-probe-") as directory:
                 root = Path(directory)
                 source = root / "source"
                 source.mkdir()
@@ -115,7 +120,7 @@ class PythonTestRunner:
                 ):
                     raise CodingError("coding_node_sandbox_unavailable", 422)
             return {"id": "landlock-seccomp-node", "available": True, "profile": profile}
-        with tempfile.TemporaryDirectory(prefix="mybot-coding-probe-") as directory:
+        with self.workspace("mybot-coding-probe-") as directory:
             root = Path(directory)
             source = root / "source"
             source.mkdir()

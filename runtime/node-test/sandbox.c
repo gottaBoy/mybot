@@ -71,7 +71,7 @@ static napi_value confine(napi_env env, napi_callback_info info) {
     "clone", "clone3", "fork", "vfork", "execve", "execveat",
     "ptrace", "process_vm_readv", "process_vm_writev", "pidfd_getfd",
     "kill", "tkill", "tgkill", "rt_sigqueueinfo", "rt_tgsigqueueinfo",
-    "pidfd_send_signal", "process_madvise",
+    "pidfd_send_signal", "process_madvise", "prctl",
     "chmod", "fchmod", "fchmodat", "fchmodat2", "chown", "lchown",
     "fchown", "fchownat", "setxattr", "lsetxattr", "fsetxattr",
     "removexattr", "lremovexattr", "fremovexattr",

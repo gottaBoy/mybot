@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import platform
 import resource
+import signal
 import sys
 
 
@@ -19,6 +20,10 @@ class PathRule(ctypes.Structure):
 
 
 def main():
+    parent = int(os.environ.pop("MYBOT_TEST_PARENT_PID"))
+    libc = ctypes.CDLL(None, use_errno=True)
+    if parent <= 1 or libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0 or os.getppid() != parent:
+        raise RuntimeError("test_parent_guard_unavailable")
     workspace, node, runtime, selection = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4]
     if platform.system() != "Linux" or platform.machine() not in {"aarch64", "x86_64"}:
         raise RuntimeError("coding_node_sandbox_unavailable")

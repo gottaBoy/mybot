@@ -56,6 +56,11 @@ ADR-0049 makes new plan-suggestion Artifact/job/Run completion atomic and new
 native-Pi report/Agent/Run completion atomic. Preserve metered text-Agent facts
 separately. Previously claimed queued work is not untouched; no remaining model
 or tool steps replay. Unknown stays sticky and recovery must be idempotent.
+ADR-0050 adds owned private coding scratch cleanup and parent-death protection
+to the same fixed test profiles, grouped coding evidence, atomic coding/research
+reports and metadata-only recovery diagnostics. Never clean arbitrary /tmp
+prefixes or bypass an invalid scratch marker. Diagnostic GET/CLI is observation,
+not execution consent, lock release, process liveness or Task acceptance.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and

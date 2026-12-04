@@ -119,7 +119,23 @@ def main(argv=None):
         command.add_argument("--database", required=True, type=Path)
         if name == "rehearse":
             command.add_argument("--output", required=True, type=Path)
+    diagnostic = commands.add_parser("diagnose")
+    diagnostic.add_argument("--database", required=True, type=Path)
+    diagnostic.add_argument("--task-id", required=True)
+    selector = diagnostic.add_mutually_exclusive_group(required=True)
+    selector.add_argument("--run-id")
+    selector.add_argument("--request-id")
     args = parser.parse_args(argv)
+    if args.command == "diagnose":
+        from .recovery_diagnostics import DiagnosticError, read_diagnostic
+        try:
+            result = read_diagnostic(args.database, args.task_id, args.run_id, args.request_id)
+        except (DiagnosticError, OSError) as exc:
+            print(json.dumps({"ok": False, "error": exc.code if isinstance(exc, DiagnosticError)
+                              else "database_path_unavailable"}))
+            return 2
+        print(json.dumps(result, ensure_ascii=True))
+        return 0
     try:
         result = status(args.database) if args.command == "status" else rehearse(args.database, args.output)
     except (MigrationError, sqlite3.Error, OSError) as exc:

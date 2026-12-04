@@ -1463,6 +1463,17 @@ class Store:
                     ).fetchone():
                         raise ValueError("worker_dispatch_restart_replay_forbidden")
                 execution = resolve_execution(run)
+                if execution.mode == "coding-v1":
+                    job = db.execute(
+                        "SELECT * FROM coding_jobs WHERE run_id=? AND request_id=?",
+                        (row["id"], row["request_id"]),
+                    ).fetchone()
+                    if (
+                        job is None or job["state"] != "applied" or job["candidate_hash"] != context.get("hash")
+                        or any(db.execute(f"SELECT 1 FROM {table} WHERE run_id=?", (row["id"],)).fetchone()
+                               for table in ("calls", "agents", "artifacts"))
+                    ):
+                        raise ValueError("coding_restart_replay_forbidden")
                 if execution.mode == "plan-suggestion-v1":
                     from .plan_suggestions import PlanSuggestionService
                     from .task_turns import TaskTurnService
@@ -2064,7 +2075,7 @@ class Store:
                            (dst, "Server stopped; provider outcome and usage may be unknown", row["id"]))
                 db.execute("UPDATE calls SET status='interrupted',error='server_interrupted',ended_at=? WHERE run_id=? AND status='running'",
                            (now(), row["id"]))
-                db.execute("UPDATE agents SET status='interrupted',ended_at=? WHERE run_id=? AND status='running'",
+                db.execute("UPDATE agents SET status='interrupted',ended_at=? WHERE run_id=? AND status IN ('pending','running')",
                            (now(), row["id"]))
                 self.event(db, "run.recovered", {"status": dst, "automatic_replay": False}, row["id"])
 

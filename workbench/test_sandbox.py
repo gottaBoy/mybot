@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import platform
 import resource
+import signal
 import socket
 import sys
 import sysconfig
@@ -81,7 +82,7 @@ def confine(workspace):
             "clone", "clone3", "fork", "vfork", "execve", "execveat",
             "ptrace", "process_vm_readv", "process_vm_writev", "pidfd_getfd",
             "kill", "tkill", "tgkill", "rt_sigqueueinfo", "rt_tgsigqueueinfo",
-            "pidfd_send_signal", "process_madvise",
+            "pidfd_send_signal", "process_madvise", "prctl",
             "chmod", "fchmod", "fchmodat", "fchmodat2", "chown", "lchown",
             "fchown", "fchownat", "setxattr", "lsetxattr", "fsetxattr",
             "removexattr", "lremovexattr", "fremovexattr",
@@ -165,6 +166,10 @@ def run_pytest(workspace, files):
 
 
 def main():
+    parent = int(os.environ.pop("MYBOT_TEST_PARENT_PID"))
+    libc = ctypes.CDLL(None, use_errno=True)
+    if parent <= 1 or libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0 or os.getppid() != parent:
+        raise RuntimeError("test_parent_guard_unavailable")
     workspace, mode = Path(sys.argv[1]).resolve(), sys.argv[2]
     confine(workspace)
     if mode == "probe":
