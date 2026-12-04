@@ -8,7 +8,7 @@ import {
 } from './task-acceptance'
 
 type ReadState<T> = { key: string; value?: T; busy: boolean; error?: boolean }
-function useAcceptanceRead<T>(
+export function useAcceptanceRead<T>(
   key: string,
   enabled: boolean,
   load: (signal: AbortSignal) => Promise<T>,

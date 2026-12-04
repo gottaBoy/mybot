@@ -50,6 +50,7 @@ from .project_resources import (
 )
 from .recovery import MODEL_FIELDS
 from .recovery_diagnostics import DiagnosticError, read_diagnostic
+from .task_work_summary import TaskWorkSummaryService, WorkSummaryError
 from .schemas import (
     ArtifactDecision, BackendCheck, BackendCreate, DefaultModel, Login, ModelCreate, ModelTest, ProjectCreate,
     RecoveryIntentCreate, RecoveryIntentExecute, Resume, RunCreate, RunRetry, TaskCreate,
@@ -103,6 +104,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     worker_questions = engine.worker_questions
     question_dispatch = engine.question_dispatch
     task_acceptance = TaskAcceptanceService(store)
+    task_work_summary = TaskWorkSummaryService(store, task_acceptance, task_plans)
     sessions = {}
     login_attempts = {}
     claim_attempts = {}
@@ -140,6 +142,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     app.state.worker_questions = worker_questions
     app.state.question_dispatch = question_dispatch
     app.state.task_acceptance = task_acceptance
+    app.state.task_work_summary = task_work_summary
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(settings.allowed_hosts))
 
     def loopback(request):
@@ -306,6 +309,10 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
     async def recovery_diagnostic_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
 
+    @app.exception_handler(WorkSummaryError)
+    async def task_work_summary_error(request, exc):
+        return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
+
     @app.exception_handler(TaskTurnError)
     async def task_turn_error(request, exc):
         return JSONResponse({"detail": {"code": exc.code}}, status_code=exc.status)
@@ -435,6 +442,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "worker_questions_v1": True,
                                  "question_dispatch_v1": True,
                                  "task_acceptance_v1": True,
+                                 "task_work_summary_v1": True,
                                  "workspace_counts": True,
                                  "workspace_search": True,
                                  "project_references": True,
@@ -1354,6 +1362,12 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
             raise RunQueryError("run_query_parameters_invalid")
         candidate = parse_run_query(query, sorts, scope_project_id, page, page_size)
         return read_run_page(store.path, candidate)
+
+    @app.get("/api/tasks/{identifier}/work-summary")
+    def task_work_progress(identifier: str, request: Request):
+        if request.query_params:
+            raise WorkSummaryError("task_work_summary_parameters_invalid", 422)
+        return task_work_summary.read(identifier)
 
     @app.get("/api/tasks/{identifier}/recovery-diagnostic")
     def recovery_diagnostic(identifier: str, request: Request):

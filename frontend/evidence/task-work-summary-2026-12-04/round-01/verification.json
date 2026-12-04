@@ -1,0 +1,293 @@
+{
+  "status": "failed",
+  "checks": [
+    "An API-created Task opens with its saved goal, current progress and next step; arranging work opens choices with zero model calls"
+  ],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "Error: CDP error (Input.dispatchMouseEvent): Orca could not protect the user's keyboard focus for this page, so the input was not sent. Retry, or show the page first. (no_pane_answer after 1999 ms)\n    at command (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-task-work-summary.mjs:33:25)\n    at click (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-task-work-summary.mjs:57:10)\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-task-work-summary.mjs:127:3\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+  ],
+  "hashesBefore": {
+    "source": "ba509737d5f7b24376ee8cb95857abb44d8fb2af46f57de6f90fc4b697a65136",
+    "build": "55f8b8db0ef0c96e81f1df89777abe47e50e582fea886fec3d9b262e74668348",
+    "index": "b32272069f0daa3f7786f9bb3b657889ac0b83b04bdd52ac99dcff3f5b83ad84",
+    "verifier": "4eeb0bc71f115ca5a9f78a72b4fa67b459c6109d5643ee7ac272243e012ae228"
+  },
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#task/01510d6c084f40a99342951cfd767f8d",
+    "refs": {
+      "e10": {
+        "name": "",
+        "role": "generic"
+      },
+      "e11": {
+        "name": "Skip to content",
+        "role": "link"
+      },
+      "e12": {
+        "name": "",
+        "role": "generic"
+      },
+      "e13": {
+        "name": "切换为中文",
+        "role": "button"
+      },
+      "e14": {
+        "name": "Dark mode",
+        "role": "button"
+      },
+      "e15": {
+        "name": "Refresh",
+        "role": "button"
+      },
+      "e16": {
+        "name": "Sign out",
+        "role": "button"
+      },
+      "e18": {
+        "name": "Quick find",
+        "role": "button"
+      },
+      "e19": {
+        "name": "Current work",
+        "role": "region"
+      },
+      "e20": {
+        "name": "Task workspace views",
+        "role": "navigation"
+      },
+      "e21": {
+        "name": "Task breakdown & dependencies",
+        "role": "region"
+      },
+      "e22": {
+        "name": "Owned task flow fixture",
+        "role": "link"
+      },
+      "e23": {
+        "name": "Fix input boundary while preserving valid values",
+        "role": "heading"
+      },
+      "e24": {
+        "name": "Current progress",
+        "role": "heading"
+      },
+      "e25": {
+        "name": "Arrange work",
+        "role": "button"
+      },
+      "e26": {
+        "name": "Refresh work status",
+        "role": "button"
+      },
+      "e27": {
+        "name": "Project goal",
+        "role": "heading"
+      },
+      "e28": {
+        "name": "Owned task flow fixture",
+        "role": "heading"
+      },
+      "e29": {
+        "name": "Task goal",
+        "role": "heading"
+      },
+      "e30": {
+        "name": "Acceptance",
+        "role": "heading"
+      },
+      "e31": {
+        "name": "Task breakdown & dependencies",
+        "role": "heading"
+      },
+      "e32": {
+        "name": "Refresh task dependencies",
+        "role": "button"
+      },
+      "e33": {
+        "name": "Break down task",
+        "role": "button"
+      },
+      "e34": {
+        "name": "Get AI suggestion",
+        "role": "button"
+      },
+      "e35": {
+        "name": "Explicit files",
+        "role": "heading"
+      },
+      "e36": {
+        "name": "Run history",
+        "role": "region"
+      },
+      "e37": {
+        "name": "Goal & acceptance",
+        "role": "radio"
+      },
+      "e38": {
+        "name": "Conversation",
+        "role": "radio"
+      },
+      "e39": {
+        "name": "Agent work",
+        "role": "radio"
+      },
+      "e40": {
+        "name": "Artifact review",
+        "role": "radio"
+      },
+      "e41": {
+        "name": "Latest run",
+        "role": "heading"
+      },
+      "e42": {
+        "name": "Run history",
+        "role": "heading"
+      },
+      "e43": {
+        "name": "mybot WORKSPACE",
+        "role": "link"
+      },
+      "e44": {
+        "name": "New task",
+        "role": "button"
+      },
+      "e45": {
+        "name": "Main navigation",
+        "role": "navigation"
+      },
+      "e46": {
+        "name": "Create project",
+        "role": "button"
+      },
+      "e47": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e48": {
+        "name": "",
+        "role": "generic"
+      },
+      "e49": {
+        "name": "Search project directory",
+        "role": "button"
+      },
+      "e50": {
+        "name": "Owned task flow fixture",
+        "role": "button"
+      },
+      "e51": {
+        "name": "Preferences",
+        "role": "button"
+      },
+      "e52": {
+        "name": "Component lab",
+        "role": "link"
+      },
+      "e53": {
+        "name": "Classic workbench",
+        "role": "link"
+      },
+      "e54": {
+        "name": "Overview",
+        "role": "link"
+      },
+      "e55": {
+        "name": "Workbench",
+        "role": "link"
+      },
+      "e56": {
+        "name": "Inbox Inbox task count",
+        "role": "link"
+      },
+      "e57": {
+        "name": "Projects",
+        "role": "link"
+      },
+      "e58": {
+        "name": "Documents",
+        "role": "link"
+      },
+      "e59": {
+        "name": "Workflows",
+        "role": "link"
+      },
+      "e60": {
+        "name": "Device continuation",
+        "role": "link"
+      },
+      "e61": {
+        "name": "Models & resources",
+        "role": "link"
+      },
+      "e62": {
+        "name": "Conversation backends",
+        "role": "link"
+      },
+      "e63": {
+        "name": "Search projects",
+        "role": "textbox"
+      },
+      "e64": {
+        "name": "Previous project page",
+        "role": "button"
+      },
+      "e65": {
+        "name": "Next project page",
+        "role": "button"
+      },
+      "e66": {
+        "name": "Review Task delivery",
+        "role": "button"
+      },
+      "e67": {
+        "name": "Dispatch two workers with clarification",
+        "role": "button"
+      },
+      "e68": {
+        "name": "Change code & validate",
+        "role": "button"
+      },
+      "e69": {
+        "name": "Dispatch two research workers",
+        "role": "button"
+      },
+      "e70": {
+        "name": "Research with clarification",
+        "role": "button"
+      },
+      "e71": {
+        "name": "Copy device continuation link",
+        "role": "button"
+      },
+      "e72": {
+        "name": "Continue on another device",
+        "role": "link"
+      },
+      "e73": {
+        "name": "Refresh task",
+        "role": "button"
+      },
+      "e74": {
+        "name": "Analyze problem",
+        "role": "button"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- generic [ref=e10] clickable [onclick]\n  - link \"Skip to content\" [ref=e11]\n  - complementary\n    - link \"mybot WORKSPACE\" [ref=e43]\n      - strong\n        - StaticText \"mybot\"\n      - StaticText \"WORKSPACE\"\n    - strong\n      - StaticText \"R&D workspace\"\n    - StaticText \"Local · Single user\"\n    - button \"New task\" [ref=e44]\n      - StaticText \"New task\"\n    - navigation \"Main navigation\" [ref=e45]\n      - link \"Overview\" [ref=e54]\n        - StaticText \"Overview\"\n      - link \"Workbench\" [ref=e55]\n        - StaticText \"Workbench\"\n      - link \"Inbox Inbox task count\" [ref=e56]\n        - StaticText \"Inbox\"\n        - StaticText \"1\"\n      - link \"Projects\" [ref=e57]\n        - StaticText \"Projects\"\n      - link \"Documents\" [ref=e58]\n        - StaticText \"Documents\"\n      - link \"Workflows\" [ref=e59]\n        - StaticText \"Workflows\"\n      - link \"Device continuation\" [ref=e60]\n        - StaticText \"Device continuation\"\n      - link \"Models & resources\" [ref=e61]\n        - StaticText \"Models & resources\"\n      - link \"Conversation backends\" [ref=e62]\n        - StaticText \"Conversation backends\"\n    - StaticText \"PROJECTS\"\n    - button \"Create project\" [ref=e46]\n    - LabelText [ref=e47] clickable [cursor:pointer]\n      - StaticText \"Search projects\"\n    - generic [ref=e48] clickable [onclick]\n      - textbox \"Search projects\" [ref=e63]\n    - button \"Search project directory\" [ref=e49]\n    - button \"Owned task flow fixture\" [ref=e50]\n      - StaticText \"Owned task flow fixture\"\n      - StaticText \"1\"\n    - status\n      - StaticText \"1-1 / 1\"\n    - generic \"Project directory pages\"\n      - button \"Previous project page\" [disabled, ref=e64]\n      - button \"Next project page\" [disabled, ref=e65]\n    - button \"Preferences\" [ref=e51]\n      - StaticText \"Preferences\"\n    - link \"Component lab\" [ref=e52]\n    - link \"Classic workbench\" [ref=e53]\n    - StaticText \"Controlled R&D\"\n  - banner\n    - generic [ref=e12] clickable [onclick]\n      - StaticText \"Workspace\"\n      - strong\n        - StaticText \"Task workspace\"\n    - button \"Quick find\" [ref=e18]\n      - StaticText \"Quick find\"\n    - status\n      - StaticText \"Synced\"\n    - button \"切换为中文\" [ref=e13]\n    - button \"Dark mode\" [ref=e14]\n    - button \"Refresh\" [ref=e15]\n    - button \"Sign out\" [ref=e16]\n  - main\n    - generic\n      - sectionheader\n        - link \"Owned task flow fixture\" [ref=e22]\n        - heading \"Fix input boundary while preserving valid values\" [level=1, ref=e23]\n        - paragraph\n          - strong\n            - StaticText \"Goal: \"\n          - StaticText \"Reject invalid values and preserve the existing valid input behavior.\"\n        - paragraph\n          - strong\n            - StaticText \"Acceptance: \"\n          - StaticText \"The selected existing regression tests pass.\"\n        - group\n          - DisclosureTriangle \"Full requirements and record\" [expanded=false]\n            - StaticText \"Full requirements and record\"\n        - StaticText \"Not started\"\n        - StaticText \"Delivery unreviewed\"\n        - StaticText \"0\"\n        - StaticText \"runs\"\n        - group\n          - DisclosureTriangle \"More work options\" [expanded=true]\n            - StaticText \"More work options\"\n          - button \"Review Task delivery\" [ref=e66]\n            - StaticText \"Review Task delivery\"\n          - button \"Dispatch two workers with clarification\" [ref=e67]\n            - StaticText \"Dispatch two workers with clarification\"\n          - button \"Change code & validate\" [ref=e68]\n            - StaticText \"Change code & validate\"\n          - button \"Dispatch two research workers\" [ref=e69]\n            - StaticText \"Dispatch two research workers\"\n          - button \"Research with clarification\" [ref=e70]\n            - StaticText \"Research with clarification\"\n          - button \"Copy device continuation link\" [ref=e71]\n          - link \"Continue on another device\" [ref=e72]\n            - StaticText \"Continue on another device\"\n          - button \"Refresh task\" [ref=e73]\n          - button \"Analyze problem\" [ref=e74]\n            - StaticText \"Analyze problem\"\n      - region \"Current work\" [ref=e19]\n        - heading \"Current progress\" [level=2, ref=e24]\n        - status\n          - StaticText \"Not started. Arrange the work first.\"\n        - button \"Arrange work\" [ref=e25]\n          - StaticText \"Arrange work\"\n        - button \"Refresh work status\" [ref=e26]\n      - navigation \"Task workspace views\" [ref=e20]\n        - radiogroup \"Task view\"\n          - radio \"Goal & acceptance\" [checked=true, ref=e37]\n            - StaticText \"Goal & acceptance\"\n          - radio \"Conversation\" [checked=false, ref=e38]\n            - StaticText \"Conversation\"\n          - radio \"Agent work\" [checked=false, ref=e39]\n            - StaticText \"Agent work\"\n          - radio \"Artifact review\" [checked=false, ref=e40]\n            - StaticText \"Artifact review\"\n      - generic\n        - heading \"Project goal\" [level=2, ref=e27]\n        - heading \"Owned task flow fixture\" [level=3, ref=e28]\n        - paragraph\n          - StaticText \"Not provided\"\n      - generic\n        - heading \"Task goal\" [level=2, ref=e29]\n        - paragraph\n          - StaticText \"Reject invalid values and preserve the existing valid input behavior.\"\n      - generic\n        - heading \"Acceptance\" [level=2, ref=e30]\n        - paragraph\n          - StaticText \"The selected existing regression tests pass.\"\n      - region \"Task breakdown & dependencies\" [ref=e21]\n        - heading \"Task breakdown & dependencies\" [level=2, ref=e31]\n        - button \"Refresh task dependencies\" [ref=e32]\n        - button \"Break down task\" [ref=e33]\n          - StaticText \"Break down task\"\n        - button \"Get AI suggestion\" [ref=e34]\n          - StaticText \"Get AI suggestion\"\n      - generic\n        - heading \"Explicit files\" [level=2, ref=e35]\n        - list\n          - listitem [level=1]\n            - code\n              - StaticText \"README.md\"\n      - complementary \"Task runs\"\n        - generic\n          - heading \"Latest run\" [level=2, ref=e41]\n          - paragraph\n            - StaticText \"No runs yet\"\n        - region \"Run history\" [ref=e36]\n          - heading \"Run history\" [level=2, ref=e42]\n          - StaticText \"0\"\n          - paragraph\n            - StaticText \"No runs yet\"",
+    "browserPageId": "95c283b8-566c-4b19-9e23-badab8091089",
+    "url": "http://localhost:4199/#task/01510d6c084f40a99342951cfd767f8d",
+    "title": "Task workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "ba509737d5f7b24376ee8cb95857abb44d8fb2af46f57de6f90fc4b697a65136",
+    "build": "55f8b8db0ef0c96e81f1df89777abe47e50e582fea886fec3d9b262e74668348",
+    "index": "b32272069f0daa3f7786f9bb3b657889ac0b83b04bdd52ac99dcff3f5b83ad84",
+    "verifier": "4eeb0bc71f115ca5a9f78a72b4fa67b459c6109d5643ee7ac272243e012ae228"
+  },
+  "hashesMatch": true
+}

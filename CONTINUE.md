@@ -1,5 +1,24 @@
 # 下次从这里继续
 
+最新交付：2026-12-05（Asia/Tokyo）用户“好的，按照设计继续”，从`742dc35`完成P1，
+见[ADR-0052](docs/decisions/ADR-0052-task-work-summary.md)与
+[交付记录](docs/CORE_TASK_WORK_SUMMARY_2026-12-05.md)。同SQLite快照只读summary、
+Task首屏目标/当前事实/精确下一步、原执行方式收起、完整验收移到review；无新schema/执行权限。
+最终2483后端全量/759.18s/一个既有warning，含25新summary；三实现测试摘要前后保持，
+另独立4状态流程通过，前端120文件/3435/typecheck/build通过；
+生产round04九流程/12实际主题尺寸/12PNG已过（UTC12/4目录，本地12/5），
+六本地fixture模型响应、读取交互0POST、原文件与source/build/verifier摘要保持、owned4199退出。
+早后端全量主动中止876pass，不拼通过。早browser焦点/刷新时序和round03源码中途变化
+（即使其status曾写passed但hashMatch=false/exit1）独立保留，round04稳定源码重跑为准。
+主4180从idle1159735经新backup/Store副本/原行/优雅退出和lock释放启用3630594，
+5173原1305022保持；两次GET-only原列原行/6Run/execution/diagnostic/v1/ledger保持。
+主1440×900/390×844目标/进展/主动作首屏可见、0写，手机主动作bottom521px；
+原Task仍unreviewed、报告与unknown blocker保持，新主操作核对原Call来源Run。
+备份`.runtime/backups/before-task-work-summary-20261204T174326Z/`700/DB600不入Git，
+无正式模型/测试/候选/Run/Decision/迁移新增。完整验收仅review，四旧视图/深链接保持。
+P1是技术交付，用户可理解性尚待本人判断；P2方案明确进入coding为下一核心，再P3/P4，
+18包与119历史口径保持。不可自动进行真实模型验证或扩大文件/工具授权。
+
 最新方向：2026-12-04（America/New_York）用户反馈“看不懂做了个什么”，要求“你好好设计下”。
 本轮形成[研发任务交付设计](docs/PRODUCT_DELIVERY_DESIGN_2026-12-04.md)，状态为提案，
 尚未改应用。当前首要顺序改为P1任务首屏/当前事实/精确下一步→P2研究方案显式交给coding

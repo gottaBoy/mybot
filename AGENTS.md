@@ -66,6 +66,11 @@ RunDetail response. Preserve missing metrics and reporting denominators; public
 input already includes cache subsets. Recorded Call time sums are not Run wall
 time or phase timing. This is not a bounded aggregation API, billing evidence,
 new execution permission or authority to release unknown outcomes.
+ADR-0052 adds the owner-only same-snapshot Task work summary and a finite
+source-bound next step. It is navigation, not execution consent. Preserve
+complete historical uncertainty checks despite bounded output; summary failures
+must not fall back to inferred ready progress. Keep exact request/Task/Run
+identity, old Task URLs and the original confirmation, draft and unknown guards.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and

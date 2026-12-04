@@ -1,0 +1,422 @@
+{
+  "status": "passed",
+  "checks": [
+    "An API-created Task opens with its saved goal, current progress and next step; arranging work opens choices with zero model calls",
+    "Existing implementation settings remain reachable and keyboard-dismissable without execution",
+    "All twelve actual theme/mode/locale/size combinations show goal, current work and next action in the first viewport",
+    "Actual completed research leads to its exact review view without accepting the Task or invoking a model",
+    "Original prepared request and actual pending question lead to their existing precise surfaces with zero implicit execution",
+    "Real confined failure-to-pass coding appears as ready for review while Task acceptance remains human-owned",
+    "An actual deterministic timeout leads to the exact original Run and never starts a replacement request",
+    "Advertised read failure and wrong Task identity never fall back to an executable next step",
+    "401 removes private Task summary and controls"
+  ],
+  "geometry": [
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(0, 0, 0)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1219.734375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(0, 0, 0)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(255, 255, 255)",
+      "current": {
+        "bottom": 391.84375,
+        "left": 226,
+        "right": 1407,
+        "top": 311.34375
+      },
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 234.84375,
+        "left": 226,
+        "right": 1407,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 360.34375,
+        "left": 1225.84375,
+        "right": 1369,
+        "top": 328.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(255, 255, 255)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(23, 43, 77)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1215.859375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(23, 43, 77)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(230, 233, 239)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1215.859375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(230, 233, 239)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 390.34375,
+        "left": 234,
+        "right": 1399,
+        "top": 309.84375
+      },
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 234.84375,
+        "left": 234,
+        "right": 1399,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 358.84375,
+        "left": 1217.84375,
+        "right": 1361,
+        "top": 326.84375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 510.6875,
+        "left": 18,
+        "right": 372,
+        "top": 386.1875
+      },
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 493.6875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 461.6875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 390.34375,
+        "left": 244,
+        "right": 1389,
+        "top": 309.84375
+      },
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 234.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 358.84375,
+        "left": 1207.84375,
+        "right": 1351,
+        "top": 326.84375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 510.6875,
+        "left": 18,
+        "right": 372,
+        "top": 386.1875
+      },
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 493.6875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 461.6875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 390
+    }
+  ],
+  "screenshots": [
+    "task-neutral-light-1440.png",
+    "task-neutral-light-390.png",
+    "task-neutral-dark-1440.png",
+    "task-neutral-dark-390.png",
+    "task-zira-light-1440.png",
+    "task-zira-light-390.png",
+    "task-zira-dark-1440.png",
+    "task-zira-dark-390.png",
+    "task-gothic-light-1440.png",
+    "task-gothic-light-390.png",
+    "task-gothic-dark-1440.png",
+    "task-gothic-dark-390.png"
+  ],
+  "errors": [],
+  "hashesBefore": {
+    "source": "f3d39df0ee8059a066ac9d1d48f59e7f4bac9ae458d935984c07ff9f01786e64",
+    "build": "0ea4d287d2864a54d408f1fc92dd4772ba7485370fa2f514e56559fe9e9de145",
+    "index": "4786e94f7bb6ac14215c41e8e899e48cf5eca54e0ab0a34fd29471c0e432c552",
+    "verifier": "9303987b640a954a854bccaa9da3fbeb85b23759bf5583c1606609bc24dcab57"
+  },
+  "facts": {
+    "provider_requests": 6,
+    "build_hash": "4786e94f7bb6ac14215c41e8e899e48cf5eca54e0ab0a34fd29471c0e432c552",
+    "original_files_unchanged": true
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "f3d39df0ee8059a066ac9d1d48f59e7f4bac9ae458d935984c07ff9f01786e64",
+    "build": "0ea4d287d2864a54d408f1fc92dd4772ba7485370fa2f514e56559fe9e9de145",
+    "index": "4786e94f7bb6ac14215c41e8e899e48cf5eca54e0ab0a34fd29471c0e432c552",
+    "verifier": "9303987b640a954a854bccaa9da3fbeb85b23759bf5583c1606609bc24dcab57"
+  },
+  "hashesMatch": true
+}

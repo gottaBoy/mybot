@@ -99,6 +99,7 @@ export type Bootstrap = {
     worker_questions_v1?: boolean
     question_dispatch_v1?: boolean
     task_acceptance_v1?: boolean
+    task_work_summary_v1?: boolean
   }
 }
 export type Snapshot = {

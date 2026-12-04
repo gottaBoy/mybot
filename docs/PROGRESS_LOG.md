@@ -2,6 +2,31 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-12-05：P1任务首屏与精确下一步
+
+按用户“按照设计继续”交付ADR-0052，从742dc35在同SQLite快照复用Task验收/计划事实，
+完整检查历史unknown/prepare/question/active后生成有限精确导航；输出有界metadata/total/
+has_more，不读主项目文件、调用模型、迁移schema或解除未知。
+原Task树前置目标/验收、当前工作/下一步，工作方式收起，完整验收移到review，
+原四视图/深链接/表单确认/导航草稿保护继续。P2报告交给coding/P3交付整合/P4执行单仍待。
+
+最终backend2483pass/759.18s/一个既有warning，含25新case且三实现测试摘要保持，
+另独立4状态流程通过；早全量876pass中止不当最终。前端120files/3435、typecheck/build，
+app245.61/76.08gzip、CSS39.89/7.50、lazyTask81.56/24.25及CSS7.07/1.53kB，
+旧大chunk警告保持。production round04九流程/12实际theme-size/12PNG，
+真实HTTP/SQLite/隔离测试、六本地fixture模型回复、读取0POST/原文件保持/摘要一致，
+prepared/待答/研究review/测试fail→pass/超时原ID/503/wrongTask/401与手机首屏通过。
+早焦点/时序/源码中途变化失败独立留证，不声称真实Provider效果/真机/用户理解已验收。
+
+主4180 idle1159735经新一致backup/Store副本/原行核对/优雅退出/lock释放启用3630594，
+5173原1305022保持。两次GET-only6Run投影/diagnostic/v1/ledger和原1Project/1Task/
+6Run/1Model/18Agent/17Call/6Artifact/157Event及空准备/编码/验收表保持。
+主1440/390目标/进展/主动作首屏可见，mobile主动作bottom521px，0写；
+原Task仍报告未接受和unknown阻塞，不创建正式模型/测试/候选/Run/Decision或成功样例。
+备份`.runtime/backups/before-task-work-summary-20261204T174326Z/`目录700/DB600不入Git。
+见[交付](CORE_TASK_WORK_SUMMARY_2026-12-05.md)和
+[最终证据](../frontend/evidence/task-work-summary-2026-12-04/README.md)。18包/119历史口径保持。
+
 ## 2026-12-04：本Run用量汇总与精确Call下钻
 
 ADR-0051从`f0c45b7`实现原Run调用页的Agent／原请求模型／Harness汇总、

@@ -1,0 +1,677 @@
+{
+  "status": "failed",
+  "checks": [
+    "An API-created Task opens with its saved goal, current progress and next step; arranging work opens choices with zero model calls",
+    "Existing implementation settings remain reachable and keyboard-dismissable without execution",
+    "All twelve actual theme/mode/locale/size combinations show goal, current work and next action in the first viewport",
+    "Actual completed research leads to its exact review view without accepting the Task or invoking a model"
+  ],
+  "geometry": [
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(0, 0, 0)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1219.734375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(0, 0, 0)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(255, 255, 255)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1219.734375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(255, 255, 255)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(23, 43, 77)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1215.859375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(23, 43, 77)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(230, 233, 239)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1215.859375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(230, 233, 239)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 390.34375,
+        "left": 244,
+        "right": 1389,
+        "top": 309.84375
+      },
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 234.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 358.84375,
+        "left": 1207.84375,
+        "right": 1351,
+        "top": 326.84375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 510.6875,
+        "left": 18,
+        "right": 372,
+        "top": 386.1875
+      },
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 493.6875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 461.6875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 390.34375,
+        "left": 244,
+        "right": 1389,
+        "top": 309.84375
+      },
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 234.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 358.84375,
+        "left": 1207.84375,
+        "right": 1351,
+        "top": 326.84375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 510.6875,
+        "left": 18,
+        "right": 372,
+        "top": 386.1875
+      },
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 493.6875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 461.6875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 390
+    }
+  ],
+  "screenshots": [
+    "task-neutral-light-1440.png",
+    "task-neutral-light-390.png",
+    "task-neutral-dark-1440.png",
+    "task-neutral-dark-390.png",
+    "task-zira-light-1440.png",
+    "task-zira-light-390.png",
+    "task-zira-dark-1440.png",
+    "task-zira-dark-390.png",
+    "task-gothic-light-1440.png",
+    "task-gothic-light-390.png",
+    "task-gothic-dark-1440.png",
+    "task-gothic-dark-390.png",
+    "failure.png"
+  ],
+  "errors": [
+    "Error: Timed out: Exact question source\n    at wait (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-task-work-summary.mjs:59:9)\n    at async file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-task-work-summary.mjs:217:3"
+  ],
+  "hashesBefore": {
+    "source": "ba509737d5f7b24376ee8cb95857abb44d8fb2af46f57de6f90fc4b697a65136",
+    "build": "55f8b8db0ef0c96e81f1df89777abe47e50e582fea886fec3d9b262e74668348",
+    "index": "b32272069f0daa3f7786f9bb3b657889ac0b83b04bdd52ac99dcff3f5b83ad84",
+    "verifier": "66d0a3f9a8607671b2cff84b03c33a87cd65f466871b09293bb25a506e67d365"
+  },
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#task/5400d1790161457aaa5f98e4346051f8",
+    "refs": {
+      "e893": {
+        "name": "",
+        "role": "generic"
+      },
+      "e894": {
+        "name": "Skip to content",
+        "role": "link"
+      },
+      "e906": {
+        "name": "",
+        "role": "generic"
+      },
+      "e907": {
+        "name": "切换为中文",
+        "role": "button"
+      },
+      "e908": {
+        "name": "Light mode",
+        "role": "button"
+      },
+      "e909": {
+        "name": "Refresh",
+        "role": "button"
+      },
+      "e910": {
+        "name": "Sign out",
+        "role": "button"
+      },
+      "e923": {
+        "name": "Quick find",
+        "role": "button"
+      },
+      "e924": {
+        "name": "Current work",
+        "role": "region"
+      },
+      "e925": {
+        "name": "Task workspace views",
+        "role": "navigation"
+      },
+      "e926": {
+        "name": "Task breakdown & dependencies",
+        "role": "region"
+      },
+      "e927": {
+        "name": "Owned task flow fixture",
+        "role": "link"
+      },
+      "e928": {
+        "name": "Clarify the negative boundary",
+        "role": "heading"
+      },
+      "e929": {
+        "name": "Current progress",
+        "role": "heading"
+      },
+      "e930": {
+        "name": "View pending question",
+        "role": "button"
+      },
+      "e931": {
+        "name": "Refresh work status",
+        "role": "button"
+      },
+      "e932": {
+        "name": "Research question",
+        "role": "heading"
+      },
+      "e933": {
+        "name": "Boundary researcher",
+        "role": "heading"
+      },
+      "e934": {
+        "name": "Answer question",
+        "role": "button"
+      },
+      "e935": {
+        "name": "Dismiss question",
+        "role": "button"
+      },
+      "e936": {
+        "name": "Open source Run",
+        "role": "link"
+      },
+      "e937": {
+        "name": "Refresh question",
+        "role": "button"
+      },
+      "e938": {
+        "name": "Project goal",
+        "role": "heading"
+      },
+      "e939": {
+        "name": "Owned task flow fixture",
+        "role": "heading"
+      },
+      "e940": {
+        "name": "Task goal",
+        "role": "heading"
+      },
+      "e941": {
+        "name": "Acceptance",
+        "role": "heading"
+      },
+      "e942": {
+        "name": "Task breakdown & dependencies",
+        "role": "heading"
+      },
+      "e943": {
+        "name": "Refresh task dependencies",
+        "role": "button"
+      },
+      "e944": {
+        "name": "Break down task",
+        "role": "button"
+      },
+      "e945": {
+        "name": "Explicit files",
+        "role": "heading"
+      },
+      "e946": {
+        "name": "Run history",
+        "role": "region"
+      },
+      "e947": {
+        "name": "Goal & acceptance",
+        "role": "radio"
+      },
+      "e948": {
+        "name": "Conversation",
+        "role": "radio"
+      },
+      "e949": {
+        "name": "Agent work",
+        "role": "radio"
+      },
+      "e950": {
+        "name": "Artifact review",
+        "role": "radio"
+      },
+      "e951": {
+        "name": "Latest run",
+        "role": "heading"
+      },
+      "e952": {
+        "name": "View Agent work",
+        "role": "button"
+      },
+      "e953": {
+        "name": "Review artifacts",
+        "role": "button"
+      },
+      "e954": {
+        "name": "Run history",
+        "role": "heading"
+      },
+      "e955": {
+        "name": "View run 5f58c9779084426d9e7da6b245eae501",
+        "role": "button"
+      },
+      "e957": {
+        "name": "mybot WORKSPACE",
+        "role": "link"
+      },
+      "e958": {
+        "name": "New task",
+        "role": "button"
+      },
+      "e959": {
+        "name": "Main navigation",
+        "role": "navigation"
+      },
+      "e960": {
+        "name": "Create project",
+        "role": "button"
+      },
+      "e961": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e962": {
+        "name": "",
+        "role": "generic"
+      },
+      "e963": {
+        "name": "Search project directory",
+        "role": "button"
+      },
+      "e964": {
+        "name": "Owned task flow fixture",
+        "role": "button"
+      },
+      "e965": {
+        "name": "Preferences",
+        "role": "button"
+      },
+      "e966": {
+        "name": "Component lab",
+        "role": "link"
+      },
+      "e967": {
+        "name": "Classic workbench",
+        "role": "link"
+      },
+      "e968": {
+        "name": "Overview",
+        "role": "link"
+      },
+      "e969": {
+        "name": "Workbench",
+        "role": "link"
+      },
+      "e970": {
+        "name": "Inbox",
+        "role": "link"
+      },
+      "e971": {
+        "name": "Projects",
+        "role": "link"
+      },
+      "e972": {
+        "name": "Documents",
+        "role": "link"
+      },
+      "e973": {
+        "name": "Workflows",
+        "role": "link"
+      },
+      "e974": {
+        "name": "Device continuation",
+        "role": "link"
+      },
+      "e975": {
+        "name": "Models & resources",
+        "role": "link"
+      },
+      "e976": {
+        "name": "Conversation backends",
+        "role": "link"
+      },
+      "e977": {
+        "name": "Search projects",
+        "role": "textbox"
+      },
+      "e978": {
+        "name": "Previous project page",
+        "role": "button"
+      },
+      "e979": {
+        "name": "Next project page",
+        "role": "button"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- generic [ref=e893] clickable [onclick]\n  - link \"Skip to content\" [ref=e894]\n  - complementary\n    - link \"mybot WORKSPACE\" [ref=e957]\n      - strong\n        - StaticText \"mybot\"\n      - StaticText \"WORKSPACE\"\n    - strong\n      - StaticText \"R&D workspace\"\n    - StaticText \"Local · Single user\"\n    - button \"New task\" [ref=e958]\n      - StaticText \"New task\"\n    - navigation \"Main navigation\" [ref=e959]\n      - link \"Overview\" [ref=e968]\n        - StaticText \"Overview\"\n      - link \"Workbench\" [ref=e969]\n        - StaticText \"Workbench\"\n      - link \"Inbox\" [ref=e970]\n        - StaticText \"Inbox\"\n      - link \"Projects\" [ref=e971]\n        - StaticText \"Projects\"\n      - link \"Documents\" [ref=e972]\n        - StaticText \"Documents\"\n      - link \"Workflows\" [ref=e973]\n        - StaticText \"Workflows\"\n      - link \"Device continuation\" [ref=e974]\n        - StaticText \"Device continuation\"\n      - link \"Models & resources\" [ref=e975]\n        - StaticText \"Models & resources\"\n      - link \"Conversation backends\" [ref=e976]\n        - StaticText \"Conversation backends\"\n    - StaticText \"PROJECTS\"\n    - button \"Create project\" [ref=e960]\n    - LabelText [ref=e961] clickable [cursor:pointer]\n      - StaticText \"Search projects\"\n    - generic [ref=e962] clickable [onclick]\n      - textbox \"Search projects\" [ref=e977]\n    - button \"Search project directory\" [ref=e963]\n    - button \"Owned task flow fixture\" [ref=e964]\n      - StaticText \"Owned task flow fixture\"\n      - StaticText \"2\"\n    - status\n      - StaticText \"1-1 / 1\"\n    - generic \"Project directory pages\"\n      - button \"Previous project page\" [disabled, ref=e978]\n      - button \"Next project page\" [disabled, ref=e979]\n    - button \"Preferences\" [ref=e965]\n      - StaticText \"Preferences\"\n    - link \"Component lab\" [ref=e966]\n    - link \"Classic workbench\" [ref=e967]\n    - StaticText \"Controlled R&D\"\n  - banner\n    - generic [ref=e906] clickable [onclick]\n      - StaticText \"Workspace\"\n      - strong\n        - StaticText \"Task workspace\"\n    - button \"Quick find\" [ref=e923]\n      - StaticText \"Quick find\"\n    - status\n      - StaticText \"Synced\"\n    - button \"切换为中文\" [ref=e907]\n    - button \"Light mode\" [ref=e908]\n    - button \"Refresh\" [ref=e909]\n    - button \"Sign out\" [ref=e910]\n  - main\n    - generic\n      - sectionheader\n        - link \"Owned task flow fixture\" [ref=e927]\n        - heading \"Clarify the negative boundary\" [level=1, ref=e928]\n        - paragraph\n          - strong\n            - StaticText \"Goal: \"\n          - StaticText \"Analyze whether negative values need rejection.\"\n        - paragraph\n          - strong\n            - StaticText \"Acceptance: \"\n          - StaticText \"Human answers the question.\"\n        - group\n          - DisclosureTriangle \"Full requirements and record\" [expanded=false]\n            - StaticText \"Full requirements and record\"\n        - StaticText \"Latest Run · Completed\"\n        - StaticText \"Delivery unreviewed\"\n        - StaticText \"Needs answer\"\n        - StaticText \"1\"\n        - StaticText \"runs\"\n        - group\n          - DisclosureTriangle \"More work options\" [expanded=false]\n            - StaticText \"More work options\"\n      - region \"Current work\" [ref=e924]\n        - heading \"Current progress\" [level=2, ref=e929]\n        - status\n          - StaticText \"Research needs your answer. Existing results are retained.\"\n        - group\n          - DisclosureTriangle \"Needs attention · 2\" [expanded=false]\n            - StaticText \"Needs attention · 2\"\n        - button \"View pending question\" [ref=e930]\n          - StaticText \"View pending question\"\n        - button \"Refresh work status\" [ref=e931]\n      - generic\n        - heading \"Research question\" [level=2, ref=e932]\n        - StaticText \"Needs answer\"\n        - heading \"Boundary researcher\" [level=3, ref=e933]\n        - paragraph\n          - StaticText \"Should negative values be rejected?\"\n        - DescriptionList\n          - term \"Reason\"\n          - definition\n            - StaticText \"The selected requirement needs clarification.\"\n          - term \"Question\"\n          - definition\n            - code\n              - StaticText \"04b5477067584101bbc56525a313d5cb\"\n          - term \"Source worker\"\n          - definition\n            - code\n              - StaticText \"45a37d6495ac44d18bbb3922983a0ad6\"\n          - term \"Source Run\"\n          - definition\n            - code\n              - StaticText \"5f58c9779084426d9e7da6b245eae501\"\n          - term \"Source Call\"\n          - definition\n            - code\n              - StaticText \"5db92501cc904ac28d08813525efc3be\"\n        - paragraph\n          - StaticText \"The question is saved and the model call ended; waiting keeps no live process.\"\n        - button \"Answer question\" [ref=e934]\n          - StaticText \"Answer question\"\n        - button \"Dismiss question\" [ref=e935]\n          - StaticText \"Dismiss question\"\n        - link \"Open source Run\" [ref=e936]\n          - StaticText \"Open source Run\"\n        - button \"Refresh question\" [ref=e937]\n          - StaticText \"Refresh question\"\n      - navigation \"Task workspace views\" [ref=e925]\n        - radiogroup \"Task view\"\n          - radio \"Goal & acceptance\" [checked=true, ref=e947]\n            - StaticText \"Goal & acceptance\"\n          - radio \"Conversation\" [checked=false, ref=e948]\n            - StaticText \"Conversation\"\n          - radio \"Agent work\" [checked=false, ref=e949]\n            - StaticText \"Agent work\"\n          - radio \"Artifact review\" [checked=false, ref=e950]\n            - StaticText \"Artifact review\"\n      - generic\n        - heading \"Project goal\" [level=2, ref=e938]\n        - heading \"Owned task flow fixture\" [level=3, ref=e939]\n        - paragraph\n          - StaticText \"Not provided\"\n      - generic\n        - heading \"Task goal\" [level=2, ref=e940]\n        - paragraph\n          - StaticText \"Analyze whether negative values need rejection.\"\n      - generic\n        - heading \"Acceptance\" [level=2, ref=e941]\n        - paragraph\n          - StaticText \"Human answers the question.\"\n      - region \"Task breakdown & dependencies\" [ref=e926]\n        - heading \"Task breakdown & dependencies\" [level=2, ref=e942]\n        - button \"Refresh task dependencies\" [ref=e943]\n        - button \"Break down task\" [disabled, ref=e944]\n          - StaticText \"Break down task\"\n      - generic\n        - heading \"Explicit files\" [level=2, ref=e945]\n        - list\n          - listitem [level=1]\n            - code\n              - StaticText \"README.md\"\n      - complementary \"Task runs\"\n        - generic\n          - heading \"Latest run\" [level=2, ref=e951]\n          - StaticText \"Completed\"\n          - time\n            - StaticText \"Dec 5, 2026, 01:17 AM\"\n          - code\n            - StaticText \"5f58c9779084426d9e7da6b245eae501\"\n          - button \"View Agent work\" [ref=e952]\n            - StaticText \"View Agent work\"\n          - button \"Review artifacts\" [ref=e953]\n            - StaticText \"Review artifacts\"\n        - region \"Run history\" [ref=e946]\n          - heading \"Run history\" [level=2, ref=e954]\n          - StaticText \"1\"\n          - button \"View run 5f58c9779084426d9e7da6b245eae501\" [ref=e955]\n            - code\n              - StaticText \"5f58c9779084426d9e7da6b245eae501\"\n            - time\n              - StaticText \"Dec 5, 2026, 01:17 AM\"\n            - StaticText \"Completed\"",
+    "browserPageId": "95c283b8-566c-4b19-9e23-badab8091089",
+    "url": "http://localhost:4199/#task/5400d1790161457aaa5f98e4346051f8",
+    "title": "Task workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "ba509737d5f7b24376ee8cb95857abb44d8fb2af46f57de6f90fc4b697a65136",
+    "build": "55f8b8db0ef0c96e81f1df89777abe47e50e582fea886fec3d9b262e74668348",
+    "index": "b32272069f0daa3f7786f9bb3b657889ac0b83b04bdd52ac99dcff3f5b83ad84",
+    "verifier": "66d0a3f9a8607671b2cff84b03c33a87cd65f466871b09293bb25a506e67d365"
+  },
+  "hashesMatch": true
+}

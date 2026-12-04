@@ -3,6 +3,14 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-12-05 P1沿work-item-detail同一TaskWorkspace重排首屏目标/验收摘要、
+当前工作和精确下一步；原执行方式沿同一AppButton树收进native details，不新建通用primitive。
+AppButton与原Dialog/导航guard继续承担动作和确认，TaskAcceptancePanel仍同实例，
+完整编辑仅review可见，原四视图/URL不改。没有重生成模板、复制vendor源码或第二主题分支。
+前端120文件/3435/typecheck/build、生产round04九流程/12主题尺寸/12PNG通过；
+390×844目标与主动作首屏可见，真实模型响应为本地fixture，后端启用结果见
+[交付](CORE_TASK_WORK_SUMMARY_2026-12-05.md)。这不增加模板计数或声称P2–P4已交付。
+
 2026-12-04沿work-item-detail原调用页增加lazy RunObservability领域组件：
 AppSegments切Agent/模型/Harness，AppDataTable汇总和逐Call，原AppDialog承担详情。
 继续AppButton/AppBadge及同一语义Token，不新增vendor primitive、模板副本或主题分支。

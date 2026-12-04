@@ -76,6 +76,8 @@ import { QuestionDispatchGroupPanel } from './QuestionDispatchFacts'
 import { useTaskAcceptance } from './useTaskAcceptance'
 import { TaskAcceptanceBadge } from './TaskAcceptanceFacts'
 import { admitAcceptanceRequest } from './task-acceptance-location'
+import { TaskWorkSummary, TaskWorkOptions } from './TaskWorkSummary'
+import { summaryMatchesTask, useTaskWorkSummary, type TaskWorkSummary as WorkSummary, type WorkAction } from './task-work-summary'
 
 const RunWorkspace = lazy(() =>
   import('./RunWorkspace').then((module) => ({
@@ -532,6 +534,19 @@ export function TaskWorkspace({
     (turns.remote &&
       (turns.busy || turns.error || !turns.value || turns.value.prepared)),
   )
+  const workCapability = data.capabilities.task_work_summary_v1 === true
+  const workObserved = useRef({ taskId, enabled: workCapability })
+  if (workObserved.current.taskId !== taskId) workObserved.current = { taskId, enabled: workCapability }
+  if (workCapability) workObserved.current.enabled = true
+  const workSurface = workObserved.current.enabled
+  const workSummary = useTaskWorkSummary(taskId, workCapability && Boolean(item && !read.error),
+    JSON.stringify([refreshRevision, item?.task, questionVersion, codingVersion, suggestionVersion, piToolVersion, workerDispatchVersion]))
+  const workFacts = workSummary.value && item && summaryMatchesTask(workSummary.value, item.task) ? workSummary.value : undefined
+  const workInvalid = workSurface && (!workCapability || workSummary.error || Boolean(workSummary.value && !workFacts))
+  const workAdmissionBlocked = workSurface && (!workFacts || workSummary.busy || workInvalid)
+  const workCurrent = useRef({ taskId, facts: workFacts, allowed: false })
+  workCurrent.current = { taskId, facts: workFacts,
+    allowed: !!workFacts && !workSummary.busy && !workInvalid && !read.busy && !read.error && !location.error }
   const root = useRef<HTMLElement>(null)
   const conversationNavigation = useRef(false)
   const retryTrigger = useRef<HTMLButtonElement>(null)
@@ -563,6 +578,7 @@ export function TaskWorkspace({
       !preparing &&
       !location.error &&
       !conversationLocked &&
+      !workAdmissionBlocked &&
       !composerLocked &&
       data.models.length,
     ),
@@ -573,6 +589,7 @@ export function TaskWorkspace({
   const canNavigate = () =>
     admission.current.taskId === taskId && admission.current.navigate
   const planStructureAllowed = Boolean(
+    !workAdmissionBlocked &&
     !acceptanceBlocked &&
     plans.enabled &&
     plans.value &&
@@ -703,7 +720,7 @@ export function TaskWorkspace({
                 '任务读取失败，未显示内容。',
                 'The task could not be read. No content was shown.',
               )
-  const arrangeLabel = t('安排执行', 'Arrange execution')
+  const arrangeLabel = workSurface ? t('分析问题', 'Analyze problem') : t('安排执行', 'Arrange execution')
   const refreshQuestionConsumers = () => {
     setQuestionVersion((value) => value + 1)
     setCodingVersion((value) => value + 1)
@@ -746,6 +763,43 @@ export function TaskWorkspace({
     questionRead?.taskId === taskId && (questionRead.error || questionRead.prepared || questionRead.question) ||
     turns.busy || turns.error || turns.value?.prepared,
   )
+  const openWorkOptions = () => {
+    const options = root.current?.querySelector<HTMLDetailsElement>('[data-testid="task-work-options"]')
+    if (options) { options.open = true; options.querySelector('summary')?.focus() }
+  }
+  const onWorkAction = (source: WorkSummary, action: WorkAction) => {
+    const current = workCurrent.current
+    if (!current.allowed || current.taskId !== taskId || !current.facts ||
+        current.facts.summary_hash !== source.summary_hash ||
+        JSON.stringify(current.facts.recommended_action) !== JSON.stringify(action) ||
+        !canNavigate()) return
+    if (action.kind === 'arrange') { openWorkOptions(); return }
+    if (action.kind === 'review') { navigate('review', action.run_id!); return }
+    if (action.kind === 'work' || action.kind === 'question') {
+      navigate('work', action.run_id!); return
+    }
+    if (action.kind === 'plan') { navigate('goal'); return }
+    const target = action.target!
+    if (target.kind === 'call' || target.kind === 'recovery') {
+      navigate('work', target.run_id!); return
+    }
+    if (target.kind === 'turn') {
+      navigate('conversation'); return
+    }
+    const requestField = {
+      coding: 'codingRequestId', suggestion: 'suggestionRequestId', pi: 'piToolRequestId',
+      workers: 'workerDispatchRequestId', question: 'questionRequestId', dispatch: 'questionDispatchRequestId',
+    }[target.kind as 'coding' | 'suggestion' | 'pi' | 'workers' | 'question' | 'dispatch']
+    if (!requestField) return
+    const old = Object.entries(location).filter(([key, value]) => key.endsWith('RequestId') && value)
+    if (old.some(([key, value]) => key !== requestField || value !== target.request_id)) return
+    if (pushWorkbenchNavigation(taskWorkspaceHref(taskId, {
+      tab: location.tab, ...(target.run_id ? { runId: target.run_id } : {}),
+      [requestField]: target.request_id,
+    }))) {
+      if (target.kind === 'coding') setCodingOpen(true)
+    }
+  }
   if (read.error || !item)
     return (
       <section
@@ -782,6 +836,7 @@ export function TaskWorkspace({
       ref={root}
       className="wb-task-workspace"
       data-testid="task-workspace"
+      data-work-summary={workSurface || undefined}
       aria-busy={read.busy || undefined}
     >
       <header className="wb-task-heading">
@@ -802,8 +857,15 @@ export function TaskWorkspace({
             {item.projectName}
           </a>
           <h1>{item.task.title}</h1>
+          {workSurface && <div className="wb-task-brief-summary" data-testid="task-brief-summary">
+            <p><strong>{t('目标：', 'Goal: ')}</strong>{item.task.goal || t('未填写', 'Not provided')}</p>
+            <p><strong>{t('验收：', 'Acceptance: ')}</strong>{item.task.acceptance || t('未填写', 'Not provided')}</p>
+            <details><summary>{t('完整需求与记录', 'Full requirements and record')}</summary>
+              <p>{item.task.title}</p><p>{item.task.goal}</p><p>{item.task.acceptance}</p><code>{item.task.id}</code>
+            </details>
+          </div>}
           <div className="wb-task-identity">
-            <code>{item.id}</code>
+            {!workSurface && <code>{item.id}</code>}
             <AppBadge tone={item.run ? statusTone(item.run.status) : 'neutral'}>
               {item.run
                 ? `${t('最近运行', 'Latest Run')} · ${statusText(item.run.status, t)}`
@@ -820,6 +882,7 @@ export function TaskWorkspace({
             </span>
           </div>
         </div>
+        <TaskWorkOptions enabled={workSurface} t={t}>
         <div className="wb-task-heading-actions">
           {acceptanceEnabled && (
             <AppButton label={t('核对任务交付', 'Review Task delivery')} icon={<FileCheck2 size={16} />}
@@ -836,9 +899,10 @@ export function TaskWorkspace({
           )}
           {codingEnabled && (
             <AppButton
-              label={t('研发实现', 'Implement & validate')}
+              label={workSurface ? t('修改并验证', 'Change code & validate') : t('研发实现', 'Implement & validate')}
               icon={<GitBranch size={16} />}
               disabled={
+                workAdmissionBlocked ||
                 acceptanceBlocked ||
                 plans.blocked ||
                 questionBlocked ||
@@ -858,6 +922,7 @@ export function TaskWorkspace({
               onClick={() => {
                 if (
                   canNavigate() &&
+                  !workAdmissionBlocked &&
                   !acceptanceBlocked &&
                   codingRead &&
                   !codingRead.error &&
@@ -1014,7 +1079,11 @@ export function TaskWorkspace({
             onClick={prepare}
           />
         </div>
+        </TaskWorkOptions>
       </header>
+      {workSurface && <TaskWorkSummary value={workFacts} busy={workSummary.busy && workCapability}
+        error={workInvalid} disabled={!workCurrent.current.allowed}
+        t={t} onAction={onWorkAction} onRetry={() => { workSummary.retry(); read.retry() }} />}
       {(location.questionDispatchRequestId || location.questionDispatchActionRequestId || location.questionDispatchDismissRequestId || dispatchRead.busy ||
         dispatchRead.error || dispatchRead.prepared || !dispatchEnabled && dispatchBlocked) && (
         <div className="wb-task-prepared-state" data-testid="question-dispatch-lock">
@@ -1864,7 +1933,7 @@ export function TaskWorkspace({
                 )}
                 identity={acceptanceIdentity}
                 initial={location.acceptanceRequestId}
-                visible={tab === 'goal' || tab === 'review'}
+                visible={tab === 'review' || (!workSurface && tab === 'goal')}
                 navigationAllowance={conversationNavigation}
                 t={t}
                 onRefresh={acceptance.retry}

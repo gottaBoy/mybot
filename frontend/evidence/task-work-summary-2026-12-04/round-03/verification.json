@@ -1,0 +1,426 @@
+{
+  "status": "passed",
+  "checks": [
+    "An API-created Task opens with its saved goal, current progress and next step; arranging work opens choices with zero model calls",
+    "Existing implementation settings remain reachable and keyboard-dismissable without execution",
+    "All twelve actual theme/mode/locale/size combinations show goal, current work and next action in the first viewport",
+    "Actual completed research leads to its exact review view without accepting the Task or invoking a model",
+    "Original prepared request and actual pending question lead to their existing precise surfaces with zero implicit execution",
+    "Advertised read failure and wrong Task identity never fall back to an executable next step",
+    "401 removes private Task summary and controls"
+  ],
+  "geometry": [
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(0, 0, 0)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 36,
+        "right": 640,
+        "top": 300.34375
+      },
+      "documentWidth": 685,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 36,
+        "right": 640,
+        "top": 156.84375
+      },
+      "height": 685,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 349.34375,
+        "left": 470.734375,
+        "right": 602,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 691
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(0, 0, 0)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(255, 255, 255)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1219.734375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(255, 255, 255)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(23, 43, 77)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1215.859375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(23, 43, 77)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(230, 233, 239)",
+      "current": {
+        "bottom": 379.90625,
+        "left": 244,
+        "right": 1389,
+        "top": 300.34375
+      },
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "goal": {
+        "bottom": 226.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 349.34375,
+        "left": 1215.859375,
+        "right": 1351,
+        "top": 317.34375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(230, 233, 239)",
+      "current": {
+        "bottom": 512.1875,
+        "left": 18,
+        "right": 372,
+        "top": 387.6875
+      },
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 495.1875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 463.1875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 390.34375,
+        "left": 244,
+        "right": 1389,
+        "top": 309.84375
+      },
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 234.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "light",
+      "next": {
+        "bottom": 358.84375,
+        "left": 1207.84375,
+        "right": 1351,
+        "top": 326.84375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 510.6875,
+        "left": 18,
+        "right": 372,
+        "top": 386.1875
+      },
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "light",
+      "next": {
+        "bottom": 493.6875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 461.6875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 390
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 390.34375,
+        "left": 244,
+        "right": 1389,
+        "top": 309.84375
+      },
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 234.84375,
+        "left": 244,
+        "right": 1389,
+        "top": 156.84375
+      },
+      "height": 900,
+      "locale": "en",
+      "mode": "dark",
+      "next": {
+        "bottom": 358.84375,
+        "left": 1207.84375,
+        "right": 1351,
+        "top": 326.84375
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "acceptanceHidden": true,
+      "color": "rgb(232, 241, 246)",
+      "current": {
+        "bottom": 510.6875,
+        "left": 18,
+        "right": 372,
+        "top": 386.1875
+      },
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "goal": {
+        "bottom": 311.1875,
+        "left": 18,
+        "right": 372,
+        "top": 185.1875
+      },
+      "height": 844,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "next": {
+        "bottom": 493.6875,
+        "left": 18,
+        "right": 130.015625,
+        "top": 461.6875
+      },
+      "optionsClosed": true,
+      "reducedMotion": true,
+      "style": "gothic",
+      "width": 390
+    }
+  ],
+  "screenshots": [
+    "task-neutral-light-1440.png",
+    "task-neutral-light-390.png",
+    "task-neutral-dark-1440.png",
+    "task-neutral-dark-390.png",
+    "task-zira-light-1440.png",
+    "task-zira-light-390.png",
+    "task-zira-dark-1440.png",
+    "task-zira-dark-390.png",
+    "task-gothic-light-1440.png",
+    "task-gothic-light-390.png",
+    "task-gothic-dark-1440.png",
+    "task-gothic-dark-390.png"
+  ],
+  "errors": [],
+  "hashesBefore": {
+    "source": "ba509737d5f7b24376ee8cb95857abb44d8fb2af46f57de6f90fc4b697a65136",
+    "build": "55f8b8db0ef0c96e81f1df89777abe47e50e582fea886fec3d9b262e74668348",
+    "index": "b32272069f0daa3f7786f9bb3b657889ac0b83b04bdd52ac99dcff3f5b83ad84",
+    "verifier": "285bfaee165891415801c2364c4025c9b0b9553115740e5f2feb9d4ac5a8f139"
+  },
+  "focusGuardRetries": [
+    {
+      "command": "click",
+      "message": "CDP error (Input.dispatchMouseEvent): Orca could not protect the user's keyboard focus for this page, so the input was not sent. Retry, or show the page first. (no_pane_answer after 2001 ms)"
+    }
+  ],
+  "facts": {
+    "provider_requests": 4,
+    "build_hash": "b32272069f0daa3f7786f9bb3b657889ac0b83b04bdd52ac99dcff3f5b83ad84",
+    "original_files_unchanged": true
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "5b9d2863b1e36969b84482179e79dc1b90b68de8762ecbb8eafcd266ee3da456",
+    "build": "55f8b8db0ef0c96e81f1df89777abe47e50e582fea886fec3d9b262e74668348",
+    "index": "b32272069f0daa3f7786f9bb3b657889ac0b83b04bdd52ac99dcff3f5b83ad84",
+    "verifier": "285bfaee165891415801c2364c4025c9b0b9553115740e5f2feb9d4ac5a8f139"
+  },
+  "hashesMatch": false
+}

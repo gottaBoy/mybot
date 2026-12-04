@@ -4,6 +4,24 @@
 
 原则：每轮先聚焦真实研发操作，保留前后截图、技术检查和用户反馈；自动检查通过不等于用户体验或视觉通过。
 
+## 最新：任务首屏与精确下一步
+
+2026-12-05按P1在原Task树前置保存目标/验收摘要、当前工作与精确原请求/问题/成果入口。
+执行方式同AppButton树收进native details，不新增vendor组件，完整Task验收仅review编辑；
+四旧视图/URL、dirty/unknown/原ID与确认合同保持。
+同SQLite快照读事实，不用前端最新Run猜可以开工；错误和刷新期阻止新准备/旧点击。
+
+最终3435前端/2483后端/typecheck/build、生产round04九流程/12实际主题尺寸/12PNG通过。
+三style双mode、1440×900英文/390×844中文/reducedmotion均首屏目标与主动作可见，
+fixture手机目标top185px/主动作bottom495px；真实研究、原prepared、待答、
+隔离fail→pass、unknown timeout/503/wrongTask/401均有证据，读取交互0POST。
+六模型回复为本地fixture，原文件保持；source/build/verifier前后相同，owned4199退出。
+早焦点保护、刷新时序和中途源码变化导致hash gate失败各轮保留，不拼成最终通过。
+主受控启用后原行不变，真实手机宽度主动作bottom521px，0写且原Task仍unreviewed/unknown，
+不是已解决原未知操作或用户已接受体验。见
+[交付](CORE_TASK_WORK_SUMMARY_2026-12-05.md)和
+[证据](../frontend/evidence/task-work-summary-2026-12-04/README.md)。
+
 ## 最新：从调用明细回到任务交付设计
 
 2026-12-04用户指出“看不懂做了个什么”，要求重新认真设计。

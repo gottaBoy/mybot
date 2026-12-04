@@ -7,6 +7,7 @@ import {
   admitWorkerDispatchRequest,
   TaskWorkspace,
 } from '../src/workbench/TaskWorkspace'
+import { summaryFixture } from './task-work-summary-fixture'
 
 const mocks = vi.hoisted(() => ({
   buttons: [] as Record<string, any>[],
@@ -26,6 +27,8 @@ const mocks = vi.hoisted(() => ({
   push: vi.fn(() => true),
   admission: undefined as { current: Record<string, any> } | undefined,
   compact: false,
+  workRead: {} as Record<string, any>,
+  workAdmission: undefined as { current: Record<string, any> } | undefined,
 }))
 vi.mock('../src/components/ui/useViewport', () => ({
   useCompactTaskList: () => mocks.compact,
@@ -46,6 +49,10 @@ vi.mock('react', async () => {
       (next: unknown) => mocks.updates.push(next),
     ],
     useRef: (initial: unknown) => {
+      if (initial && typeof initial === 'object' && 'facts' in initial && 'allowed' in initial) {
+        mocks.workAdmission ??= { current: initial as Record<string, any> }
+        return mocks.workAdmission
+      }
       if (initial && typeof initial === 'object' && 'prepare' in initial) {
         mocks.admission ??= { current: initial as Record<string, any> }
         return mocks.admission
@@ -101,6 +108,10 @@ vi.mock('../src/components/ui/DraftGuard', () => ({
 }))
 vi.mock('../src/workbench/useTaskTurns', () => ({
   useTaskTurns: () => mocks.turns,
+}))
+vi.mock('../src/workbench/task-work-summary', async () => ({
+  ...(await vi.importActual('../src/workbench/task-work-summary')),
+  useTaskWorkSummary: () => mocks.workRead,
 }))
 vi.mock('../src/workbench/useTaskWorkspace', () => ({
   useTaskWorkspace: (args: Record<string, any>) => {
@@ -227,6 +238,60 @@ function render(overrides: Partial<Parameters<typeof TaskWorkspace>[0]> = {}) {
 }
 const button = (name: string) =>
   mocks.buttons.find((candidate) => candidate.label === name)!
+
+describe('advertised Task work summary integration', () => {
+  beforeEach(() => { mocks.workAdmission = undefined; mocks.workRead = { busy: false, error: false, retry: vi.fn() } })
+  function surface(value = summaryFixture()) {
+    value.task = { ...task, files: [...task.files] } as typeof value.task
+    mocks.workRead.value = value
+    return render({ data: { ...data, capabilities: { ...data.capabilities, task_work_summary_v1: true, task_acceptance_v1: true } } })
+  }
+  it('puts saved goal summaries before the current-work surface and retains one options disclosure', () => {
+    const html = surface()
+    expect(html).toContain('data-work-summary="true"')
+    expect(html.indexOf('task-brief-summary')).toBeLessThan(html.indexOf('task-work-summary'))
+    expect(html).toContain('More work options')
+    expect(mocks.runs.find((props) => props.onLockChange)?.visible).toBe(false)
+  })
+  it('does not silently use stale/foreign saved requirements', () => {
+    const value = summaryFixture()
+    value.task = { ...task, files: ['changed-file'] } as typeof value.task
+    mocks.workRead.value = value
+    const html = render({ data: { ...data, capabilities: { ...data.capabilities, task_work_summary_v1: true } } })
+    expect(html).toContain('Work state could not be verified')
+    expect(button('Arrange work')).toBeUndefined()
+  })
+  it('maps a validated review recommendation to its exact Task Run without a write', () => {
+    const value = summaryFixture()
+    value.run = { id: 'source-run', task_id: task.id, status: 'succeeded',
+      mode: 'local-superagent', identity_hash: 'c'.repeat(64), created_at: '2026-12-04T00:00:00Z' }
+    value.progress = 'research_ready'
+    value.recommended_action = { kind: 'review', run_id: 'source-run', target: null }
+    surface(value)
+    button('Inspect current results').onClick()
+    expect(mocks.push).toHaveBeenCalledWith('#task/exact-task?taskTab=review&taskRun=source-run')
+  })
+  it('rejects a captured next-step click once the response identity changes', () => {
+    const value = summaryFixture()
+    value.progress = 'research_ready'
+    value.recommended_action = { kind: 'review', run_id: 'source-run', target: null }
+    surface(value)
+    const old = button('Inspect current results').onClick
+    surface({ ...value, summary_hash: 'd'.repeat(64) })
+    mocks.push.mockClear()
+    old()
+    expect(mocks.push).not.toHaveBeenCalled()
+  })
+  it('keeps advertised errors explicit and withholds next actions while refreshing', () => {
+    mocks.workRead.error = true
+    expect(surface()).toContain('Work state could not be verified')
+    expect(button('Arrange work').disabled).toBe(true)
+    mocks.workRead.error = false
+    mocks.workRead.busy = true
+    surface()
+    expect(button('Arrange work').disabled).toBe(true)
+  })
+})
 
 beforeEach(() => {
   mocks.buttons = []
