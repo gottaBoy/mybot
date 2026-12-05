@@ -1,0 +1,206 @@
+{
+  "status": "failed",
+  "checks": [
+    "Two actual research workers produce independent reports; the selected report is accepted through the existing UI"
+  ],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "TypeError: fetch failed"
+  ],
+  "hashesBefore": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "bb99e5a77dd13941ceb5de33bef6c0d7a7d0ef44524fa961d3930df5d6ffc0b7"
+  },
+  "taskId": "a28d0eae3eab48dda040eb13f603f8ac",
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#task/a28d0eae3eab48dda040eb13f603f8ac?taskTab=review",
+    "refs": {
+      "e129": {
+        "name": "Implement & validate",
+        "role": "dialog"
+      },
+      "e130": {
+        "name": "Implement & validate",
+        "role": "heading"
+      },
+      "e131": {
+        "name": "Close",
+        "role": "button"
+      },
+      "e132": {
+        "name": "Adopt research findings",
+        "role": "region"
+      },
+      "e133": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e134": {
+        "name": "",
+        "role": "generic"
+      },
+      "e135": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e136": {
+        "name": "",
+        "role": "generic"
+      },
+      "e137": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e138": {
+        "name": "",
+        "role": "generic"
+      },
+      "e139": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e140": {
+        "name": "",
+        "role": "generic"
+      },
+      "e141": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e142": {
+        "name": "",
+        "role": "generic"
+      },
+      "e143": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e144": {
+        "name": "",
+        "role": "generic"
+      },
+      "e145": {
+        "name": "",
+        "role": "LabelText"
+      },
+      "e146": {
+        "name": "",
+        "role": "generic"
+      },
+      "e147": {
+        "name": "Review sources & test environment",
+        "role": "button"
+      },
+      "e148": {
+        "name": "Refresh findings",
+        "role": "button"
+      },
+      "e149": {
+        "name": "Refresh findings",
+        "role": "tooltip"
+      },
+      "e150": {
+        "name": "",
+        "role": "generic"
+      },
+      "e151": {
+        "name": "Previous findings",
+        "role": "button"
+      },
+      "e152": {
+        "name": "Next findings",
+        "role": "button"
+      },
+      "e153": {
+        "name": "Implementation starting point",
+        "role": "combobox"
+      },
+      "e154": {
+        "name": "Test profile",
+        "role": "combobox"
+      },
+      "e155": {
+        "name": "Implementation model",
+        "role": "combobox"
+      },
+      "e156": {
+        "name": "Editable files (one per line)",
+        "role": "textbox"
+      },
+      "e157": {
+        "name": "Immutable test files (one per line)",
+        "role": "textbox"
+      },
+      "e158": {
+        "name": "New files (one per line)",
+        "role": "textbox"
+      },
+      "e159": {
+        "name": "Implementation call limit",
+        "role": "spinbutton"
+      },
+      "e160": {
+        "name": "Increment Implementation call limit",
+        "role": "button"
+      },
+      "e161": {
+        "name": "Decrement Implementation call limit",
+        "role": "button"
+      },
+      "e162": {
+        "name": "Separate unselected findings",
+        "role": "checkbox"
+      },
+      "e163": {
+        "name": "Adopted signed-addition findings",
+        "role": "checkbox"
+      },
+      "e164": {
+        "name": "Remove selected finding",
+        "role": "button"
+      },
+      "e165": {
+        "name": "Remove selected finding",
+        "role": "tooltip"
+      },
+      "e166": {
+        "name": "Findings adopted for this implementation",
+        "role": "region"
+      },
+      "e167": {
+        "name": "",
+        "role": "generic"
+      },
+      "e168": {
+        "name": "Confirm implementation & tests",
+        "role": "button"
+      },
+      "e169": {
+        "name": "Confirm sending this context, changing the isolated copy and running these tests; model charges may apply",
+        "role": "checkbox"
+      },
+      "e170": {
+        "name": "Run c4b994c0d10d45b9b9be22ac4fe48c35 · 0b73482e39224c2a98387be71f872d30",
+        "role": "link"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- dialog \"Implement & validate\" [ref=e129] clickable [onclick]\n  - generic\n    - heading \"Implement & validate\" [level=2, ref=e130]\n    - button \"Close\" [ref=e131]\n    - strong\n      - StaticText \"Adopt a reviewed plan and correct signed addition\"\n    - region \"Adopt research findings\" [ref=e132]\n      - strong\n        - StaticText \"Adopt research findings · 1/2\"\n      - button \"Refresh findings\" [ref=e148]\n      - tooltip \"Refresh findings\" [ref=e149] clickable [onclick]\n        - StaticText \"Refresh findings\"\n      - checkbox \"Separate unselected findings\" [checked=false, disabled, ref=e162]\n      - generic\n        - StaticText \"Run \"\n        - code\n          - StaticText \"c4b994c0d10d45b9b9be22ac4fe48c35\"\n        - StaticText \" · 70 bytes · Report not accepted\"\n      - generic [ref=e150] clickable [onclick]\n        - checkbox \"Adopted signed-addition findings\" [checked=true, ref=e163]\n      - generic\n        - StaticText \"Run \"\n        - code\n          - StaticText \"c4b994c0d10d45b9b9be22ac4fe48c35\"\n        - StaticText \" · 70 bytes · Report accepted\"\n      - StaticText \"1\"\n      - StaticText \"/\"\n      - StaticText \"1\"\n      - StaticText \" · \"\n      - StaticText \"2\"\n      - button \"Previous findings\" [disabled, ref=e151]\n      - button \"Next findings\" [disabled, ref=e152]\n      - code\n        - StaticText \"0b73482e39224c2a98387be71f872d30\"\n      - button \"Remove selected finding\" [ref=e164]\n      - tooltip \"Remove selected finding\" [ref=e165] clickable [onclick]\n        - StaticText \"Remove selected finding\"\n    - LabelText [ref=e133] clickable [cursor:pointer]\n      - StaticText \"Implementation starting point\"\n    - generic [ref=e134] clickable [cursor:pointer, onclick]\n      - combobox \"Implementation starting point\" [expanded=false, ref=e153]: Original project files\n        - StaticText \"Original project files\"\n    - LabelText [ref=e135] clickable [cursor:pointer]\n      - StaticText \"Test profile\"\n    - generic [ref=e136] clickable [cursor:pointer, onclick]\n      - combobox \"Test profile\" [expanded=false, ref=e154]: Python unittest\n        - StaticText \"Python unittest\"\n    - LabelText [ref=e137] clickable [cursor:pointer]\n      - StaticText \"Implementation model\"\n    - generic [ref=e138] clickable [cursor:pointer, onclick]\n      - combobox \"Implementation model\" [expanded=false, ref=e155]: Deterministic local adapter · owned-report-fixture\n        - StaticText \"Deterministic local adapter · owned-report-fixture\"\n    - LabelText [ref=e139] clickable [cursor:pointer]\n      - StaticText \"Editable files (one per line)\"\n    - generic [ref=e140] clickable [onclick]\n      - textbox \"Editable files (one per line)\" [ref=e156]: calculator.py\n        - StaticText \"calculator.py\"\n    - LabelText [ref=e141] clickable [cursor:pointer]\n      - StaticText \"Immutable test files (one per line)\"\n    - generic [ref=e142] clickable [onclick]\n      - textbox \"Immutable test files (one per line)\" [ref=e157]: test_calculator.py\n        - StaticText \"test_calculator.py\"\n    - LabelText [ref=e143] clickable [cursor:pointer]\n      - StaticText \"New files (one per line)\"\n    - generic [ref=e144] clickable [onclick]\n      - textbox \"New files (one per line)\" [ref=e158]\n    - LabelText [ref=e145] clickable [cursor:pointer]\n      - StaticText \"Implementation call limit\"\n    - generic [ref=e146] clickable [onclick]\n      - spinbutton \"Implementation call limit\" [ref=e159]: 2\n        - StaticText \"2\"\n      - button \"Increment Implementation call limit\" [ref=e160]\n      - button \"Decrement Implementation call limit\" [ref=e161]\n    - button \"Review sources & test environment\" [ref=e147]\n      - StaticText \"Review sources & test environment\"\n    - region \"Findings adopted for this implementation\" [ref=e166]\n      - strong\n        - StaticText \"Findings adopted for this implementation · 1\"\n      - group\n        - DisclosureTriangle \"Adopted signed-addition findings · 70 bytes\" [expanded=true]\n          - StaticText \"Adopted signed-addition findings · 70 bytes\"\n        - paragraph\n          - link \"Run c4b994c0d10d45b9b9be22ac4fe48c35 · 0b73482e39224c2a98387be71f872d30\" [ref=e170]\n            - StaticText \"Run c4b994c0d10d45b9b9be22ac4fe48c35 · 0b73482e39224c2a98387be71f872d30\"\n        - paragraph\n          - StaticText \"Report accepted at adoption · 2026-12-05T14:59:59.328880+00:00\"\n        - paragraph\n          - StaticText \"Review record · \"\n          - code\n            - StaticText \"aa60912401ce43fc877498a8a1430303\"\n        - paragraph\n          - StaticText \"Record SHA-256 · \"\n          - code\n            - StaticText \"028a696bdefc5266a7487c424cd2242c02c19c990b519f1795b61d938dbebddd\"\n        - paragraph\n          - StaticText \"Body SHA-256 · \"\n          - code\n            - StaticText \"0106504fb36f8a1cff05115c95f99c52ee48c2f7aaf37b17fe92e09ecd05a10e\"\n        - StaticText \"ADOPTED_FINDINGS: add both signed inputs; preserve the existing tests.\"\n    - DescriptionList\n      - term \"Sources\"\n      - definition\n        - StaticText \"2 files\"\n      - term \"Send to\"\n      - definition\n        - StaticText \"Deterministic local adapter \"\n        - code\n          - StaticText \"http://127.0.0.1:9999/v1\"\n      - term \"Tests\"\n      - definition\n        - StaticText \"Python unittest · 10s\"\n      - term \"Model call limit\"\n      - definition\n        - StaticText \"2\"\n      - term \"Output token setting\"\n      - definition\n        - StaticText \"8192 tokens\"\n      - term \"Execution deadline\"\n      - definition\n        - StaticText \"180s per model call; 10min per Run\"\n      - term \"Candidate\"\n      - definition\n        - code\n          - StaticText \"181795709d1bc5e6ef49cb7437a0e4b685cc6aee453ab0c37b30ee23a637d414\"\n    - group\n      - DisclosureTriangle \"Complete model input\" [expanded=false]\n        - StaticText \"Complete model input\"\n    - paragraph\n      - StaticText \"Changes stay in an isolated copy and tests remain unchanged. Results include Diff and actual test evidence; the original project requires separate human review.\"\n    - generic [ref=e167] clickable [onclick]\n      - checkbox \"Confirm sending this context, changing the isolated copy and running these tests; model charges may apply\" [checked=false, ref=e169]\n    - button \"Confirm implementation & tests\" [disabled, ref=e168]\n      - StaticText \"Confirm implementation & tests\"",
+    "browserPageId": "a316afab-0e7c-496f-8e17-9ce97db90c87",
+    "url": "http://localhost:4199/#task/a28d0eae3eab48dda040eb13f603f8ac?taskTab=review",
+    "title": "Task workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "bb99e5a77dd13941ceb5de33bef6c0d7a7d0ef44524fa961d3930df5d6ffc0b7"
+  },
+  "hashesMatch": true
+}

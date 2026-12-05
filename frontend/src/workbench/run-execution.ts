@@ -217,7 +217,7 @@ export function recordedRunExecution(
           const requiredModel = object(object(worker).model)
           if (requiredModel.id === id) frozenModels.push(requiredModel)
         }
-        if (mode === 'question-workers-v1' ? frozenModels.length < 1 : frozenModels.length !== 1)
+        if (frozenModels.length !== ids.filter((selectedId) => selectedId === id).length)
           throw new Error('run_execution_model_invalid')
       } else {
         const requiredModel =

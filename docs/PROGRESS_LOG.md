@@ -2,6 +2,33 @@
 
 规则：每个工作项完成后追加一条。这里记录交付和证据，不把计划写成完成事实。
 
+## 2026-12-06：研究方案交给实现
+
+ADR-0053从50cb9f9接通Task成果“用已审查方案准备实现”：
+明确选择1–2份当前已接受／来源成功已知的同Task报告，正文／记录hash／审查事件／
+原Run冻结为新coding输入，执行前重核对，未选报告／消息／跨Task前置正文不发送。
+专用入口必须选择，普通coding缺字段保持；原文件／checkpoint／测试／模型／预算及新consent独立，
+Run显示采用的精确来源，不扩schema／工具／原项目写入或模型权限。
+
+后端最终2512pass／780.33s／一个既有warning，七实现测试摘要保持，含29新案例，
+另4项只读访问／身份隔离检查。早全量中途SIGTERM不算完整，通过保留日志全量重新取得。
+前端122文件／3476／typecheck／build通过；app245.66／76.08gzip，CSS39.89／7.50，
+lazyCoding38.19／11.79、Task82.18／24.42、Run43.98／14.92及共享来源1.32／0.65kB，
+旧大chunk提醒保留。生产round07七流程／12实际主题尺寸／13PNG通过，
+四fixture响应的真实研究／人工报告接受／原ID恢复／漂移拒绝／隔离fail-fix-pass／Diff与来源，
+原文件保持、source/build/verifier前后相同、owned4199退出。早轮次和round06旧源码通过分别留证。
+
+原主服务进程已停止；新一致备份／Store副本／原行／idle／lock核对后按固定本机配置启动
+1398528与前端进程组1402357。多次GET-only原1Project／1Task／6Run／1Model／18Agent／
+17Call／6Artifact／157Event、Workflow、v1／ledger与空准备／编码／验收表保持。
+主1440／390新入口可见、无横溢、检查0写，Task仍unreviewed／报告未接受／历史不确定观察。
+观察、验收阻塞、只读导航和实际执行准入分别处理，不清unknown或自动模型。
+私有备份`.runtime/backups/before-coding-reports-20261205T151400Z/`700／DB600不入Git，
+UTC12/5对应本地12/6；新证据文件名沿批次起始日保留。
+见[交付](CORE_CODING_REPORT_HANDOFF_2026-12-05.md)与
+[最终证据](../frontend/evidence/coding-reports-2026-12-05/README.md)。
+P3成果／返工为下一核心，P4另定执行合同；18包与119历史口径保持，真实模型／用户交付尚待。
+
 ## 2026-12-05：P1任务首屏与精确下一步
 
 按用户“按照设计继续”交付ADR-0052，从742dc35在同SQLite快照复用Task验收/计划事实，

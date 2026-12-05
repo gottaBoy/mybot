@@ -49,6 +49,8 @@ import {
 } from './CodingBaselineResolution'
 import './task-artifacts.css'
 import { sameTaskPlanScope, type TaskPlanScope } from './task-plan-scope'
+import { CodingReportPicker } from './CodingReportPicker'
+import { CodingReportSources } from './CodingReportSources'
 
 export function CodingRunDialog({
   task,
@@ -59,6 +61,8 @@ export function CodingRunDialog({
   pytestEnabled = false,
   nodeEnabled = false,
   newFilesEnabled = false,
+  reportsEnabled = false,
+  reportsRequired = false,
   nestedEnabled = false,
   currentTaskPlanScope,
   taskPlanScopeKnown = true,
@@ -74,6 +78,8 @@ export function CodingRunDialog({
   pytestEnabled?: boolean
   nodeEnabled?: boolean
   newFilesEnabled?: boolean
+  reportsEnabled?: boolean
+  reportsRequired?: boolean
   nestedEnabled?: boolean
   currentTaskPlanScope?: TaskPlanScope
   taskPlanScopeKnown?: boolean
@@ -138,6 +144,8 @@ export function CodingRunDialog({
     pytestEnabled,
     nodeEnabled,
     newFilesEnabled,
+    reportsEnabled,
+    reportsRequired,
     nestedEnabled,
     currentTaskPlanScope,
     taskPlanScopeKnown,
@@ -160,6 +168,8 @@ export function CodingRunDialog({
     pytestEnabled,
     nodeEnabled,
     newFilesEnabled,
+    reportsEnabled,
+    reportsRequired,
     nestedEnabled,
     currentTaskPlanScope,
     taskPlanScopeKnown,
@@ -222,6 +232,9 @@ export function CodingRunDialog({
   useEffect(() => {
     if (!newFilesEnabled) setConsent(false)
   }, [newFilesEnabled])
+  useEffect(() => {
+    if (!reportsEnabled) setConsent(false)
+  }, [reportsEnabled])
   useEffect(() => {
     if (!reconciliationEnabled) setConsent(false)
   }, [reconciliationEnabled])
@@ -510,6 +523,14 @@ export function CodingRunDialog({
   }
   async function preview() {
     if (operation.current || latest.current.pending) return
+    if (latest.current.reportsRequired && !latest.current.config.report_refs?.length) {
+      setError(t('请选择至少一份已接受的研究报告。', 'Select at least one accepted research report.'))
+      return
+    }
+    if (latest.current.config.report_refs && !latest.current.reportsEnabled) {
+      setError(reportsUnavailableMessage())
+      return
+    }
     if (latest.current.config.new_files && !latest.current.newFilesEnabled) {
       setError(
         t('服务未提供新增文件能力。', 'This server does not admit new files.'),
@@ -637,6 +658,11 @@ export function CodingRunDialog({
         setPhase('edit')
         return
       }
+      if (validated.report_refs && !latest.current.reportsEnabled) {
+        setCandidate(undefined)
+        setPhase('edit')
+        return
+      }
       if (
         validated.continuation?.reconciliation &&
         !latest.current.job &&
@@ -668,7 +694,7 @@ export function CodingRunDialog({
       setPhase('edit')
       if (resolutionError(reason)) setComparisonStale(true)
       setError(
-        resolutionError(reason) ??
+        reportsError(reason) ?? resolutionError(reason) ??
           nodeUnavailableMessage(reason) ??
           (pytestUnavailable(reason)
             ? pytestUnavailableMessage()
@@ -709,6 +735,10 @@ export function CodingRunDialog({
         state.candidate.config.new_files &&
         !state.newFilesEnabled) ||
       (action === 'execute' &&
+        state.candidate.config.report_refs &&
+        !state.reportsEnabled) ||
+      (action === 'execute' && state.reportsRequired && !state.candidate.config.report_refs?.length) ||
+      (action === 'execute' &&
         ((state.nestedEnabled && !state.taskPlanScopeKnown) ||
           !sameTaskPlanScope(
             state.candidate.snapshot.task_plan_scope,
@@ -748,6 +778,23 @@ export function CodingRunDialog({
         )
         if (!mounted.current || controller.signal.aborted) return
         setJob(registered)
+      }
+      if (
+        action === 'execute' && latest.current.reportsRequired &&
+        !registered.candidate.config.report_refs?.length
+      ) {
+        setPhase('prepared')
+        setError(t('请选择至少一份已接受的研究报告。', 'Select at least one accepted research report.'))
+        return
+      }
+      if (
+        action === 'execute' &&
+        registered.candidate.config.report_refs &&
+        !latest.current.reportsEnabled
+      ) {
+        setPhase('prepared')
+        setError(reportsUnavailableMessage())
+        return
       }
       if (
         action === 'execute' &&
@@ -844,7 +891,7 @@ export function CodingRunDialog({
         } else setPhase('unknown')
         clearPrivate(reason)
         setError(
-          resolutionError(reason) ??
+          reportsError(reason) ?? resolutionError(reason) ??
             nodeUnavailableMessage(reason) ??
             (pytestUnavailable(reason)
               ? pytestUnavailableMessage()
@@ -873,6 +920,7 @@ export function CodingRunDialog({
       if (updated.profile === undefined) delete updated.profile
       if (updated.continuation === undefined) delete updated.continuation
       if (updated.new_files === undefined) delete updated.new_files
+      if (updated.report_refs === undefined) delete updated.report_refs
       return updated
     })
     if (latest.current.comparison) setComparisonStale(true)
@@ -902,6 +950,21 @@ export function CodingRunDialog({
   const unsupportedNewFiles = Boolean(
     (displayed?.config.new_files ?? config.new_files) && !newFilesEnabled,
   )
+  const unsupportedReports = Boolean(
+    (displayed?.config.report_refs ?? config.report_refs ?? reportsRequired) && !reportsEnabled,
+  )
+  const missingRequiredReports = reportsRequired && !(displayed?.config.report_refs ?? config.report_refs)?.length
+  function reportsUnavailableMessage() {
+    return t('服务未提供方案交接能力；可核对原请求或放弃已知准备。',
+      'This server does not admit research handoff. Check the original request or discard a known preparation.')
+  }
+  function reportsError(reason: unknown) {
+    return String(errorCode(reason)).startsWith('coding_reports_') ||
+      ['task_artifact_changed', 'task_artifact_unavailable'].includes(String(errorCode(reason)))
+      ? t('所选方案、审查或来源已变化。请重新选择并核对；已准备的候选可放弃后重新准备。',
+        'The selected findings, review or source changed. Reselect and review; discard a known preparation before preparing again.')
+      : undefined
+  }
   const unsupportedReconciliation = Boolean(
     (displayed?.snapshot.reconciliation || resolutionMode) &&
     !reconciliationEnabled,
@@ -978,6 +1041,7 @@ export function CodingRunDialog({
               )}
             </p>
           )}
+          {unsupportedReports && <p role="alert" className="wb-error">{reportsUnavailableMessage()}</p>}
           {taskPlanScopeBlocked && (
             <p role="alert" className="wb-error">
               {t(
@@ -996,6 +1060,10 @@ export function CodingRunDialog({
           )}
           {!pending && (
             <>
+              {reportsEnabled && (
+                <CodingReportPicker taskId={task.id} selected={config.report_refs} disabled={busy} t={t}
+                  onChange={(report_refs) => change({ report_refs })} />
+              )}
               {continuationEnabled && (
                 <AppSelect
                   label={t('实现起点', 'Implementation starting point')}
@@ -1222,6 +1290,8 @@ export function CodingRunDialog({
                   unsupportedPytest ||
                   unsupportedNode ||
                   unsupportedNewFiles ||
+                  unsupportedReports ||
+                  missingRequiredReports ||
                   taskPlanScopeBlocked ||
                   unsupportedReconciliation
                 }
@@ -1231,6 +1301,7 @@ export function CodingRunDialog({
           )}
           {displayed && (
             <>
+              <CodingReportSources reports={displayed.snapshot.reports} t={t} expanded />
               <dl className="wb-details">
                 <dt>{t('资料', 'Sources')}</dt>
                 <dd>
@@ -1413,6 +1484,8 @@ export function CodingRunDialog({
                   unsupportedPytest ||
                   unsupportedNode ||
                   unsupportedNewFiles ||
+                  unsupportedReports ||
+                  missingRequiredReports ||
                   taskPlanScopeBlocked ||
                   unsupportedReconciliation ||
                   staleUnpreparedReconciliation

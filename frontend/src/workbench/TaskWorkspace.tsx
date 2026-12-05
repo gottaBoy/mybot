@@ -237,6 +237,7 @@ export function TaskWorkspace({
   const [planNotice, setPlanNotice] = useState('')
   const [planRefresh, setPlanRefresh] = useState(false)
   const codingEnabled = data.capabilities.isolated_coding === true
+  const [codingReportsRequired, setCodingReportsRequired] = useState(false)
   const [codingOpen, setCodingOpen] = useState(
     Boolean(location.codingRequestId),
   )
@@ -935,8 +936,10 @@ export function TaskWorkspace({
                   canOpenWorkbenchForm() &&
                   !location.planRequestId &&
                   !location.error
-                )
+                ) {
+                  setCodingReportsRequired(false)
                   setCodingOpen(true)
+                }
               }}
             />
           )}
@@ -1546,6 +1549,8 @@ export function TaskWorkspace({
             pytestEnabled={data.capabilities.coding_pytest === true}
             nodeEnabled={data.capabilities.coding_node_test === true}
             newFilesEnabled={data.capabilities.coding_new_files === true}
+            reportsEnabled={data.capabilities.coding_report_references === true}
+            reportsRequired={codingReportsRequired}
             nestedEnabled={data.capabilities.nested_task_plans === true}
             currentTaskPlanScope={
               plans.value?.schema_version === 3
@@ -1565,10 +1570,12 @@ export function TaskWorkspace({
             initial={location.codingRequestId ?? codingRead?.job?.request_id}
             t={t}
             onClose={() => {
+              setCodingReportsRequired(false)
               setCodingOpen(false)
               setCodingVersion((v) => v + 1)
             }}
             onStarted={(id) => {
+              setCodingReportsRequired(false)
               setCodingOpen(false)
               setCodingVersion((v) => v + 1)
               read.retry()
@@ -1914,6 +1921,22 @@ export function TaskWorkspace({
               onPageChange={(next) => setTurnPaging({ taskId, page: next })}
             />
           </div>
+          {tab === 'review' && codingEnabled && data.capabilities.coding_report_references === true && (
+            <div className="wb-inline">
+              <AppButton label={t('用已审查方案准备实现', 'Prepare implementation from reviewed findings')}
+                icon={<GitBranch size={16} />}
+                disabled={!admission.current.prepare || acceptanceBlocked || plans.blocked ||
+                  questionBlocked || piToolBlocked || !codingRead || codingRead.error ||
+                  Boolean(codingRead?.job) || Boolean(location.codingRequestId) || !canOpenWorkbenchForm()}
+                onClick={() => {
+                  if (!admission.current.prepare || acceptanceBlocked || plans.blocked ||
+                    questionBlocked || piToolBlocked || !codingRead || codingRead.error ||
+                    codingRead.job || location.codingRequestId || !canOpenWorkbenchForm()) return
+                  setCodingReportsRequired(true)
+                  setCodingOpen(true)
+                }} />
+            </div>
+          )}
           {(acceptanceEnabled || location.acceptanceRequestId) && (
             <Suspense fallback={<AppLoading label={t('正在读取交付审查', 'Loading delivery review')} />}>
               <TaskAcceptancePanel

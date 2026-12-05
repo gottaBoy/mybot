@@ -1,5 +1,38 @@
 # 下次从这里继续
 
+最新交付：2026-12-06（Asia/Tokyo）用户“继续”，从干净`50cb9f9`完成P2，
+见[ADR-0053](docs/decisions/ADR-0053-coding-reviewed-report-input.md)与
+[交付](docs/CORE_CODING_REPORT_HANDOFF_2026-12-05.md)。
+Task成果页“用已审查方案准备实现”必须明确选择1–2份当前已接受、来源成功已知的同Task报告，
+冻结记录hash／正文hash／审查event／原Run来源，执行前重核对并实际送入每轮coding输入；
+原实现入口字段缺省保持，不隐式发送兄弟报告／聊天／跨Task前置正文。
+Run同一树可看采用正文与精确来源，原测试／可写路径／模型／轮数／consent继续独立。
+旧候选hash／原ID回执／历史checkpoint保持，无schema／工具／原项目写入权限新增。
+
+最终后端2512pass／780.33s／一个既有warning，七实现测试摘要保持，含29新报告／来源案例；
+独立4项owner／未登录／跨站／设备GET校验无文件读取／测试probe／执行记录。
+早交互全量收到SIGTERM，不计完整pass；随后保留日志独立完整重跑。
+前端122files／3476／typecheck／build，最终生产round07七流程／12实际主题尺寸／13PNG：
+真实双Worker同模型→报告UI接受→要求选方案／正文核对→lost prepare原ID／fresh consent→
+撤销拒绝／放弃→重新接受／选择／确认→隔离fail／fix／pass→精确来源／真实Diff；
+四个fixture模型响应，原文件保持，source/build/verifier摘要相同，owned4199退出。
+旧同模型前端误拒绝已修4回归；round06是专用入口必选前的源码通过，
+早fixture HTTP池／冷加载／早视口采样失败分别保留，不拼成最终证据。
+证据路径沿本批起始日12/5命名，最终验收为本地12/6；不改旧历史日期。
+
+本轮原4180 PID3630594／5173 PID1305022已消失、端口未服务，不能盲重跑旧PID激活。
+新一致backup／Store副本／原列原行比对／idle与worker lock检查后按明确本机配置启动：
+后端1398528，前端进程组1402357，4180／5173。私有备份
+`.runtime/backups/before-coding-reports-20261205T151400Z/`700／DB600不入Git。
+多次GET-only原行／6Run投影／diagnostic／v1／ledger保持：
+1Project／1Task／6Run／1Model／18Agent／17Call／6Artifact／157Event与空准备／编码／验收表。
+主1440／390新交接入口可见、无document横溢、检查0业务写；原Task仍unreviewed，
+报告未接受与历史Call不确定观察保持。Task验收阻塞／只读导航／真正执行准入要区分，
+不凭诊断推断新增执行权限或解除unknown。没有正式模型／测试／候选／Run／decision新增。
+下一核心是P3同一成果上下文的Diff／最后实际测试／报告与Task接受、返工后显式checkpoint接续；
+P4固定执行单另定持久合同，真实模型验证仍需用户明确模型／预算／启动授权。
+18包和119历史口径保持，不把P2当总产品或用户交付接受完成。
+
 最新交付：2026-12-05（Asia/Tokyo）用户“好的，按照设计继续”，从`742dc35`完成P1，
 见[ADR-0052](docs/decisions/ADR-0052-task-work-summary.md)与
 [交付记录](docs/CORE_TASK_WORK_SUMMARY_2026-12-05.md)。同SQLite快照只读summary、

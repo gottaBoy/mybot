@@ -3,6 +3,13 @@
 日期：2026-11-13。依据：用户逐条指定的 20 个模板、基础组件与“一套代码多种样式”要求。
 保留 ADR-0006 的渐进迁移边界，不改变 Provider、设备权限或认证协议。
 
+2026-12-06 P2沿同一form-wizard/work-item-detail树加入采用研究方案：
+原AppDialog中复用AppCheckbox/AppButton/native disclosure核对所选正文，
+同一领域Sources组件用于Dialog和Run，仍消费语义Token，无新vendor primitive或主题分支。
+没有重生成模板／依赖升级或把报告当执行权限；准确报告来源使用原Run Artifact深链接。
+最终前端122文件/3476/typecheck/build与生产round07七流程/12主题尺寸/13PNG通过；
+整体后端全量和本机状态见[交付记录](CORE_CODING_REPORT_HANDOFF_2026-12-05.md)。
+
 2026-12-05 P1沿work-item-detail同一TaskWorkspace重排首屏目标/验收摘要、
 当前工作和精确下一步；原执行方式沿同一AppButton树收进native details，不新建通用primitive。
 AppButton与原Dialog/导航guard继续承担动作和确认，TaskAcceptancePanel仍同实例，

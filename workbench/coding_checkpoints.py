@@ -103,6 +103,9 @@ def read_checkpoint_source(db, task_id, reference):
         value = checkpoint_value(row)
         context = json.loads(row["context"])
         candidate = context["coding"]
+        from .coding import CodingConfig
+        from .coding_reports import validate_frozen_reports
+        validate_frozen_reports(candidate, CodingConfig.model_validate(candidate["config"]))
         if (
             context["mode"] != "coding-v1"
             or candidate["snapshot"]["task_id"] != task_id

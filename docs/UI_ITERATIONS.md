@@ -1,8 +1,24 @@
 # UI 迭代记录
 
-更新日期：2026-12-04（本批America/New_York，以下历史日期和时区原样保留）。
+更新日期：2026-12-06（本批Asia/Tokyo，以下历史日期和时区原样保留）。
 
 原则：每轮先聚焦真实研发操作，保留前后截图、技术检查和用户反馈；自动检查通过不等于用户体验或视觉通过。
+
+## 最新：采用研究方案准备实现
+
+2026-12-06 P2在Task成果页增加明确交接入口，要求选择1–2份同Task已接受报告，
+显示实际采用正文、审查与原Run来源，再核对原文件/checkpoint、可写路径、测试和预算，
+重新确认后才执行。Run同树展示冻结来源，原消息和未选报告不会暗中发送。
+busy/dirty/Escape/原ID未知恢复/能力撤回/401合同保持，无新通用primitive或样式分叉。
+
+前端122文件/3476/typecheck/build、生产round07七流程/12实际主题尺寸/13PNG通过：
+真实报告UI接受→键盘选择→lost prepare原ID/fresh consent→撤销拒绝→discard→
+重新接受/选择/确认→隔离fail/fix/pass→精确来源/真实Diff；原文件保持，四模型响应为fixture。
+三style双mode、1440英文/390中文/reducedmotion，source/build/verifier摘要保持，
+owned4199退出。早同模型Worker误拒绝已修4回归；fixture GET/冷加载/早视口采样失败分轮保留。
+结果见[记录](CORE_CODING_REPORT_HANDOFF_2026-12-05.md)与
+[证据](../frontend/evidence/coding-reports-2026-12-05/README.md)。
+后端2512全量／原行保持的受控本机启动已通过；用户视觉／真实Provider效果仍未认证。
 
 ## 最新：任务首屏与精确下一步
 

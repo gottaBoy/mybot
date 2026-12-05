@@ -7,6 +7,7 @@ import {
   reconciliationComparison,
   reconciledCandidate,
 } from './coding-reconciliation-fixture'
+import { codingReport, codingReportRef } from './coding-report-fixture'
 const m = vi.hoisted(() => ({
   states: [] as any[],
   refs: [] as any[],
@@ -21,6 +22,7 @@ const m = vi.hoisted(() => ({
   selects: [] as any[],
   checkpointPicker: {} as any,
   baseline: {} as any,
+  reportPicker: {} as any,
   compare: vi.fn(),
   dialog: {} as any,
   guard: {} as any,
@@ -86,6 +88,9 @@ vi.mock('../src/workbench/CodingCheckpointPicker', () => ({
     m.checkpointPicker = props
     return null
   },
+}))
+vi.mock('../src/workbench/CodingReportPicker', () => ({
+  CodingReportPicker: (props: any) => { m.reportPicker = props; return null },
 }))
 vi.mock('../src/workbench/CodingBaselineResolution', () => ({
   CodingBaselineResolution: (props: any) => {
@@ -182,6 +187,90 @@ async function settle() {
   }
 }
 const button = (name: string) => m.buttons.find((b) => b.label === name)
+describe('explicit research handoff in the existing implementation dialog', () => {
+  const adopted = () => ({
+    ...candidate, config: { ...candidate.config, report_refs: [codingReportRef] },
+    snapshot: { ...candidate.snapshot, reports: [codingReport] },
+  })
+  async function reviewFinding() {
+    props.reportsEnabled = true
+    render()
+    m.reportPicker.onChange([codingReportRef])
+    render()
+    m.preview.mockResolvedValue(adopted())
+    await button('Review sources & test environment').onClick()
+    await settle()
+  }
+  it('requires a selected report for the dedicated handoff while preserving ordinary coding', async () => {
+    props.reportsRequired = true
+    props.reportsEnabled = true
+    render()
+    const stale = button('Review sources & test environment')
+    expect(stale.disabled).toBe(true)
+    await stale.onClick()
+    expect(m.preview).not.toHaveBeenCalled()
+    render()
+    expect(html).toContain('Select at least one accepted research report')
+    m.reportPicker.onChange([codingReportRef])
+    render()
+    expect(button('Review sources & test environment').disabled).toBe(false)
+  })
+  it('selects explicitly, invalidates old preview and displays the exact body before consent', async () => {
+    await reviewFinding()
+    expect(m.preview.mock.calls[0][1].report_refs).toEqual([codingReportRef])
+    expect(html).toContain('Findings adopted for this implementation')
+    expect(html).toContain('&lt;script&gt;untrusted()&lt;/script&gt;')
+    expect(button('Confirm implementation & tests').disabled).toBe(true)
+    expect(m.prepare).not.toHaveBeenCalled()
+    expect(m.guard.getState().dirty).toBe(true)
+    m.checks[0].onChange(true)
+    render()
+    m.reportPicker.onChange(undefined)
+    render()
+    expect(button('Confirm implementation & tests')).toBeUndefined()
+    expect(m.prepare).not.toHaveBeenCalled()
+  })
+  it('blocks stale callbacks after capability withdrawal but retains the source choice', async () => {
+    await reviewFinding()
+    const stale = button('Confirm implementation & tests')
+    m.checks[0].onChange(true)
+    props.reportsEnabled = false
+    render()
+    await stale.onClick()
+    expect(m.prepare).not.toHaveBeenCalled()
+    expect(m.apply).not.toHaveBeenCalled()
+    expect(html).toContain('does not admit research handoff')
+    expect(html).toContain(codingReport.content.replaceAll('<', '&lt;').replaceAll('>', '&gt;'))
+  })
+  it('reopens the original frozen candidate with fresh consent even when current report reads are unavailable', async () => {
+    props.initial = job.request_id
+    m.read.mockResolvedValue({ ...job, candidate: adopted() })
+    render()
+    await settle()
+    expect(m.read.mock.calls[0][1]).toBe(job.request_id)
+    expect(html).toContain('Accepted research')
+    expect(button('Confirm implementation & tests').disabled).toBe(true)
+    await button('Discard this preparation').onClick()
+    await settle()
+    expect(m.apply.mock.calls[0][2]).toBe('discard')
+  })
+  it('does not execute when handoff capability is withdrawn while preparation is in flight', async () => {
+    await reviewFinding()
+    m.checks[0].onChange(true)
+    render()
+    let finish: ((value: any) => void) | undefined
+    m.prepare.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve }))
+    const sending = button('Confirm implementation & tests').onClick()
+    await Promise.resolve()
+    props.reportsEnabled = false
+    render()
+    finish?.({ ...job, candidate: adopted() })
+    await sending
+    await settle()
+    expect(m.apply).not.toHaveBeenCalled()
+    expect(button('Discard this preparation')).toBeDefined()
+  })
+})
 beforeEach(() => {
   m.states = []
   m.refs = []

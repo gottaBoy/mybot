@@ -1,0 +1,35 @@
+{
+  "status": "failed",
+  "checks": [],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "Error: Timed out: Actual research body\n    at wait (file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-reports.mjs:54:9)\n    at async file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-reports.mjs:156:3"
+  ],
+  "hashesBefore": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "aa31025bded0662acbb7056f0e753b4a4e704e2b6fbf88ce5f4e0c23adbd0c1f"
+  },
+  "taskId": "761f19c2ec694acd9f84d31898b91691",
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#run/8f217d5a4e4d425eb3868edcb0a6d72f?runArtifact=2094e9aebdd64a3598bd83f0cb71c0a3",
+    "refs": {},
+    "removedRefs": [],
+    "snapshot": "(empty page)",
+    "browserPageId": "273d235d-9e00-4231-8fec-e3a04833a9bb",
+    "url": "http://localhost:4199/#run/8f217d5a4e4d425eb3868edcb0a6d72f?runArtifact=2094e9aebdd64a3598bd83f0cb71c0a3",
+    "title": "Run workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "aa31025bded0662acbb7056f0e753b4a4e704e2b6fbf88ce5f4e0c23adbd0c1f"
+  },
+  "hashesMatch": true
+}

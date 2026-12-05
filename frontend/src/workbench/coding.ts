@@ -7,6 +7,10 @@ import {
   type CodingReconciliationSnapshot,
 } from './coding-reconciliation'
 import { parseTaskPlanScope, type TaskPlanScope } from './task-plan-scope'
+import {
+  parseCodingReportRefs, parseCodingReports, verifyCodingReportDigests,
+  type CodingReportRef, type CodingReport,
+} from './coding-reports'
 
 export type CodingProfile = 'python-unittest' | 'python-pytest' | 'node-test'
 const codingProfileNames: Record<CodingProfile, string> = {
@@ -25,6 +29,7 @@ export type CodingConfig = {
   max_output_tokens: number
   profile?: CodingProfile
   new_files?: string[]
+  report_refs?: CodingReportRef[]
   continuation?: {
     checkpoint: { id: string; sha256: string }
     instruction: string
@@ -54,6 +59,7 @@ export type CodingCandidate = {
     profile: CodingProfile
     files: CodingFiles
     absent_files?: string[]
+    reports?: CodingReport[]
     origin_files?: CodingFiles
     continuation?: CodingProvenance
     reconciliation?: CodingReconciliationSnapshot
@@ -177,7 +183,7 @@ export function parseCodingConfig(value: unknown): CodingConfig {
         'test_timeout',
         'max_output_tokens',
       ],
-      ['continuation', 'profile', 'new_files'],
+      ['continuation', 'profile', 'new_files', 'report_refs'],
     ) ||
     !isTaskReadIdentifier(value.model_id) ||
     !paths(value.writable) ||
@@ -242,6 +248,7 @@ export function parseCodingConfig(value: unknown): CodingConfig {
     ...(Object.hasOwn(value, 'new_files')
       ? { new_files: [...(value.new_files as string[])] }
       : {}),
+    ...(Object.hasOwn(value, 'report_refs') ? { report_refs: parseCodingReportRefs(value.report_refs) } : {}),
     ...(continuation ? { continuation } : {}),
   }
 }
@@ -287,6 +294,7 @@ export function parseCodingCandidate(
         'reconciliation',
         'task_plan_scope',
         'absent_files',
+        'reports',
       ],
     )
   )
@@ -316,6 +324,8 @@ export function parseCodingCandidate(
   )
     throw new CodingResponseError()
   const files = parseCodingFiles(snapshot.files)
+  const reports = config.report_refs ? parseCodingReports(snapshot.reports, taskId, config.report_refs) : undefined
+  if (!config.report_refs && Object.hasOwn(snapshot, 'reports')) throw new CodingResponseError()
   const names = files.map((file) => file.path)
   const combined = [
     ...names,
@@ -416,6 +426,7 @@ export function parseCodingCandidate(
       acceptance: snapshot.acceptance,
       notes: snapshot.notes,
       files,
+      ...(reports ? { reports } : {}),
       ...(config.new_files ? { absent_files: [...config.new_files] } : {}),
       ...(originFiles && provenance
         ? { origin_files: originFiles, continuation: provenance }
@@ -520,11 +531,14 @@ export async function previewCoding(
   signal?: AbortSignal,
 ) {
   const admitted = parseCodingConfig(config)
-  return parseCodingCandidate(
+  const candidate = parseCodingCandidate(
     await request(`${root(taskId)}/preview`, admitted, signal),
     taskId,
     admitted,
   )
+  await verifyCodingReportDigests(candidate.snapshot.reports)
+  signal?.throwIfAborted()
+  return candidate
 }
 export async function prepareCoding(
   taskId: string,
@@ -534,7 +548,7 @@ export async function prepareCoding(
 ) {
   if (!requestId(id)) throw new Error('coding_input_invalid')
   const admitted = parseCodingCandidate(candidate, taskId)
-  return parseCodingJob(
+  const result = parseCodingJob(
     await request(
       `${root(taskId)}/prepare`,
       {
@@ -548,6 +562,9 @@ export async function prepareCoding(
     id,
     admitted,
   )
+  await verifyCodingReportDigests(result.candidate.snapshot.reports)
+  signal?.throwIfAborted()
+  return result
 }
 export async function fetchCoding(
   taskId: string,
@@ -556,7 +573,7 @@ export async function fetchCoding(
   expected?: CodingCandidate,
 ) {
   if (!requestId(id)) throw new Error('coding_input_invalid')
-  return parseCodingJob(
+  const result = parseCodingJob(
     await request(
       `${root(taskId)}/${encodeURIComponent(id)}`,
       undefined,
@@ -566,6 +583,9 @@ export async function fetchCoding(
     id,
     expected,
   )
+  await verifyCodingReportDigests(result.candidate.snapshot.reports)
+  signal?.throwIfAborted()
+  return result
 }
 export async function fetchPreparedCoding(
   taskId: string,
@@ -576,6 +596,8 @@ export async function fetchPreparedCoding(
   const job =
     value.prepared === null ? null : parseCodingJob(value.prepared, taskId)
   if (job && job.state !== 'prepared') throw new CodingResponseError()
+  await verifyCodingReportDigests(job?.candidate.snapshot.reports)
+  signal?.throwIfAborted()
   return job
 }
 
@@ -759,6 +781,8 @@ export async function applyCoding(
   )
   if (result.state !== (action === 'execute' ? 'applied' : 'discarded'))
     throw new CodingResponseError()
+  await verifyCodingReportDigests(result.candidate.snapshot.reports)
+  signal?.throwIfAborted()
   return result
 }
 

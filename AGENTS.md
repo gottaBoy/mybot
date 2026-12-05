@@ -73,6 +73,12 @@ must not fall back to inferred ready progress. Keep exact request/Task/Run
 identity, old Task URLs and the original confirmation, draft and unknown guards.
 Distinguish local activation from isolated tests; Task messages are not implicit
 model memory, and a fixed pipeline is not an arbitrary DAG.
+ADR-0053 adds explicit same-Task accepted research reports to coding input.
+Freeze exact artifact-record/body hashes, review event and successful known
+source provenance; recheck current gates/sources before execution. Unselected
+reports and messages are absent. Preserve legacy absent fields, original-ID
+receipts and immutable Run history; adoption is context, never new tool/path
+permission or automatic execution.
 For frontend work, also read `docs/ASTRYX_TEMPLATE_INTEGRATION.md` and
 `docs/UI_ITERATIONS.md`. For Zira-derived work, read `docs/ZIRA_FRONTEND_STUDY.md`
 and `docs/REA_ZIRA_LAYOUT.md`; the 625-file structural index is not runtime evidence.

@@ -429,6 +429,7 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
                                  "coding_pytest": True,
                                  "coding_node_test": True,
                                  "coding_new_files": True,
+                                 "coding_report_references": True,
                                  "pi_sdk": pi_sdk_available(),
                                  "pi_tools_v1": step_available(),
                                  "task_plans": True,
@@ -1211,6 +1212,12 @@ def create_app(settings=None, provider=None, backend_adapter=None) -> FastAPI:
         ):
             raise CodingError("coding_parameters_invalid", 422)
         return coding.checkpoints(identifier, page)
+
+    @app.get("/api/tasks/{identifier}/coding/reports")
+    def coding_reports(identifier: str, request: Request, page: int = Query(1, ge=1, le=MAX_PAGE)):
+        if any(key != "page" or len(request.query_params.getlist(key)) != 1 for key in request.query_params):
+            raise CodingError("coding_parameters_invalid", 422)
+        return coding.reports(identifier, page)
 
     @app.get("/api/tasks/{identifier}/coding/{request_id}")
     def coding_read(identifier: str, request_id: str, request: Request):

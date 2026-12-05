@@ -1,0 +1,100 @@
+{
+  "status": "failed",
+  "checks": [
+    "Two actual research workers produce independent reports; the selected report is accepted through the existing UI",
+    "Keyboard handoff selects only an accepted report, shows its exact body, and preserves the selection through the dirty-close guard",
+    "A lost prepare response restores the same frozen report and request by GET, with fresh unchecked execution consent"
+  ],
+  "geometry": [
+    {
+      "background": "rgb(255, 255, 255)",
+      "clientWidth": 592,
+      "color": "rgb(0, 0, 0)",
+      "contentWidth": 592,
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 900,
+      "left": 416.5,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1008.5,
+      "style": "neutral",
+      "width": 1440
+    }
+  ],
+  "screenshots": [
+    "prepared-neutral-light-1440.png",
+    "failure.png"
+  ],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: {\"background\":\"rgb(255, 255, 255)\",\"clientWidth\":357,\"color\":\"rgb(0, 0, 0)\",\"contentWidth\":357,\"documentWidth\":405,\"font\":\"Figtree, -apple-system, BlinkMacSystemFont, \\\"Segoe UI\\\", Roboto, Helvetica, Arial, sans-serif\",\"height\":875,\"left\":24,\"locale\":\"zh-CN\",\"mode\":\"light\",\"reducedMotion\":true,\"right\":381,\"style\":\"neutral\",\"width\":405}\n    at file:///home/my/workspace/ainfra/mywork/mybot/frontend/scripts/verify-coding-reports.mjs:208:12"
+  ],
+  "hashesBefore": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "f586cfdae99be8fc63853c6414b6a9885f416cb016fef19c17ba1562b37cd6ba"
+  },
+  "taskId": "89eebb0f52f24a559e4fcfa1d374220f",
+  "preparedUrl": "http://localhost:4199/#task/89eebb0f52f24a559e4fcfa1d374220f?taskTab=review&codingRequest=e33b96ff-810f-49af-9d8d-8e82d223b7e5",
+  "requestId": "e33b96ff-810f-49af-9d8d-8e82d223b7e5",
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#task/89eebb0f52f24a559e4fcfa1d374220f?taskTab=review&codingRequest=e33b96ff-810f-49af-9d8d-8e82d223b7e5",
+    "refs": {
+      "e428": {
+        "name": "研发实现与验证",
+        "role": "dialog"
+      },
+      "e429": {
+        "name": "研发实现与验证",
+        "role": "heading"
+      },
+      "e430": {
+        "name": "关闭",
+        "role": "button"
+      },
+      "e431": {
+        "name": "本次采用的方案",
+        "role": "region"
+      },
+      "e432": {
+        "name": "",
+        "role": "generic"
+      },
+      "e433": {
+        "name": "确认修改并验证",
+        "role": "button"
+      },
+      "e434": {
+        "name": "放弃此次准备",
+        "role": "button"
+      },
+      "e435": {
+        "name": "核对原实现请求",
+        "role": "button"
+      },
+      "e436": {
+        "name": "确认发送上述资料、在隔离副本修改文件并执行这些测试；模型调用可能产生费用",
+        "role": "checkbox"
+      },
+      "e437": {
+        "name": "Run a62730facaa3463996269ae08232f949 · b6d3d6d57e2d4d0c928a2d3ca7f3c142",
+        "role": "link"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- dialog \"研发实现与验证\" [ref=e428] clickable [onclick]\n  - generic\n    - heading \"研发实现与验证\" [level=2, ref=e429]\n    - button \"关闭\" [ref=e430]\n    - strong\n      - StaticText \"Adopt a reviewed plan and correct signed addition\"\n    - status\n      - code\n        - StaticText \"e33b96ff-810f-49af-9d8d-8e82d223b7e5\"\n      - button \"核对原实现请求\" [ref=e435]\n        - StaticText \"核对原实现请求\"\n    - region \"本次采用的方案\" [ref=e431]\n      - strong\n        - StaticText \"本次采用的方案 · 1\"\n      - group\n        - DisclosureTriangle \"Adopted signed-addition findings · 70 bytes\" [expanded=true]\n          - StaticText \"Adopted signed-addition findings · 70 bytes\"\n        - paragraph\n          - link \"Run a62730facaa3463996269ae08232f949 · b6d3d6d57e2d4d0c928a2d3ca7f3c142\" [ref=e437]\n            - StaticText \"Run a62730facaa3463996269ae08232f949 · b6d3d6d57e2d4d0c928a2d3ca7f3c142\"\n        - paragraph\n          - StaticText \"采用时报告已接受 · 2026-12-05T14:55:39.833983+00:00\"\n        - paragraph\n          - StaticText \"审查记录 · \"\n          - code\n            - StaticText \"0dbce08362c24b9d9068e80768e0686f\"\n        - paragraph\n          - StaticText \"记录摘要 · \"\n          - code\n            - StaticText \"f5e1d911f28160c09db1ad5b17010a7d8b397ddfe44144655bcc31c3cb6d9d11\"\n        - paragraph\n          - StaticText \"正文摘要 · \"\n          - code\n            - StaticText \"0106504fb36f8a1cff05115c95f99c52ee48c2f7aaf37b17fe92e09ecd05a10e\"\n        - StaticText \"ADOPTED_FINDINGS: add both signed inputs; preserve the existing tests.\"\n    - DescriptionList\n      - term \"资料\"\n      - definition\n        - StaticText \"2 文件\"\n      - term \"发送目标\"\n      - definition\n        - StaticText \"Deterministic local adapter \"\n        - code\n          - StaticText \"http://127.0.0.1:9999/v1\"\n      - term \"测试\"\n      - definition\n        - StaticText \"Python unittest · 10s\"\n      - term \"模型调用上限\"\n      - definition\n        - StaticText \"2\"\n      - term \"单次输出设置\"\n      - definition\n        - StaticText \"8192 tokens\"\n      - term \"执行时限\"\n      - definition\n        - StaticText \"单次模型180秒，整轮10分钟\"\n      - term \"候选\"\n      - definition\n        - code\n          - StaticText \"07fc6664143407845c285552e5854016b63d16a829c13f83dc5e4043ff4ff897\"\n    - group\n      - DisclosureTriangle \"完整发送资料\" [expanded=false]\n        - StaticText \"完整发送资料\"\n    - paragraph\n      - StaticText \"修改仅发生在隔离副本，测试文件保持不变。结果包含Diff和实际测试证据，原项目需另行人工审查。\"\n    - generic [ref=e432] clickable [onclick]\n      - checkbox \"确认发送上述资料、在隔离副本修改文件并执行这些测试；模型调用可能产生费用\" [checked=false, ref=e436]\n    - button \"确认修改并验证\" [disabled, ref=e433]\n      - StaticText \"确认修改并验证\"\n    - button \"放弃此次准备\" [ref=e434]\n      - StaticText \"放弃此次准备\"",
+    "browserPageId": "273d235d-9e00-4231-8fec-e3a04833a9bb",
+    "url": "http://localhost:4199/#task/89eebb0f52f24a559e4fcfa1d374220f?taskTab=review&codingRequest=e33b96ff-810f-49af-9d8d-8e82d223b7e5",
+    "title": "任务工作区 · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "f586cfdae99be8fc63853c6414b6a9885f416cb016fef19c17ba1562b37cd6ba"
+  },
+  "hashesMatch": true
+}

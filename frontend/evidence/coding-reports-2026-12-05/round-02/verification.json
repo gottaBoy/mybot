@@ -1,0 +1,81 @@
+{
+  "status": "failed",
+  "checks": [
+    "Two actual research workers produce independent reports; the selected report is accepted through the existing UI",
+    "Keyboard handoff selects only an accepted report, shows its exact body, and preserves the selection through the dirty-close guard"
+  ],
+  "geometry": [],
+  "screenshots": [
+    "failure.png"
+  ],
+  "errors": [
+    "TypeError: fetch failed"
+  ],
+  "hashesBefore": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "851074b0669334649e9682373d4fea08815b03dc406cb9e6d231cbb9e2047a10"
+  },
+  "taskId": "23916048d3ed41bc837b89c70b655fc9",
+  "preparedUrl": "http://localhost:4199/#task/23916048d3ed41bc837b89c70b655fc9?taskTab=review&codingRequest=f4a14873-abfe-4b3c-9ca5-65831232dcde",
+  "requestId": "f4a14873-abfe-4b3c-9ca5-65831232dcde",
+  "lastSnapshot": {
+    "origin": "http://localhost:4199/#task/23916048d3ed41bc837b89c70b655fc9?taskTab=review&codingRequest=f4a14873-abfe-4b3c-9ca5-65831232dcde",
+    "refs": {
+      "e222": {
+        "name": "Implement & validate",
+        "role": "dialog"
+      },
+      "e223": {
+        "name": "Implement & validate",
+        "role": "heading"
+      },
+      "e224": {
+        "name": "Close",
+        "role": "button"
+      },
+      "e225": {
+        "name": "Findings adopted for this implementation",
+        "role": "region"
+      },
+      "e226": {
+        "name": "",
+        "role": "generic"
+      },
+      "e227": {
+        "name": "Confirm implementation & tests",
+        "role": "button"
+      },
+      "e228": {
+        "name": "Discard this preparation",
+        "role": "button"
+      },
+      "e229": {
+        "name": "Check original implementation",
+        "role": "button"
+      },
+      "e230": {
+        "name": "Confirm sending this context, changing the isolated copy and running these tests; model charges may apply",
+        "role": "checkbox"
+      },
+      "e231": {
+        "name": "Run 242464b511da4fa298ce4c4b6b131744 · aaa10c397e8b4f73a0ef0756a5ed004f",
+        "role": "link"
+      }
+    },
+    "removedRefs": [],
+    "snapshot": "- dialog \"Implement & validate\" [ref=e222] clickable [onclick]\n  - generic\n    - heading \"Implement & validate\" [level=2, ref=e223]\n    - button \"Close\" [ref=e224]\n    - strong\n      - StaticText \"Adopt a reviewed plan and correct signed addition\"\n    - status\n      - code\n        - StaticText \"f4a14873-abfe-4b3c-9ca5-65831232dcde\"\n      - button \"Check original implementation\" [ref=e229]\n        - StaticText \"Check original implementation\"\n    - region \"Findings adopted for this implementation\" [ref=e225]\n      - strong\n        - StaticText \"Findings adopted for this implementation · 1\"\n      - group\n        - DisclosureTriangle \"Adopted signed-addition findings · 70 bytes\" [expanded=true]\n          - StaticText \"Adopted signed-addition findings · 70 bytes\"\n        - paragraph\n          - link \"Run 242464b511da4fa298ce4c4b6b131744 · aaa10c397e8b4f73a0ef0756a5ed004f\" [ref=e231]\n            - StaticText \"Run 242464b511da4fa298ce4c4b6b131744 · aaa10c397e8b4f73a0ef0756a5ed004f\"\n        - paragraph\n          - StaticText \"Report accepted at adoption · 2026-12-05T14:54:18.497599+00:00\"\n        - paragraph\n          - StaticText \"Review record · \"\n          - code\n            - StaticText \"dd6503282eb24777b727cb6bb7345f6d\"\n        - paragraph\n          - StaticText \"Record SHA-256 · \"\n          - code\n            - StaticText \"35effffdc7ba7bdd0ff1feefe477d82f6aecdc675db48f217c4a51382ad2f1dc\"\n        - paragraph\n          - StaticText \"Body SHA-256 · \"\n          - code\n            - StaticText \"0106504fb36f8a1cff05115c95f99c52ee48c2f7aaf37b17fe92e09ecd05a10e\"\n        - StaticText \"ADOPTED_FINDINGS: add both signed inputs; preserve the existing tests.\"\n    - DescriptionList\n      - term \"Sources\"\n      - definition\n        - StaticText \"2 files\"\n      - term \"Send to\"\n      - definition\n        - StaticText \"Deterministic local adapter \"\n        - code\n          - StaticText \"http://127.0.0.1:9999/v1\"\n      - term \"Tests\"\n      - definition\n        - StaticText \"Python unittest · 10s\"\n      - term \"Model call limit\"\n      - definition\n        - StaticText \"2\"\n      - term \"Output token setting\"\n      - definition\n        - StaticText \"8192 tokens\"\n      - term \"Execution deadline\"\n      - definition\n        - StaticText \"180s per model call; 10min per Run\"\n      - term \"Candidate\"\n      - definition\n        - code\n          - StaticText \"d16dd09bc419f1ef501d6c63460673677f2b1ffcd31e60c82a475ec4e7a56268\"\n    - group\n      - DisclosureTriangle \"Complete model input\" [expanded=false]\n        - StaticText \"Complete model input\"\n    - paragraph\n      - StaticText \"Changes stay in an isolated copy and tests remain unchanged. Results include Diff and actual test evidence; the original project requires separate human review.\"\n    - generic [ref=e226] clickable [onclick]\n      - checkbox \"Confirm sending this context, changing the isolated copy and running these tests; model charges may apply\" [checked=false, ref=e230]\n    - button \"Confirm implementation & tests\" [disabled, ref=e227]\n      - StaticText \"Confirm implementation & tests\"\n    - button \"Discard this preparation\" [ref=e228]\n      - StaticText \"Discard this preparation\"",
+    "browserPageId": "273d235d-9e00-4231-8fec-e3a04833a9bb",
+    "url": "http://localhost:4199/#task/23916048d3ed41bc837b89c70b655fc9?taskTab=review&codingRequest=f4a14873-abfe-4b3c-9ca5-65831232dcde",
+    "title": "Task workspace · mybot"
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "b24ad9f8d5371fe9d78f5a1c8dbbbaa4bf81bdfeae10929b0086c95655ea3ce5",
+    "build": "7fb9d1ffdd217f6bdeabc858018395b0f366c4d500d07fc6c2c0d10265851c9f",
+    "index": "5cee3a451f908317823f5359d9cfdabc0783126afd3bab44460af527c780c98e",
+    "verifier": "851074b0669334649e9682373d4fea08815b03dc406cb9e6d231cbb9e2047a10"
+  },
+  "hashesMatch": true
+}

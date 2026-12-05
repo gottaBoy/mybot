@@ -1,0 +1,403 @@
+{
+  "status": "passed",
+  "checks": [
+    "Two actual research workers produce independent reports; the selected report is accepted through the existing UI",
+    "Keyboard handoff selects only an accepted report, shows its exact body, and preserves the selection through the dirty-close guard",
+    "A lost prepare response restores the same frozen report and request by GET, with fresh unchecked execution consent",
+    "Twelve production theme/mode/locale/size combinations preserve the frozen body and contain the dialog without horizontal overflow",
+    "Revoking the selected report refuses execution, retains the original frozen candidate, and permits explicit discard without a model call",
+    "Fresh explicit consent runs the actual isolated fail/fix/pass loop; both model calls receive only the selected report and originals remain unchanged",
+    "The completed Run exposes the adopted source by exact keyboard link and its actual Diff without issuing another model request"
+  ],
+  "geometry": [
+    {
+      "background": "rgb(255, 255, 255)",
+      "clientWidth": 592,
+      "color": "rgb(0, 0, 0)",
+      "contentWidth": 592,
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 900,
+      "left": 416.5,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1008.5,
+      "style": "neutral",
+      "width": 1440
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "clientWidth": 326,
+      "color": "rgb(0, 0, 0)",
+      "contentWidth": 326,
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 844,
+      "left": 32,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 358,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "background": "rgb(28, 31, 34)",
+      "clientWidth": 592,
+      "color": "rgb(255, 255, 255)",
+      "contentWidth": 592,
+      "documentWidth": 1425,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 900,
+      "left": 416.5,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1008.5,
+      "style": "neutral",
+      "width": 1440
+    },
+    {
+      "background": "rgb(28, 31, 34)",
+      "clientWidth": 326,
+      "color": "rgb(255, 255, 255)",
+      "contentWidth": 326,
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 844,
+      "left": 32,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 358,
+      "style": "neutral",
+      "width": 390
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "clientWidth": 592,
+      "color": "rgb(23, 43, 77)",
+      "contentWidth": 592,
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "height": 900,
+      "left": 416.5,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1008.5,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "clientWidth": 326,
+      "color": "rgb(23, 43, 77)",
+      "contentWidth": 326,
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 844,
+      "left": 32,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 358,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "background": "rgb(22, 26, 34)",
+      "clientWidth": 592,
+      "color": "rgb(230, 233, 239)",
+      "contentWidth": 592,
+      "documentWidth": 1425,
+      "font": "\"Inter var\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"PingFang SC\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "height": 900,
+      "left": 416.5,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1008.5,
+      "style": "zira",
+      "width": 1440
+    },
+    {
+      "background": "rgb(22, 26, 34)",
+      "clientWidth": 326,
+      "color": "rgb(230, 233, 239)",
+      "contentWidth": 326,
+      "documentWidth": 390,
+      "font": "Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 844,
+      "left": 32,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 358,
+      "style": "zira",
+      "width": 390
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "clientWidth": 592,
+      "color": "rgb(232, 241, 246)",
+      "contentWidth": 592,
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 900,
+      "left": 416.5,
+      "locale": "en",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 1008.5,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "clientWidth": 326,
+      "color": "rgb(232, 241, 246)",
+      "contentWidth": 326,
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 844,
+      "left": 32,
+      "locale": "zh-CN",
+      "mode": "light",
+      "reducedMotion": true,
+      "right": 358,
+      "style": "gothic",
+      "width": 390
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "clientWidth": 592,
+      "color": "rgb(232, 241, 246)",
+      "contentWidth": 592,
+      "documentWidth": 1425,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 900,
+      "left": 416.5,
+      "locale": "en",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 1008.5,
+      "style": "gothic",
+      "width": 1440
+    },
+    {
+      "background": "rgb(16, 19, 20)",
+      "clientWidth": 326,
+      "color": "rgb(232, 241, 246)",
+      "contentWidth": 326,
+      "documentWidth": 390,
+      "font": "Fustat, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "height": 844,
+      "left": 32,
+      "locale": "zh-CN",
+      "mode": "dark",
+      "reducedMotion": true,
+      "right": 358,
+      "style": "gothic",
+      "width": 390
+    }
+  ],
+  "screenshots": [
+    "prepared-neutral-light-1440.png",
+    "prepared-neutral-light-390.png",
+    "prepared-neutral-dark-1440.png",
+    "prepared-neutral-dark-390.png",
+    "prepared-zira-light-1440.png",
+    "prepared-zira-light-390.png",
+    "prepared-zira-dark-1440.png",
+    "prepared-zira-dark-390.png",
+    "prepared-gothic-light-1440.png",
+    "prepared-gothic-light-390.png",
+    "prepared-gothic-dark-1440.png",
+    "prepared-gothic-dark-390.png",
+    "actual-coding-diff-mobile.png"
+  ],
+  "errors": [],
+  "hashesBefore": {
+    "source": "2d74920353bbb4308e3c8c1305d7be3ebb31d5e7d79a7bbeca6aff927f87a03e",
+    "build": "10b3205ec9cab8c1a755b56b9864469f0ec4484b8a52aa4b9df693627e10c1c0",
+    "index": "7d9d6c33ed6d395ee8168a31455576e0bb6fc9269356348e02fddf27469b80bf",
+    "verifier": "5be84e353432248abf5aaaf2fc23354acdc0212fe60e279ed7b80468d301139a"
+  },
+  "taskId": "c7a1d4f2d8a8413d942619b73c194fa7",
+  "preparedUrl": "http://localhost:4199/#task/c7a1d4f2d8a8413d942619b73c194fa7?taskTab=review&codingRequest=0d290ca1-f6d6-499e-b690-be4f2de04852",
+  "requestId": "0d290ca1-f6d6-499e-b690-be4f2de04852",
+  "codingRunId": "698a1d230eb3499b8b76422de8379b9b",
+  "facts": {
+    "provider_requests": 4,
+    "coding_inputs": [
+      {
+        "goal": "Implement signed addition using an explicitly adopted research report.",
+        "acceptance": "The original positive and negative regression tests pass.",
+        "notes": "",
+        "writable": [
+          "calculator.py"
+        ],
+        "files": [
+          {
+            "path": "calculator.py",
+            "content": "def add(a,b):\n    return a-b\n"
+          },
+          {
+            "path": "test_calculator.py",
+            "content": "import unittest\nfrom calculator import add\nclass Addition(unittest.TestCase):\n    def test_positive(self): self.assertEqual(add(2,3),5)\n    def test_negative(self): self.assertEqual(add(-2,3),1)\n"
+          }
+        ],
+        "previous_test": {
+          "profile": "python-unittest",
+          "command": [
+            "/home/my/workspace/ainfra/mywork/mybot/.venv/bin/python",
+            "-I",
+            "-B",
+            "/home/my/workspace/ainfra/mywork/mybot/workbench/test_sandbox.py",
+            "/tmp/mybot-coding-reports.Miihr1/data/coding-scratch/98bb594600cf413f8914c16b7d3a830a/source",
+            "[\"test_calculator.py\"]"
+          ],
+          "exit_code": 1,
+          "duration_ms": 45,
+          "output": "test_negative (_mybot_selected_test_0.Addition.test_negative) ... FAIL\ntest_positive (_mybot_selected_test_0.Addition.test_positive) ... FAIL\n\n======================================================================\nFAIL: test_negative (_mybot_selected_test_0.Addition.test_negative)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/mybot-coding-reports.Miihr1/data/coding-scratch/98bb594600cf413f8914c16b7d3a830a/source/test_calculator.py\", line 5, in test_negative\n    def test_negative(self): self.assertEqual(add(-2,3),1)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -5 != 1\n\n======================================================================\nFAIL: test_positive (_mybot_selected_test_0.Addition.test_positive)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/mybot-coding-reports.Miihr1/data/coding-scratch/98bb594600cf413f8914c16b7d3a830a/source/test_calculator.py\", line 4, in test_positive\n    def test_positive(self): self.assertEqual(add(2,3),5)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -1 != 5\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nFAILED (failures=2)\n\nMYBOT_TEST_RESULT={\"tests_run\": 2, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"success\": false}\n",
+          "timed_out": false,
+          "truncated": false,
+          "tests_run": 2,
+          "passed": false,
+          "receipt": {
+            "tests_run": 2,
+            "failures": 2,
+            "errors": 0,
+            "skipped": 0,
+            "success": false
+          }
+        },
+        "round": 1,
+        "research_reports": [
+          {
+            "id": "7d65498cf904451e994f3eb6dd47437e",
+            "run_id": "cc7cb64fa1f04e89a716b144aa46c982",
+            "task_id": "c7a1d4f2d8a8413d942619b73c194fa7",
+            "title": "Adopted signed-addition findings",
+            "kind": "report",
+            "created_at": "2026-12-05T15:14:03.260753+00:00",
+            "content": "ADOPTED_FINDINGS: add both signed inputs; preserve the existing tests.",
+            "bytes": 70,
+            "sha256": "85ed0b09547ea328760bdb81d8d58dc776c2678ea7708767ad5902a681de2a38",
+            "body_sha256": "0106504fb36f8a1cff05115c95f99c52ee48c2f7aaf37b17fe92e09ecd05a10e",
+            "review": {
+              "id": "51cbc4763b824268991deb4c66590389",
+              "seq": 26,
+              "decision": "accepted",
+              "created_at": "2026-12-05T15:15:04.385107+00:00"
+            },
+            "source": {
+              "request_id": "report-handoff-research",
+              "mode": "bounded-workers-v1",
+              "identity_hash": "fff7b31511ef06ef3a515b03581f4cc801579360afd877058be663f4ae6943e3"
+            }
+          }
+        ],
+        "response_schema": {
+          "summary": "change summary",
+          "changes": [
+            {
+              "path": "admitted path",
+              "content": "complete content"
+            }
+          ]
+        }
+      },
+      {
+        "goal": "Implement signed addition using an explicitly adopted research report.",
+        "acceptance": "The original positive and negative regression tests pass.",
+        "notes": "",
+        "writable": [
+          "calculator.py"
+        ],
+        "files": [
+          {
+            "path": "calculator.py",
+            "content": "def add(a,b):\n    return a*b\n"
+          },
+          {
+            "path": "test_calculator.py",
+            "content": "import unittest\nfrom calculator import add\nclass Addition(unittest.TestCase):\n    def test_positive(self): self.assertEqual(add(2,3),5)\n    def test_negative(self): self.assertEqual(add(-2,3),1)\n"
+          }
+        ],
+        "previous_test": {
+          "profile": "python-unittest",
+          "command": [
+            "/home/my/workspace/ainfra/mywork/mybot/.venv/bin/python",
+            "-I",
+            "-B",
+            "/home/my/workspace/ainfra/mywork/mybot/workbench/test_sandbox.py",
+            "/tmp/mybot-coding-reports.Miihr1/data/coding-scratch/98bb594600cf413f8914c16b7d3a830a/source",
+            "[\"test_calculator.py\"]"
+          ],
+          "exit_code": 1,
+          "duration_ms": 29,
+          "output": "test_negative (_mybot_selected_test_0.Addition.test_negative) ... FAIL\ntest_positive (_mybot_selected_test_0.Addition.test_positive) ... FAIL\n\n======================================================================\nFAIL: test_negative (_mybot_selected_test_0.Addition.test_negative)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/mybot-coding-reports.Miihr1/data/coding-scratch/98bb594600cf413f8914c16b7d3a830a/source/test_calculator.py\", line 5, in test_negative\n    def test_negative(self): self.assertEqual(add(-2,3),1)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: -6 != 1\n\n======================================================================\nFAIL: test_positive (_mybot_selected_test_0.Addition.test_positive)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/mybot-coding-reports.Miihr1/data/coding-scratch/98bb594600cf413f8914c16b7d3a830a/source/test_calculator.py\", line 4, in test_positive\n    def test_positive(self): self.assertEqual(add(2,3),5)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 6 != 5\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nFAILED (failures=2)\n\nMYBOT_TEST_RESULT={\"tests_run\": 2, \"failures\": 2, \"errors\": 0, \"skipped\": 0, \"success\": false}\n",
+          "timed_out": false,
+          "truncated": false,
+          "tests_run": 2,
+          "passed": false,
+          "receipt": {
+            "tests_run": 2,
+            "failures": 2,
+            "errors": 0,
+            "skipped": 0,
+            "success": false
+          }
+        },
+        "round": 2,
+        "research_reports": [
+          {
+            "id": "7d65498cf904451e994f3eb6dd47437e",
+            "run_id": "cc7cb64fa1f04e89a716b144aa46c982",
+            "task_id": "c7a1d4f2d8a8413d942619b73c194fa7",
+            "title": "Adopted signed-addition findings",
+            "kind": "report",
+            "created_at": "2026-12-05T15:14:03.260753+00:00",
+            "content": "ADOPTED_FINDINGS: add both signed inputs; preserve the existing tests.",
+            "bytes": 70,
+            "sha256": "85ed0b09547ea328760bdb81d8d58dc776c2678ea7708767ad5902a681de2a38",
+            "body_sha256": "0106504fb36f8a1cff05115c95f99c52ee48c2f7aaf37b17fe92e09ecd05a10e",
+            "review": {
+              "id": "51cbc4763b824268991deb4c66590389",
+              "seq": 26,
+              "decision": "accepted",
+              "created_at": "2026-12-05T15:15:04.385107+00:00"
+            },
+            "source": {
+              "request_id": "report-handoff-research",
+              "mode": "bounded-workers-v1",
+              "identity_hash": "fff7b31511ef06ef3a515b03581f4cc801579360afd877058be663f4ae6943e3"
+            }
+          }
+        ],
+        "response_schema": {
+          "summary": "change summary",
+          "changes": [
+            {
+              "path": "admitted path",
+              "content": "complete content"
+            }
+          ]
+        }
+      }
+    ],
+    "build_hash": "7d9d6c33ed6d395ee8168a31455576e0bb6fc9269356348e02fddf27469b80bf",
+    "original_files_unchanged": true
+  },
+  "portClosed": true,
+  "hashesAfter": {
+    "source": "2d74920353bbb4308e3c8c1305d7be3ebb31d5e7d79a7bbeca6aff927f87a03e",
+    "build": "10b3205ec9cab8c1a755b56b9864469f0ec4484b8a52aa4b9df693627e10c1c0",
+    "index": "7d9d6c33ed6d395ee8168a31455576e0bb6fc9269356348e02fddf27469b80bf",
+    "verifier": "5be84e353432248abf5aaaf2fc23354acdc0212fe60e279ed7b80468d301139a"
+  },
+  "hashesMatch": true
+}

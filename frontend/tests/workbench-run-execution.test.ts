@@ -11,6 +11,32 @@ import {
 } from './execution-fixture'
 
 describe('frozen Run execution contract admission', () => {
+  const sharedWorkerModel = () => {
+    const detail: any = executionDetail('coding')
+    const model = detail.run.context.models['model-a']
+    detail.run.context.mode = 'bounded-workers-v1'
+    delete detail.run.context.coding
+    detail.run.context.worker_dispatch = {
+      config: { workers: [{ key: 'a', model_id: model.id }, { key: 'b', model_id: model.id }] },
+      snapshot: { workers: [{ key: 'a', model: { ...model } }, { key: 'b', model: { ...model } }] },
+    }
+    detail.execution.schema_version = 2
+    detail.execution.harness.id = 'bounded-workers-v1'
+    detail.execution.tool_scope = 'none'
+    return detail
+  }
+  it('admits two explicitly configured workers sharing the same frozen model identity', () => {
+    const detail = sharedWorkerModel()
+    expect(recordedRunExecution(detail, true)).toEqual(detail.execution)
+  })
+  it.each(['missing', 'changed', 'extra'])('rejects %s shared-model worker snapshot bindings', (change) => {
+    const detail = sharedWorkerModel()
+    const workers = detail.run.context.worker_dispatch.snapshot.workers
+    if (change === 'missing') workers.pop()
+    else if (change === 'extra') workers.push(workers[0])
+    else workers[1].model.endpoint = 'http://different.invalid'
+    expect(() => recordedRunExecution(detail, true)).toThrow()
+  })
   it.each(['research', 'coding', 'suggestion', 'pi'] as FixtureMode[])(
     'admits exact %s identity and scope',
     (mode) => {

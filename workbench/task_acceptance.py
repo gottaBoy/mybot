@@ -366,10 +366,12 @@ def _durable_source(db, run, execution):
         from .coding import CodingConfig
         from .coding_reconciliation import validate_frozen_reconciliation
         from .coding_new_files import validate_frozen_new_files
+        from .coding_reports import validate_frozen_reports
         candidate = run["context"]["coding"]
         config = CodingConfig.model_validate(candidate["config"])
         validate_frozen_reconciliation(candidate, config)
         validate_frozen_new_files(candidate, config)
+        validate_frozen_reports(candidate, config)
         row = db.execute("SELECT * FROM coding_jobs WHERE run_id=?", (run["id"],)).fetchone()
         if (
             _load(row["candidate"]) != candidate or row["candidate_hash"] != candidate["candidate_hash"]

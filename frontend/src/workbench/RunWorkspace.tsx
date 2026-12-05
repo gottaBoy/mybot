@@ -44,6 +44,7 @@ import {
   type CodingTest,
 } from './coding'
 import './coding-results.css'
+import { CodingReportSources } from './CodingReportSources'
 import { CodingTestHistory } from './CodingTestHistory'
 import {
   codingTestHistory,
@@ -929,6 +930,7 @@ export function RunWorkspace({
         />
         <code>RUN {run.id.slice(0, 8)}</code>
       </div>
+      <CodingReportSources reports={codingCandidate?.snapshot.reports} t={t} />
       {coding && (
         <CodingTestHistory
           history={testHistory}
